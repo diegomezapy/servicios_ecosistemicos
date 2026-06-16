@@ -197,3 +197,12 @@ Responder al pedido de identificar donde se ejecuto el relevamiento anterior y c
 ### Pendiente operativo
 
 Abrir el Apps Script standalone correcto, ejecutar/autorizar `setupServiciosEcosistemicos()` y editar el deployment `@HEAD` para acceso `Anyone / ANYONE_ANONYMOUS`. Hasta entonces el frontend muestra linea base local y captura offline, pero el backend `/exec` seguira bloqueado por Google Sign-In.
+
+### Publicacion
+
+- Commit publicado: `d06cf8cc99fd0a55377d7e78ff4a12cf776f0d40`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616f`.
+- Assets publicos: `config.js?v=20260616f`, `map-data.js?v=20260616f`, `app.js?v=20260616f`.
+- Prueba Chrome headless/CDP sobre URL publica: version `0.1.5`, dashboard con 3 barras y 3 marcadores, registros con 3 filas resumen, mapa de ubicacion actualiza `latitud=-22.701090` y `longitud=-56.911090`, `scrollWidth = clientWidth = 1243`.
+- Service worker publico verificado con cache `servicios-ecosistemicos-v0.1.5-20260616f`.
+- Backend `/exec` verificado: HTTP 200 pero devuelve HTML de Google Sign-In (`IsJson=false`, `HasSignIn=true`); requiere ajuste manual de acceso en Apps Script standalone.
