@@ -4,8 +4,8 @@
   "description": "Instrumento de campo para relevamiento de servicios ecosistemicos.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F5F7F6",
-  "theme_color": "#0B5D3B",
+  "background_color": "#EEF4F1",
+  "theme_color": "#063320",
   "icons": [
     {
       "src": "assets/icon.svg",

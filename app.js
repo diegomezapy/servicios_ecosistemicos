@@ -13,13 +13,13 @@
   };
 
   var NAV = [
-    { id: 'inicio', label: 'Inicio', roles: ['admin', 'supervisor', 'cargador', 'viewer'] },
-    { id: 'instrumento', label: 'Instrumento', roles: ['admin', 'supervisor', 'cargador'] },
-    { id: 'registros', label: 'Registros', roles: ['admin', 'supervisor', 'cargador', 'viewer'] },
-    { id: 'dashboard', label: 'Dashboard', roles: ['admin', 'supervisor', 'viewer'] },
-    { id: 'sync', label: 'Sincronizacion', roles: ['admin', 'supervisor', 'cargador'] },
-    { id: 'admin', label: 'Administracion', roles: ['admin'] },
-    { id: 'ayuda', label: 'Ayuda', roles: ['admin', 'supervisor', 'cargador', 'viewer'] }
+    { id: 'inicio', label: 'Inicio', icon: 'home', roles: ['admin', 'supervisor', 'cargador', 'viewer'] },
+    { id: 'instrumento', label: 'Instrumento', icon: 'clipboard', roles: ['admin', 'supervisor', 'cargador'] },
+    { id: 'registros', label: 'Registros', icon: 'table', roles: ['admin', 'supervisor', 'cargador', 'viewer'] },
+    { id: 'dashboard', label: 'Dashboard', icon: 'chart', roles: ['admin', 'supervisor', 'viewer'] },
+    { id: 'sync', label: 'Sincronizacion', icon: 'sync', roles: ['admin', 'supervisor', 'cargador'] },
+    { id: 'admin', label: 'Administracion', icon: 'settings', roles: ['admin'] },
+    { id: 'ayuda', label: 'Ayuda', icon: 'help', roles: ['admin', 'supervisor', 'cargador', 'viewer'] }
   ];
 
   var OFFICIAL_ADMINS = [
@@ -93,7 +93,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616b').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260616d').catch(function () {});
     }
   }
 
@@ -223,13 +223,35 @@
     return /Failed to fetch|Respuesta no JSON|devolvio HTML|deployment|permiso|Sign in|NetworkError|Load failed/i.test(msg);
   }
 
+  var ICONS = {
+    home: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5v8a1 1 0 0 1-1 1h-5.2v-6.2H9.2v6.2H4a1 1 0 0 1-1-1v-8Z"/></svg>',
+    clipboard: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5A2.5 2.5 0 0 1 11 2h2a2.5 2.5 0 0 1 2.5 2.5H18a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2.5Zm1.8 2h3.4v-2h-3.4v2ZM8 11h8V9.2H8V11Zm0 4h8v-1.8H8V15Z"/></svg>',
+    table: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13ZM6 9h12V6H6v3Zm0 4h4.8v-2.2H6V13Zm6.5 0H18v-2.2h-5.5V13ZM6 18h4.8v-3.2H6V18Zm6.5 0H18v-3.2h-5.5V18Z"/></svg>',
+    chart: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14v2H3V4h2v15Zm3.2-2.5H6.4v-5.2h1.8v5.2Zm4.5 0h-1.8V7.2h1.8v9.3Zm4.6 0h-1.8v-7h1.8v7Zm4.2-8.8-1.3 1.3-3.1-3.1-3.4 3.4-2.4-2.4-4.4 4.4-1.3-1.3 5.7-5.7 2.4 2.4 3.4-3.4 4.4 4.4Z"/></svg>',
+    sync: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 6.3A7.8 7.8 0 0 0 4.6 10H2.4A10 10 0 0 1 19.2 4.8L22 2v7h-7l2.7-2.7ZM6.3 17.7A7.8 7.8 0 0 0 19.4 14h2.2A10 10 0 0 1 4.8 19.2L2 22v-7h7l-2.7 2.7Z"/></svg>',
+    settings: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.4 13.4-2.1.8a7.2 7.2 0 0 1-.8 1.9l.9 2-2.3 2.3-2-.9a7.2 7.2 0 0 1-1.9.8l-.8 2.1H8.6l-.8-2.1a7.2 7.2 0 0 1-1.9-.8l-2 .9-2.3-2.3.9-2a7.2 7.2 0 0 1-.8-1.9l-2.1-.8v-3.2l2.1-.8c.2-.7.5-1.3.8-1.9l-.9-2 2.3-2.3 2 .9c.6-.4 1.2-.6 1.9-.8l.8-2.1h3.2l.8 2.1c.7.2 1.3.5 1.9.8l2-.9 2.3 2.3-.9 2c.4.6.6 1.2.8 1.9l2.1.8v3.2ZM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/></svg>',
+    help: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .1 0H12Zm0 17.8a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm1.2-5.1v1H10.8v-1.5c0-1.1.6-1.8 1.6-2.4.9-.6 1.5-1 1.5-1.9 0-1-.8-1.6-1.9-1.6-1.2 0-2 .7-2 1.9H7.7c0-2.4 1.8-4 4.4-4 2.5 0 4.2 1.5 4.2 3.7 0 1.8-1 2.7-2.2 3.4-.6.4-.9.7-.9 1.4Z"/></svg>',
+    leaf: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 3.2c-5.8.2-10.4 1.9-13.3 4.8C4.9 10.6 4 14.2 5 18.1L2.6 20.5l1.4 1.4 2.3-2.3c3.9 1 7.5.2 10.1-2.4 2.9-2.9 4.5-7.8 4.4-14Zm-5.9 12.6c-1.8 1.8-4.2 2.4-6.9 1.9 2.1-2.8 4.5-5.1 7.3-6.8-2.1 2-4.1 4.1-5.8 6.4 1.5-3.4 4.3-7.3 8.9-11.1-.4 4-1.6 7.2-3.5 9.6Z"/></svg>',
+    map: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8-2 5 2v16l-5-2-8 2-5-2V2l5 2Zm1 13.7 6-1.5V4.3L9 5.8v11.9Zm-2-.1V5.8L5 5v11.7l2 .9Zm10-1.9 2 .8V5.3l-2-.8v11.2Z"/></svg>',
+    cloud: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 19.5A5.8 5.8 0 0 1 7 8.1 7 7 0 0 1 20.2 11a4.5 4.5 0 0 1-.7 8.9h-3.1v-2.1h3.1a2.4 2.4 0 0 0 0-4.8h-1.2l-.1-1.2a4.9 4.9 0 0 0-9.5-1.4l-.4 1.1-1.2.1A3.7 3.7 0 0 0 7.8 17.4H10v2.1H7.8Zm5.2.9-3.4-3.4 1.4-1.4 1 1V12h2v4.6l1-1 1.4 1.4-3.4 3.4Z"/></svg>',
+    refresh: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 7.4A8 8 0 1 0 20 12h-2.2a5.8 5.8 0 1 1-1-3.2L14 11.6h7V4.6l-2.4 2.8Z"/></svg>',
+    download: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v9.2l3.2-3.2 1.4 1.4L12 16 6.4 10.4 7.8 9l3.2 3.2V3h2Zm-8 14h2v2h10v-2h2v4H5v-4Z"/></svg>',
+    gps: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2v2.1a8 8 0 0 1 6.9 6.9H22v2h-2.1a8 8 0 0 1-6.9 6.9V22h-2v-2.1A8 8 0 0 1 4.1 13H2v-2h2.1A8 8 0 0 1 11 4.1V2h2Zm-1 15.9a5.9 5.9 0 1 0 0-11.8 5.9 5.9 0 0 0 0 11.8Zm0-3.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>',
+    save: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12.2L21 6.8V21H3V5a2 2 0 0 1 2-2Zm1 2v5h10V5H6Zm1 14h10v-5H7v5Zm11 0h1V7.6L17.4 6H18v13Z"/></svg>',
+    spark: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.4 6.2L21 10.5l-6.6 2.3L12 19l-2.4-6.2L3 10.5l6.6-2.3L12 2Z"/></svg>'
+  };
+
+  function icon(name) {
+    return ICONS[name] || ICONS.spark;
+  }
+
   function renderNav() {
     var nav = document.getElementById('main-nav');
     var role = currentRole();
     nav.innerHTML = NAV.filter(function (item) {
       return item.roles.indexOf(role) !== -1;
     }).map(function (item) {
-      return '<button type="button" data-view="' + item.id + '" class="' + (state.view === item.id ? 'active' : '') + '">' + esc(item.label) + '</button>';
+      return '<button type="button" data-view="' + item.id + '" class="' + (state.view === item.id ? 'active' : '') + '">' + icon(item.icon) + '<span>' + esc(item.label) + '</span></button>';
     }).join('');
     Array.prototype.forEach.call(nav.querySelectorAll('button'), function (btn) {
       btn.addEventListener('click', function () {
@@ -261,9 +283,11 @@
     var el = document.getElementById('view-inicio');
     var totals = computeLocalTotals();
     el.innerHTML =
-      '<div class="section-head">' +
-        '<div><p class="eyebrow">Resumen</p><h2>' + esc(CFG.APP_NAME || 'Servicios Ecosistemicos') + '</h2>' +
-        '<p class="muted">Relevamiento comunitario repetible basado en el instrumento ATP-Paracel 2025.</p></div>' +
+      '<div class="home-hero">' +
+        '<div class="hero-copy"><p class="eyebrow">Resumen territorial</p><h2>' + esc(CFG.APP_NAME || 'Servicios Ecosistemicos') + '</h2>' +
+        '<p>Relevamiento comunitario repetible basado en el instrumento ATP-Paracel 2025, preparado para campo, offline y trazabilidad.</p>' +
+        '<div class="hero-badges"><span>Campo offline</span><span>Google Sheets</span><span>Version auditable</span></div></div>' +
+        '<div class="hero-visual" aria-hidden="true">' + ecoFigure() + '</div>' +
       '</div>' +
       '<div class="kpi-grid">' +
         kpi('Registros visibles', totals.records) +
@@ -271,8 +295,9 @@
         kpi('Comunidades', totals.communities) +
         kpi('Instrumento', esc(CFG.INSTRUMENT_VERSION || INSTRUMENT.version || '')) +
       '</div>' +
-      '<div class="card">' +
-        '<h3>Acciones rapidas</h3>' +
+      '<div class="home-grid">' +
+      '<div class="card feature-card feature-actions">' +
+        '<div class="card-title">' + icon('spark') + '<h3>Acciones rapidas</h3></div>' +
         '<div class="quick-actions">' +
           actionButton('Nueva ficha', 'instrumento', 'primary') +
           actionButton('Enviar pendientes', 'sync', 'secondary') +
@@ -280,11 +305,11 @@
           actionButton('Descargar instrumento CSV', 'download', 'ghost') +
         '</div>' +
       '</div>' +
-      '<div class="card">' +
-        '<h3>Fuente operativa</h3>' +
+      '<div class="card feature-card feature-source">' +
+        '<div class="card-title">' + icon('cloud') + '<h3>Fuente operativa</h3></div>' +
         '<p>Planilla viva: <a href="' + esc(CFG.SHEET_URL) + '" target="_blank" rel="noopener">Google Sheets</a>. ' +
         'Carpeta compartida: <a href="' + esc(CFG.DRIVE_FOLDER_URL) + '" target="_blank" rel="noopener">Google Drive</a>.</p>' +
-      '</div>';
+      '</div></div>';
     bindActionButtons(el);
   }
 
@@ -301,7 +326,7 @@
     var form = document.getElementById('survey-form');
     var progress = document.getElementById('form-progress');
     progress.innerHTML = INSTRUMENT.sections.map(function (section, idx) {
-      return '<button type="button" data-section="' + esc(section.id) + '" class="' + (idx === 0 ? 'active' : '') + '">' + esc(section.title) + '</button>';
+      return '<button type="button" data-section="' + esc(section.id) + '" class="' + (idx === 0 ? 'active' : '') + '">' + icon(sectionIcon(section.id)) + '<span>' + esc(section.title) + '</span></button>';
     }).join('');
     progress.addEventListener('click', function (ev) {
       var btn = ev.target.closest('button[data-section]');
@@ -315,17 +340,17 @@
     });
 
     form.innerHTML = INSTRUMENT.sections.map(function (section, idx) {
-      return '<details class="form-section" id="section-' + esc(section.id) + '" ' + (idx === 0 ? 'open' : '') + '>' +
-        '<summary><div><h3>' + esc(section.title) + '</h3><p class="muted">' + esc(section.description || '') + '</p></div><span>' + section.fields.length + ' campos</span></summary>' +
+      return '<details class="form-section section-tone-' + (idx % 6) + '" id="section-' + esc(section.id) + '" ' + (idx === 0 ? 'open' : '') + '>' +
+        '<summary><div class="section-summary"><span class="section-icon">' + icon(sectionIcon(section.id)) + '</span><div><h3>' + esc(section.title) + '</h3><p class="muted">' + esc(section.description || '') + '</p></div></div><span class="field-count">' + section.fields.length + ' campos</span></summary>' +
         '<div class="section-body"><div class="field-grid">' +
           section.fields.map(function (field) { return renderField(field); }).join('') +
         '</div></div>' +
       '</details>';
     }).join('') +
     '<div class="form-actions">' +
-      '<button type="button" class="secondary" id="form-save-draft">Guardar borrador</button>' +
-      '<button type="button" class="ghost" id="form-download">Descargar instrumento CSV</button>' +
-      '<button type="submit" class="primary">Guardar ficha</button>' +
+      '<button type="button" class="secondary" id="form-save-draft">' + icon('save') + '<span>Guardar borrador</span></button>' +
+      '<button type="button" class="ghost" id="form-download">' + icon('download') + '<span>Descargar instrumento CSV</span></button>' +
+      '<button type="submit" class="primary">' + icon('clipboard') + '<span>Guardar ficha</span></button>' +
     '</div>';
 
     form.addEventListener('input', function () {
@@ -340,6 +365,9 @@
       ev.preventDefault();
       saveSurvey();
     });
+    decorateButton('gps-btn', 'gps', 'Tomar GPS');
+    decorateButton('draft-btn', 'save', 'Guardar borrador');
+    decorateButton('clear-form-btn', 'spark', 'Limpiar');
     form.querySelector('#form-save-draft').onclick = saveDraft;
     form.querySelector('#form-download').onclick = downloadInstrumentCsv;
     document.getElementById('draft-btn').onclick = saveDraft;
@@ -650,7 +678,7 @@
     var rows = state.records || [];
     el.innerHTML =
       '<div class="section-head"><div><p class="eyebrow">Revision</p><h2>Registros cargados</h2></div>' +
-      '<div class="action-row"><button id="refresh-records" class="secondary" type="button">Actualizar</button></div></div>' +
+      '<div class="action-row"><button id="refresh-records" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div></div>' +
       '<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Comunidad</th><th>Representante</th><th>Encuestador</th><th>Estado</th><th>Version</th></tr></thead><tbody>' +
       (rows.length ? rows.map(recordRow).join('') : '<tr><td colspan="6">Sin registros visibles todavia.</td></tr>') +
       '</tbody></table></div>';
@@ -688,14 +716,14 @@
     var counts = countByCommunity(state.records);
     el.innerHTML =
       '<div class="section-head"><div><p class="eyebrow">Indicadores</p><h2>Dashboard operativo</h2></div>' +
-      '<button id="refresh-dashboard" class="secondary" type="button">Actualizar</button></div>' +
+      '<button id="refresh-dashboard" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div>' +
       '<div class="kpi-grid">' +
         kpi('Registros', totals.records) +
         kpi('Pendientes', state.pending.length) +
         kpi('Comunidades', totals.communities) +
         kpi('Ultima sync', esc(getLastSyncLabel())) +
       '</div>' +
-      '<div class="card"><h3>Registros por comunidad</h3><div class="bar-list">' + bars(counts) + '</div></div>';
+      '<div class="card chart-card"><div class="card-title">' + icon('chart') + '<h3>Registros por comunidad</h3></div><div class="bar-list">' + bars(counts) + '</div></div>';
     document.getElementById('refresh-dashboard').onclick = async function () {
       try {
         var data = await api({ action: 'getDashboard', token: state.token });
@@ -715,14 +743,14 @@
     var el = document.getElementById('view-sync');
     el.innerHTML =
       '<div class="section-head"><div><p class="eyebrow">Offline</p><h2>Sincronizacion</h2></div>' +
-      '<div class="action-row"><button id="sync-now" class="primary" type="button">Enviar pendientes</button></div></div>' +
+      '<div class="action-row"><button id="sync-now" class="primary" type="button">' + icon('sync') + '<span>Enviar pendientes</span></button></div></div>' +
       '<div class="kpi-grid">' + kpi('Pendientes', state.pending.length) + kpi('Estado', navigator.onLine ? 'Online' : 'Offline') + '</div>' +
       '<div class="card"><h3>Cola local</h3><div class="sync-list">' +
       (state.pending.length ? state.pending.map(function (item) {
         var f = item.form || {};
-        return '<div class="sync-item"><strong>' + esc(f.comunidad_indigena || 'Sin comunidad') + '</strong><br>' +
+        return '<div class="sync-item"><span class="sync-icon">' + icon('cloud') + '</span><div><strong>' + esc(f.comunidad_indigena || 'Sin comunidad') + '</strong><br>' +
           '<span class="muted">' + esc(f.nombre_representante || '') + ' · ' + esc(item.created_at || '') + '</span>' +
-          (item.last_error ? '<p class="small danger">' + esc(item.last_error) + '</p>' : '') + '</div>';
+          (item.last_error ? '<p class="small danger">' + esc(item.last_error) + '</p>' : '') + '</div></div>';
       }).join('') : '<p class="muted">No hay fichas pendientes.</p>') +
       '</div></div>';
     document.getElementById('sync-now').onclick = syncPending;
@@ -750,7 +778,12 @@
   }
 
   function actionButton(label, target, klass) {
-    return '<button type="button" class="' + klass + '" data-action="' + target + '">' + esc(label) + '</button>';
+    return '<button type="button" class="' + klass + '" data-action="' + target + '">' + icon(actionIcon(target)) + '<span>' + esc(label) + '</span></button>';
+  }
+
+  function decorateButton(id, iconName, label) {
+    var btn = document.getElementById(id);
+    if (btn && !btn.querySelector('.icon')) btn.innerHTML = icon(iconName) + '<span>' + esc(label) + '</span>';
   }
 
   function bindActionButtons(root) {
@@ -813,14 +846,57 @@
     var keys = Object.keys(counts);
     if (!keys.length) return '<p class="muted">Sin datos para graficar.</p>';
     var max = Math.max.apply(null, keys.map(function (k) { return counts[k]; }));
-    return keys.map(function (key) {
+    return keys.map(function (key, idx) {
       var pct = max ? Math.round((counts[key] / max) * 100) : 0;
-      return '<div class="bar-row"><strong>' + esc(key) + '</strong><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><span>' + counts[key] + '</span></div>';
+      return '<div class="bar-row"><strong>' + esc(key) + '</strong><div class="bar-track"><div class="bar-fill bar-fill-' + (idx % 6) + '" style="width:' + pct + '%"></div></div><span>' + counts[key] + '</span></div>';
     }).join('');
   }
 
   function kpi(label, value) {
-    return '<div class="kpi"><span>' + esc(label) + '</span><strong>' + value + '</strong></div>';
+    var meta = kpiMeta(label);
+    return '<div class="kpi ' + meta.tone + '"><span class="kpi-label"><span class="kpi-icon">' + icon(meta.icon) + '</span><span>' + esc(label) + '</span></span><strong>' + esc(value) + '</strong></div>';
+  }
+
+  function kpiMeta(label) {
+    var text = String(label || '').toLowerCase();
+    if (/pendiente/.test(text)) return { icon: 'cloud', tone: 'tone-amber' };
+    if (/comunidad/.test(text)) return { icon: 'map', tone: 'tone-cyan' };
+    if (/instrumento/.test(text)) return { icon: 'clipboard', tone: 'tone-indigo' };
+    if (/sync/.test(text)) return { icon: 'sync', tone: 'tone-coral' };
+    if (/estado/.test(text)) return { icon: 'spark', tone: 'tone-green' };
+    return { icon: 'chart', tone: 'tone-green' };
+  }
+
+  function actionIcon(target) {
+    if (target === 'instrumento') return 'clipboard';
+    if (target === 'sync') return 'sync';
+    if (target === 'registros') return 'table';
+    if (target === 'download') return 'download';
+    return 'spark';
+  }
+
+  function sectionIcon(sectionId) {
+    var id = String(sectionId || '').toLowerCase();
+    if (/ubicacion|identificacion/.test(id)) return 'map';
+    if (/vivienda/.test(id)) return 'home';
+    if (/agua|pesca|miel/.test(id)) return 'spark';
+    if (/alimento|madera|recurso|produccion/.test(id)) return 'leaf';
+    if (/cierre|documentacion|organizacion/.test(id)) return 'clipboard';
+    return 'leaf';
+  }
+
+  function ecoFigure() {
+    return '<div class="eco-figure">' +
+      '<span class="eco-plot plot-a"></span><span class="eco-plot plot-b"></span><span class="eco-plot plot-c"></span>' +
+      '<svg viewBox="0 0 280 210" aria-hidden="true">' +
+        '<path class="fig-river" d="M18 156c45-46 75-6 116-43 33-29 50-65 126-69"/>' +
+        '<path class="fig-stem" d="M80 162c28-44 69-77 121-96"/>' +
+        '<path class="fig-leaf fig-leaf-a" d="M86 130c-28-6-47-24-54-52 31 1 52 17 61 48"/>' +
+        '<path class="fig-leaf fig-leaf-b" d="M130 98c-5-31 7-55 37-72 11 31 0 56-31 76"/>' +
+        '<path class="fig-leaf fig-leaf-c" d="M171 78c25-20 54-22 85-5-22 24-50 30-82 11"/>' +
+        '<circle class="fig-dot dot-a" cx="55" cy="65" r="8"/><circle class="fig-dot dot-b" cx="214" cy="65" r="6"/><circle class="fig-dot dot-c" cx="196" cy="136" r="10"/>' +
+      '</svg>' +
+    '</div>';
   }
 
   function setLastSync() {

@@ -88,3 +88,29 @@ Tambien se agrego lectura fallback de la hoja fuente `Encuesta general`: si `REG
 Volver a ejecutar `setupServiciosEcosistemicos()` debe terminar con `success:true` y crear/actualizar las hojas operativas.
 
 La app version `0.1.2` debe poder mostrar registros/dashboard desde `Encuesta general` hasta que empiecen a cargarse nuevas fichas en `REGISTROS`.
+
+## 2026-06-16 - Renovacion visual moderna
+
+### Objetivo
+
+Responder al pedido del usuario de que la app era demasiado aburrida y descolorida, permitiendo salir moderadamente del estandar sobrio sin afectar la operacion de campo.
+
+### Cambios
+
+- App version `0.1.3`.
+- Rediseño de `styles.css` con paleta ampliada: verde institucional, teal, cyan, ambar, coral e indigo.
+- Encabezado superior con gradiente, linea multicolor y mejor jerarquia visual.
+- Navegacion con iconos SVG inline sin dependencias externas.
+- Inicio con bloque hero, figura ecosistemica SVG, chips operativos, KPIs con acentos por tipo y tarjetas diferenciadas.
+- Formulario con secciones coloreadas, iconos tematicos, botones con iconos y estados de seleccion mas visibles.
+- Dashboard con barras multicolor y tarjetas de sincronizacion/registros mas claras.
+- Cache PWA actualizado a `servicios-ecosistemicos-v0.1.3-20260616d`.
+
+### Pruebas locales
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `npx clasp push -f`: OK, 8 archivos GAS subidos.
+- Prueba local con Chrome headless/CDP sobre `http://127.0.0.1:4173/index.html`: OK.
+- Viewport desktop `1280x900`: app shell visible, 7 iconos de navegacion, 4 KPIs, figura visual y `scrollWidth = clientWidth = 1280`.
+- Viewport movil `390x844`: app shell visible, 7 iconos de navegacion, 4 KPIs, figura visual y `scrollWidth = clientWidth = 390`.

@@ -20,3 +20,11 @@ Publicar en `monitorimpactosocial/servicios_ecosistemicos.git` todo lo necesario
 - Drive: `1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow`
 
 Respetar las buenas practicas del manual maestro en `G:\Mi unidad\MANUAL_MAESTRO_FORMATOS_FUNCIONES_APPWEB`.
+
+## Prompt 3
+
+Corregir el acceso y el backend: resolver `Failed to fetch`, crear backend GAS standalone si el script ligado a la planilla bloquea el acceso, quitar `Session.getActiveUser()` de `setupServiciosEcosistemicos()` por falta de scope `userinfo.email`, y lograr que la app lea datos de la base historica cuando aun no haya registros nuevos.
+
+## Prompt 4
+
+La app ya funciona, pero la interfaz es aburrida y descolorida. Modernizar estilos y colores, permitiendo salir moderadamente de la norma institucional, agregar iconos, figuras y bloques con colores distintos sin romper la app web ni la experiencia movil.
