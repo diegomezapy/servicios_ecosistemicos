@@ -3,7 +3,8 @@
 ## IDs operativos
 
 - Sheet ID: `1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4`
-- Script ID: `1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9`
+- Script ID asociado a la planilla: `1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9`
+- Script ID backend standalone: `1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos`
 - Drive folder ID: `1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow`
 - GitHub repo: `https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`
 
@@ -33,10 +34,10 @@ El setup crea estructura y devuelve una contrasena temporal solo si crea usuario
 Deployment configurado en frontend:
 
 ```text
-https://script.google.com/macros/s/AKfycby7WuVYa4ErUiVXtXpgFzRVbusSiql8lxjhZy3QtXk/exec
+https://script.google.com/macros/s/AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU/exec
 ```
 
-Si devuelve HTML `Necesitas acceso`, abrir Apps Script > Implementar > Administrar implementaciones > deployment `@HEAD` y configurar acceso `Anyone / ANYONE_ANONYMOUS`.
+Si devuelve HTML `Necesitas acceso` o redirige a Google Sign In, abrir Apps Script standalone > Implementar > Administrar implementaciones > deployment `@HEAD`, revisar acceso `Anyone / ANYONE_ANONYMOUS` y ejecutar/autorizar manualmente `setupServiciosEcosistemicos()`.
 
 ## Deploy GitHub Pages
 

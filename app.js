@@ -22,6 +22,14 @@
     { id: 'ayuda', label: 'Ayuda', roles: ['admin', 'supervisor', 'cargador', 'viewer'] }
   ];
 
+  var OFFICIAL_ADMINS = [
+    'diego.meza',
+    'osvaldo.gonzalez',
+    'latiffi.chelala',
+    'noelia.mendoza',
+    'rafael.bobadilla'
+  ];
+
   var state = {
     view: 'inicio',
     token: '',
@@ -85,7 +93,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616a').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260616b').catch(function () {});
     }
   }
 
@@ -108,8 +116,30 @@
       showApp();
       await bootstrap();
     } catch (err) {
+      if (isBackendAccessError(err)) {
+        startLocalSession(usuario);
+        msg.textContent = '';
+        toast('warn', 'Backend GAS no disponible. Entraste en modo captura local; las fichas quedaran pendientes.');
+        showApp();
+        render();
+        return;
+      }
       msg.textContent = friendlyError(err);
     }
+  }
+
+  function startLocalSession(usuario) {
+    var normalized = String(usuario || '').trim().toLowerCase();
+    var role = OFFICIAL_ADMINS.indexOf(normalized) !== -1 ? 'admin' : 'cargador';
+    state.token = 'LOCAL-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    state.user = {
+      usuario: normalized,
+      nombre: normalized,
+      correo: '',
+      rol: role,
+      localOnly: true
+    };
+    localStorage.setItem(STORE.session, JSON.stringify({ token: state.token, user: state.user }));
   }
 
   function logout() {
@@ -117,7 +147,7 @@
     state.token = '';
     state.user = null;
     localStorage.removeItem(STORE.session);
-    if (oldToken && isApiConfigured()) {
+    if (oldToken && oldToken.indexOf('LOCAL-') !== 0 && isApiConfigured()) {
       api({ action: 'logout', token: oldToken }).catch(function () {});
     }
     showLogin();
@@ -138,6 +168,10 @@
   }
 
   async function bootstrap() {
+    if (isLocalSession()) {
+      render();
+      return;
+    }
     try {
       var data = await api({ action: 'getBootstrap', token: state.token });
       if (data.catalogs) state.catalogs = mergeCatalogs(INSTRUMENT.catalogs || {}, data.catalogs);
@@ -178,6 +212,15 @@
 
   function isApiConfigured() {
     return CFG.API_URL && CFG.API_URL.indexOf('PASTE_APPS_SCRIPT') === -1;
+  }
+
+  function isLocalSession() {
+    return state.token && state.token.indexOf('LOCAL-') === 0;
+  }
+
+  function isBackendAccessError(err) {
+    var msg = friendlyError(err);
+    return /Failed to fetch|Respuesta no JSON|devolvio HTML|deployment|permiso|Sign in|NetworkError|Load failed/i.test(msg);
   }
 
   function renderNav() {
@@ -435,8 +478,8 @@
     state.saving = true;
     var record = buildRecord();
     try {
-      if (!navigator.onLine || !isApiConfigured()) {
-        enqueue(record, 'Sin conexion o backend no configurado.');
+      if (!navigator.onLine || !isApiConfigured() || isLocalSession()) {
+        enqueue(record, isLocalSession() ? 'Sesion local: pendiente hasta habilitar backend GAS.' : 'Sin conexion o backend no configurado.');
         clearDraftOnly();
         clearFormControls();
         state.view = 'sync';
@@ -501,6 +544,10 @@
     }
     if (!navigator.onLine) {
       toast('warn', 'Sin conexion. Mantengo los pendientes.');
+      return;
+    }
+    if (isLocalSession()) {
+      toast('warn', 'Estas en modo captura local. Cierra sesion e ingresa de nuevo cuando el backend GAS quede habilitado.');
       return;
     }
     var remaining = [];
@@ -796,7 +843,7 @@
     }
     var user = document.getElementById('user-badge');
     if (user) {
-      user.textContent = state.user ? state.user.nombre + ' · ' + state.user.rol : '';
+      user.textContent = state.user ? state.user.nombre + ' · ' + state.user.rol + (state.user.localOnly ? ' · local' : '') : '';
     }
     var label = document.getElementById('last-sync-label');
     if (label) label.textContent = 'Ultima sync: ' + getLastSyncLabel();

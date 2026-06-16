@@ -2,10 +2,10 @@
   window.SE_CONFIG = {
     APP_NAME: 'Servicios Ecosistemicos',
     APP_SUBTITLE: 'Instrumento de relevamiento comunitario',
-    APP_VERSION: '0.1.0',
+    APP_VERSION: '0.1.1',
     BUILD_DATE: '2026-06-16',
     INSTRUMENT_VERSION: '2026-01',
-    API_URL: 'https://script.google.com/macros/s/AKfycby7WuVYa4ErUiVXtXpgFzRVbusSiql8lxjhZy3QtXk/exec',
+    API_URL: 'https://script.google.com/macros/s/AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU/exec',
     SHEET_ID: '1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4',
     SHEET_URL: 'https://docs.google.com/spreadsheets/d/1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4/edit',
     GAS_PROJECT_URL: 'https://script.google.com/u/0/home/projects/1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9/edit',

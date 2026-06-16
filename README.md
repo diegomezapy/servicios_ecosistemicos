@@ -7,13 +7,14 @@ La app esta basada en:
 - Informe: `Actualizacion de Servicios Ecosistemicos en comunidades de Concepcion_Paracel_ATP.pdf`.
 - Base fuente local: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL.xlsx`.
 - Planilla operativa online: https://docs.google.com/spreadsheets/d/1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4/edit
-- Apps Script asociado: https://script.google.com/u/0/home/projects/1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9/edit
+- Apps Script asociado a la planilla: https://script.google.com/u/0/home/projects/1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9/edit
+- Apps Script backend standalone: https://script.google.com/d/1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos/edit
 - Carpeta compartida: https://drive.google.com/drive/folders/1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow
 
 ## Arquitectura
 
 - Frontend publico: GitHub Pages.
-- Backend: Google Apps Script en `gas/`.
+- Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
 - Instrumento: `instrument-schema.js`, version `2026-01`.
@@ -43,7 +44,7 @@ La app esta basada en:
 5. Publicar el Apps Script como Web App:
    - Execute as: Me / USER_DEPLOYING.
    - Access: Anyone / ANYONE_ANONYMOUS, segun politica institucional.
-6. Confirmar que el deployment `@HEAD` quede accesible publicamente. La URL configurada es `https://script.google.com/macros/s/AKfycby7WuVYa4ErUiVXtXpgFzRVbusSiql8lxjhZy3QtXk/exec`.
+6. Confirmar que el deployment `@HEAD` quede accesible publicamente. La URL configurada es `https://script.google.com/macros/s/AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU/exec`.
 7. Publicar GitHub Pages desde la rama `main`, carpeta raiz.
 
 ## Hojas creadas por setup
@@ -60,6 +61,10 @@ La app esta basada en:
 - `VERSIONES`
 
 La hoja fuente `Encuesta general`, si ya existe en la planilla online, no se elimina ni se modifica por el setup.
+
+## Modo captura local
+
+Si Google bloquea temporalmente el Web App y el navegador muestra `Failed to fetch`, la app permite ingresar en modo captura local con cualquier usuario no vacio. Los usuarios de la lista oficial entran como `admin`; los demas como `cargador`. En este modo no se leen datos sensibles del backend y toda ficha queda en `Sincronizacion` como pendiente local hasta que el deployment GAS quede autorizado.
 
 ## Seguridad
 

@@ -43,3 +43,28 @@ Crear la app web para repetir el relevamiento de servicios ecosistemicos ATP-Par
 - Ejecutar `setupServiciosEcosistemicos()` desde Apps Script cuando el propietario autorice scopes.
 - Verificar nuevamente `/exec` cuando se ajuste el permiso.
 - Verificar login y guardado real en Sheets despues de ejecutar setup.
+
+## 2026-06-16 - Hotfix Failed to fetch
+
+### Problema
+
+El usuario reporto que no lograba acceder y la app mostraba `Failed to fetch`. La URL de GitHub Pages cargaba bien, pero el backend GAS devolvia HTML de Google (`No cuentas con el permiso necesario`, `Necesitas acceso` o Sign In) antes de ejecutar `doGet`/`doPost`.
+
+### Diagnostico
+
+- El Apps Script entregado inicialmente esta ligado a la planilla (`parentId` = Sheet ID), por lo que Google exige acceso al documento contenedor antes de ejecutar anonimamente.
+- Se creo un backend Apps Script standalone: `1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos`.
+- Deployment standalone `@HEAD`: `AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU`.
+- El deployment standalone tambien requiere autorizacion manual inicial de la cuenta propietaria para dejar de redirigir a Sign In.
+
+### Cambios
+
+- App version `0.1.1`.
+- `config.js` apunta al backend standalone.
+- Se agrego fallback de login en modo captura local si el backend devuelve HTML, Sign In o falla el fetch.
+- En modo local las fichas se guardan solo en cola pendiente y no se pierden.
+- Se actualizo cache PWA a `servicios-ecosistemicos-v0.1.1-20260616b`.
+
+### Pendiente
+
+Abrir el Apps Script standalone, autorizar scopes ejecutando `setupServiciosEcosistemicos()` y confirmar que `/exec` devuelva JSON `success:true`.
