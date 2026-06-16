@@ -38,7 +38,7 @@ El setup crea estructura y devuelve una contrasena temporal solo si crea usuario
 Deployment configurado en frontend:
 
 ```text
-https://script.google.com/macros/s/AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU/exec
+https://script.google.com/macros/s/AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX/exec
 ```
 
 Si devuelve HTML `Necesitas acceso` o redirige a Google Sign In, abrir Apps Script standalone > Implementar > Administrar implementaciones > deployment `@HEAD`, revisar acceso `Anyone / ANYONE_ANONYMOUS` y ejecutar/autorizar manualmente `setupServiciosEcosistemicos()`.

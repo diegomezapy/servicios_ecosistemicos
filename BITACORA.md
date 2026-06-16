@@ -251,3 +251,25 @@ El backend `/exec` debe seguir revisandose despues de publicar. Si devuelve HTML
 - Formulario publico: mapa de ubicacion con Leaflet, 18 tiles, un pin; click en mapa escribe `latitud=-22.717805` y `longitud=-57.141338`.
 - Mobile publico `390x844`: dashboard con Leaflet activo y sin scroll horizontal (`scrollWidth = clientWidth = 390`).
 - Backend `/exec` vigente: HTTP 200 pero devuelve HTML de Google Sign-In (`IsJson=false`, `HasSignIn=true`); queda pendiente cambiar acceso del deployment Apps Script standalone.
+
+## 2026-06-16 - Conexion a deployment GAS operativo
+
+### Problema resuelto
+
+El deployment anterior seguia devolviendo HTML de Google Sign-In. El usuario publico un nuevo Web App GAS accesible en:
+
+`https://script.google.com/macros/s/AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX/exec`
+
+### Verificacion del endpoint
+
+- `GET /exec?action=health`: HTTP 200.
+- `Content-Type`: `application/json; charset=utf-8`.
+- `success=true`, `status=online`, `appVersion=0.1.6`.
+- `HasSignIn=false`.
+
+### Cambios
+
+- `config.js` ahora usa el nuevo `/exec` operativo.
+- Cache-busting actualizado a `20260616h`.
+- Service worker actualizado a `servicios-ecosistemicos-v0.1.6-20260616h`.
+- `README.md`, `docs/manual_tecnico.md` y secuencia de prompts actualizados.

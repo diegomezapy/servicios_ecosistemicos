@@ -58,7 +58,7 @@ La referencia 2025 es contexto historico. No se mezcla con la planilla operativa
 6. Publicar el Apps Script como Web App:
    - Execute as: Me / USER_DEPLOYING.
    - Access: Anyone / ANYONE_ANONYMOUS, segun politica institucional.
-7. Confirmar que el deployment `@HEAD` quede accesible publicamente. La URL configurada es `https://script.google.com/macros/s/AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU/exec`.
+7. Confirmar que el deployment `@HEAD` quede accesible publicamente. La URL configurada es `https://script.google.com/macros/s/AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX/exec`.
 8. Publicar GitHub Pages desde la rama `main`, carpeta raiz.
 
 ## Hojas creadas por setup

@@ -40,3 +40,7 @@ La app no carga datos y al ejecutar `setupServiciosEcosistemicos()` aparece nuev
 ## Prompt 7
 
 Reintentar porque el tablero mostraba la cantidad de registros de la edicion 2025 aunque el Excel/Sheet online operativo no tenia datos. Corregir para que la linea base 2025 no se mezcle con registros sincronizados, y reemplazar el mapa esquematico por un mapa real visible con pin funcional para ubicacion.
+
+## Prompt 8
+
+Actualizar la app con el nuevo deployment GAS publicado en `https://script.google.com/macros/s/AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX/exec`, verificar que responda JSON y publicar el cache-busting correspondiente.
