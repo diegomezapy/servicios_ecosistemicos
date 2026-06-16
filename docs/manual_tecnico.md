@@ -11,6 +11,7 @@
 ## Archivos principales
 
 - `instrument-schema.js`: definicion visible del instrumento.
+- `map-data.js`: resumen territorial del relevamiento anterior con centroides WGS84, conteos y fuente GIS/Excel.
 - `app.js`: SPA, login, formulario, offline y sincronizacion.
 - `gas/Config.gs`: IDs, version y hojas.
 - `gas/Setup.gs`: creacion de hojas, usuarios, catalogos e instrumento.
@@ -67,6 +68,8 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 `REGISTROS` guarda una fila por ficha con campos clave y `payload_json` completo.
 
 `RESPUESTAS_LARGAS` guarda una fila por respuesta no vacia para analisis, filtros o dashboards posteriores.
+
+`map-data.js` no reemplaza a los datos GIS originales. Publica solo tres puntos de referencia para la vista `Mapa`: `Takuarita`, `Vy'a Renda` y `Takuarendyju`, derivados de `Comunidades_Indigenas_Paracel.shp` y del Excel historico.
 
 ## Roles
 

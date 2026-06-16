@@ -114,3 +114,38 @@ Responder al pedido del usuario de que la app era demasiado aburrida y descolori
 - Prueba local con Chrome headless/CDP sobre `http://127.0.0.1:4173/index.html`: OK.
 - Viewport desktop `1280x900`: app shell visible, 7 iconos de navegacion, 4 KPIs, figura visual y `scrollWidth = clientWidth = 1280`.
 - Viewport movil `390x844`: app shell visible, 7 iconos de navegacion, 4 KPIs, figura visual y `scrollWidth = clientWidth = 390`.
+
+## 2026-06-16 - Vista mapa del relevamiento anterior
+
+### Objetivo
+
+Responder al pedido de identificar donde se ejecuto el relevamiento anterior y crear una vista mapa clara dentro de la app.
+
+### Fuentes revisadas
+
+- Excel fuente: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL.xlsx`, hoja `Encuesta general`, columna `Comunidad Indigena`.
+- GIS local: `Comunidades Paracel / Comunidades Componente Indigenas / Comunidades_Indigenas_Paracel.shp`.
+
+### Comunidades identificadas
+
+- `Takuarita`: 46 registros.
+- `Vy'a Renda`: 36 registros.
+- `Takuarendyju`: 4 registros.
+- Total: 86 registros historicos.
+
+### Cambios
+
+- App version `0.1.4`.
+- Nuevo archivo `map-data.js` con centroides WGS84, conteos y metadatos de fuente.
+- Nuevo modulo de navegacion `Mapa`, visible para admin, supervisor, cargador y viewer.
+- Nueva vista con mapa SVG offline, marcadores proporcionales por cantidad de fichas, tarjetas laterales con distrito/pueblo/coordenadas y fuente GIS/Excel.
+- `service-worker.js` incluye `map-data.js` en el `APP_SHELL`.
+- Cache PWA actualizado a `servicios-ecosistemicos-v0.1.4-20260616e`.
+
+### Pruebas locales
+
+- `npm run check`: OK.
+- `npx clasp push -f`: OK, 8 archivos GAS subidos.
+- Chrome headless/CDP desktop `1280x900`: 3 marcadores, 3 tarjetas, `scrollWidth = clientWidth = 1265`.
+- Chrome headless/CDP movil `390x844`: 3 marcadores, 3 tarjetas, `scrollWidth = clientWidth = bodyScrollWidth = 390`.
+- Captura visual desktop y movil revisada: rotulos de Takuarita, Vy'a Renda y Takuarendyju legibles, sin scroll horizontal.

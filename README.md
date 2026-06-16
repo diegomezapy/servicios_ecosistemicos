@@ -25,9 +25,20 @@ La app esta basada en:
 - Instrumento: formulario por secciones para nueva ficha.
 - Registros: revision de fichas cargadas.
 - Dashboard: conteos operativos por comunidad.
+- Mapa: vista offline del relevamiento anterior con centroides GIS, conteos por comunidad y fuente de datos.
 - Sincronizacion: envio de fichas pendientes.
 - Administracion: enlaces a Sheet, GAS y Drive para rol admin.
 - Ayuda: flujo operativo de uso.
+
+## Relevamiento anterior mapeado
+
+El Excel fuente `Encuesta general` registra 86 fichas historicas en:
+
+- `Takuarita`: 46 registros.
+- `Vy'a Renda`: 36 registros.
+- `Takuarendyju`: 4 registros.
+
+La vista `Mapa` usa `map-data.js` con centroides convertidos desde la capa GIS `Comunidades_Indigenas_Paracel.shp` (`EPSG:32721` a WGS84). Solo se publica el resumen territorial necesario para orientar el trabajo de campo, no la base completa ni archivos GIS pesados.
 
 ## Instalacion tecnica
 

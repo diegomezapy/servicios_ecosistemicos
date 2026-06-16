@@ -3,6 +3,7 @@
 
   var CFG = window.SE_CONFIG || {};
   var INSTRUMENT = window.SE_INSTRUMENT || { catalogs: {}, sections: [] };
+  var HISTORICAL_MAP = window.SE_HISTORICAL_MAP || { featureCollection: { features: [] }, totalRecords: 0 };
   var STORE = {
     session: 'se_session_v1',
     draft: 'se_draft_v1',
@@ -17,6 +18,7 @@
     { id: 'instrumento', label: 'Instrumento', icon: 'clipboard', roles: ['admin', 'supervisor', 'cargador'] },
     { id: 'registros', label: 'Registros', icon: 'table', roles: ['admin', 'supervisor', 'cargador', 'viewer'] },
     { id: 'dashboard', label: 'Dashboard', icon: 'chart', roles: ['admin', 'supervisor', 'viewer'] },
+    { id: 'mapa', label: 'Mapa', icon: 'map', roles: ['admin', 'supervisor', 'cargador', 'viewer'] },
     { id: 'sync', label: 'Sincronizacion', icon: 'sync', roles: ['admin', 'supervisor', 'cargador'] },
     { id: 'admin', label: 'Administracion', icon: 'settings', roles: ['admin'] },
     { id: 'ayuda', label: 'Ayuda', icon: 'help', roles: ['admin', 'supervisor', 'cargador', 'viewer'] }
@@ -93,7 +95,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616d').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260616e').catch(function () {});
     }
   }
 
@@ -274,6 +276,7 @@
     if (state.view === 'instrumento') renderSurvey();
     if (state.view === 'registros') renderRecords();
     if (state.view === 'dashboard') renderDashboard();
+    if (state.view === 'mapa') renderMap();
     if (state.view === 'sync') renderSync();
     if (state.view === 'admin') renderAdmin();
     if (state.view === 'ayuda') renderHelp();
@@ -301,6 +304,7 @@
         '<div class="quick-actions">' +
           actionButton('Nueva ficha', 'instrumento', 'primary') +
           actionButton('Enviar pendientes', 'sync', 'secondary') +
+          actionButton('Mapa anterior', 'mapa', 'secondary') +
           actionButton('Ver registros', 'registros', 'secondary') +
           actionButton('Descargar instrumento CSV', 'download', 'ghost') +
         '</div>' +
@@ -739,6 +743,172 @@
     };
   }
 
+  function renderMap() {
+    var el = document.getElementById('view-mapa');
+    var features = historicalMapFeatures();
+    var total = features.reduce(function (sum, feature) {
+      return sum + Number((feature.properties || {}).registros || 0);
+    }, 0);
+    el.innerHTML =
+      '<div class="section-head"><div><p class="eyebrow">Linea de base territorial</p><h2>Mapa del relevamiento anterior</h2></div></div>' +
+      '<div class="kpi-grid">' +
+        kpi('Registros historicos', total || HISTORICAL_MAP.totalRecords || 0) +
+        kpi('Comunidades', features.length) +
+        kpi('Fuente GIS', 'EPSG:32721') +
+        kpi('Vista', 'Offline') +
+      '</div>' +
+      '<div class="map-layout">' +
+        '<div class="map-panel">' +
+          '<div class="card-title">' + icon('map') + '<h3>' + esc(HISTORICAL_MAP.title || 'Relevamiento anterior') + '</h3></div>' +
+          '<p class="muted">' + esc(HISTORICAL_MAP.summary || '') + '</p>' +
+          mapSvg(features) +
+        '</div>' +
+        '<aside class="map-sidebar">' +
+          '<div class="card map-source-card"><div class="card-title">' + icon('leaf') + '<h3>Comunidades relevadas</h3></div>' +
+            '<p class="muted">Cada punto corresponde al centroide GIS del poligono comunitario usado como referencia.</p>' +
+          '</div>' +
+          mapCommunityCards(features) +
+          '<div class="card map-source-card"><h3>Fuentes usadas</h3>' +
+            '<p><strong>Registros:</strong> ' + esc(HISTORICAL_MAP.sourceRecords || '') + '</p>' +
+            '<p><strong>GIS:</strong> ' + esc(HISTORICAL_MAP.sourceGis || '') + '</p>' +
+            '<p class="small">' + esc(HISTORICAL_MAP.crs || '') + '</p>' +
+          '</div>' +
+        '</aside>' +
+      '</div>';
+    bindMapInteractions(el, features);
+  }
+
+  function historicalMapFeatures() {
+    return ((HISTORICAL_MAP.featureCollection || {}).features || []).filter(function (feature) {
+      return feature && feature.geometry && Array.isArray(feature.geometry.coordinates);
+    });
+  }
+
+  function mapSvg(features) {
+    if (!features.length) return '<div class="empty-map">Sin datos GIS disponibles.</div>';
+    var projection = createMapProjection(features, 1000, 620, 92);
+    var route = features.map(function (feature, idx) {
+      var p = projection.project(feature);
+      return (idx ? 'L' : 'M') + Math.round(p.x) + ' ' + Math.round(p.y);
+    }).join(' ');
+    return '<div class="map-canvas" role="img" aria-label="Mapa de comunidades del relevamiento anterior">' +
+      '<svg class="historical-map-svg" viewBox="0 0 1000 620" focusable="false" aria-hidden="true">' +
+        '<defs>' +
+          '<pattern id="map-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="rgba(15,118,110,0.12)" stroke-width="1"/></pattern>' +
+        '</defs>' +
+        '<rect class="map-bg" x="0" y="0" width="1000" height="620" rx="18"></rect>' +
+        '<rect x="28" y="28" width="944" height="564" rx="14" fill="url(#map-grid)"></rect>' +
+        '<path class="map-route" d="' + route + '"></path>' +
+        features.map(function (feature, idx) { return mapMarker(feature, idx, projection); }).join('') +
+        '<g class="north-arrow"><path d="M918 74 940 126 918 116 896 126Z"></path><text x="918" y="62">N</text></g>' +
+        '<text class="map-note" x="42" y="574">Centroides GIS WGS84. Los tamanos representan cantidad de fichas 2025.</text>' +
+      '</svg>' +
+    '</div>';
+  }
+
+  function createMapProjection(features, width, height, padding) {
+    var coords = features.map(featureCoords);
+    var lons = coords.map(function (coord) { return coord[0]; });
+    var lats = coords.map(function (coord) { return coord[1]; });
+    var minLon = Math.min.apply(null, lons);
+    var maxLon = Math.max.apply(null, lons);
+    var minLat = Math.min.apply(null, lats);
+    var maxLat = Math.max.apply(null, lats);
+    if (minLon === maxLon) {
+      minLon -= 0.01;
+      maxLon += 0.01;
+    }
+    if (minLat === maxLat) {
+      minLat -= 0.01;
+      maxLat += 0.01;
+    }
+    return {
+      project: function (feature) {
+        var coord = featureCoords(feature);
+        var x = padding + ((coord[0] - minLon) / (maxLon - minLon)) * (width - padding * 2);
+        var y = height - padding - ((coord[1] - minLat) / (maxLat - minLat)) * (height - padding * 2);
+        return { x: x, y: y, lon: coord[0], lat: coord[1] };
+      }
+    };
+  }
+
+  function featureCoords(feature) {
+    var coord = (feature.geometry || {}).coordinates || [0, 0];
+    return [Number(coord[0]) || 0, Number(coord[1]) || 0];
+  }
+
+  function mapMarker(feature, idx, projection) {
+    var props = feature.properties || {};
+    var p = projection.project(feature);
+    var id = props.id || ('comunidad-' + idx);
+    var color = mapColor(feature, idx);
+    var records = Number(props.registros || 0);
+    var radius = Math.max(14, Math.min(34, 11 + Math.sqrt(Math.max(records, 1)) * 2.6));
+    var labelX = clamp(p.x + Number(props.labelDx || 28), 34, 778);
+    var labelY = clamp(p.y + Number(props.labelDy || -38), 42, 540);
+    return '<g class="map-marker" data-community-id="' + esc(id) + '" tabindex="0" role="button" aria-label="' + esc(props.comunidad || '') + '">' +
+      '<line class="map-leader" x1="' + round(p.x) + '" y1="' + round(p.y) + '" x2="' + round(labelX) + '" y2="' + round(labelY) + '"></line>' +
+      '<circle class="map-pulse" cx="' + round(p.x) + '" cy="' + round(p.y) + '" r="' + round(radius + 9) + '" style="fill:' + color + '"></circle>' +
+      '<circle class="map-dot" cx="' + round(p.x) + '" cy="' + round(p.y) + '" r="' + round(radius) + '" style="fill:' + color + '"></circle>' +
+      '<text class="map-count" x="' + round(p.x) + '" y="' + round(p.y + 5) + '">' + esc(records) + '</text>' +
+      '<g class="map-label" transform="translate(' + round(labelX) + ' ' + round(labelY) + ')">' +
+        '<rect x="0" y="-30" width="184" height="60" rx="8"></rect>' +
+        '<text x="12" y="-7">' + esc(props.comunidad || '') + '</text>' +
+        '<text class="map-label-sub" x="12" y="16">' + esc(records + ' fichas - ' + (props.distrito || '')) + '</text>' +
+      '</g>' +
+    '</g>';
+  }
+
+  function mapCommunityCards(features) {
+    return '<div class="map-community-list">' + features.map(function (feature, idx) {
+      var props = feature.properties || {};
+      var coord = featureCoords(feature);
+      var color = mapColor(feature, idx);
+      return '<button type="button" class="community-map-card" data-community-id="' + esc(props.id || idx) + '" style="--point-color:' + color + '">' +
+        '<span class="community-rank">' + esc(props.registros || 0) + '</span>' +
+        '<span class="community-card-body"><strong>' + esc(props.comunidad || '') + '</strong>' +
+          '<span>' + esc((props.distrito || '') + ', ' + (props.departamento || '')) + '</span>' +
+          '<span>' + esc((props.pueblo || '') + ' - ' + (props.familia || '')) + '</span>' +
+          '<span class="small">' + esc('Lat ' + coord[1].toFixed(6) + ' / Lon ' + coord[0].toFixed(6)) + '</span>' +
+        '</span>' +
+      '</button>';
+    }).join('') + '</div>';
+  }
+
+  function bindMapInteractions(root, features) {
+    function selectCommunity(id) {
+      Array.prototype.forEach.call(root.querySelectorAll('[data-community-id]'), function (node) {
+        node.classList.toggle('is-active', node.getAttribute('data-community-id') === id);
+      });
+    }
+    Array.prototype.forEach.call(root.querySelectorAll('[data-community-id]'), function (node) {
+      node.addEventListener('click', function () {
+        selectCommunity(node.getAttribute('data-community-id'));
+      });
+      node.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          selectCommunity(node.getAttribute('data-community-id'));
+        }
+      });
+    });
+    if (features[0] && features[0].properties) selectCommunity(features[0].properties.id);
+  }
+
+  function mapColor(feature, idx) {
+    var colors = ['#0f766e', '#0891b2', '#d99a18', '#e45d43', '#4f46e5'];
+    var color = ((feature.properties || {}).color || colors[idx % colors.length]);
+    return /^#[0-9a-f]{6}$/i.test(color) ? color : colors[idx % colors.length];
+  }
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function round(value) {
+    return Math.round(value * 10) / 10;
+  }
+
   function renderSync() {
     var el = document.getElementById('view-sync');
     el.innerHTML =
@@ -871,6 +1041,7 @@
     if (target === 'instrumento') return 'clipboard';
     if (target === 'sync') return 'sync';
     if (target === 'registros') return 'table';
+    if (target === 'mapa') return 'map';
     if (target === 'download') return 'download';
     return 'spark';
   }

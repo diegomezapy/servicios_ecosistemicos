@@ -993,6 +993,207 @@ tbody tr:nth-child(even) {
   background: var(--lime);
 }
 
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.map-panel {
+  min-width: 0;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(224, 247, 251, 0.55)),
+    #fff;
+  box-shadow: var(--soft-shadow);
+}
+
+.map-canvas {
+  width: 100%;
+  min-width: 0;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e7f5ee;
+  border: 1px solid #c7ded6;
+}
+
+.historical-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 320px;
+}
+
+.map-bg {
+  fill: #f6fbf9;
+}
+
+.map-route {
+  fill: none;
+  stroke: rgba(79, 70, 229, 0.28);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 12;
+}
+
+.map-leader {
+  stroke: rgba(29, 43, 58, 0.32);
+  stroke-width: 1.7;
+  stroke-dasharray: 4 5;
+}
+
+.map-pulse {
+  opacity: 0.18;
+}
+
+.map-dot {
+  stroke: #fff;
+  stroke-width: 5;
+  filter: drop-shadow(0 10px 16px rgba(6, 51, 32, 0.22));
+}
+
+.map-count {
+  fill: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map-marker {
+  cursor: pointer;
+  outline: 0;
+}
+
+.map-marker.is-active .map-pulse {
+  opacity: 0.32;
+}
+
+.map-marker.is-active .map-dot {
+  stroke: #fff7b1;
+  stroke-width: 7;
+}
+
+.map-label rect {
+  fill: rgba(255, 255, 255, 0.94);
+  stroke: rgba(15, 118, 110, 0.24);
+  stroke-width: 1;
+}
+
+.map-label text {
+  fill: var(--forest-dark);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.map-label .map-label-sub {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.north-arrow path {
+  fill: var(--forest);
+}
+
+.north-arrow text,
+.map-note {
+  fill: var(--muted);
+  font-weight: 900;
+}
+
+.north-arrow text {
+  font-size: 18px;
+  text-anchor: middle;
+}
+
+.map-note {
+  font-size: 15px;
+}
+
+.map-sidebar {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.map-community-list {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.community-map-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 0.76rem;
+  align-items: start;
+  padding: 0.82rem;
+  text-align: left;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--soft-shadow);
+}
+
+.community-map-card:hover,
+.community-map-card.is-active {
+  border-color: var(--point-color);
+  box-shadow: 0 12px 26px rgba(15, 118, 110, 0.14);
+}
+
+.community-rank {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--point-color);
+  font-size: 1.24rem;
+  font-weight: 950;
+}
+
+.community-card-body {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.community-card-body strong,
+.community-card-body span {
+  overflow-wrap: anywhere;
+}
+
+.community-card-body strong {
+  color: var(--forest-dark);
+  font-size: 1.03rem;
+}
+
+.community-card-body span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.map-source-card p {
+  margin: 0.45rem 0 0;
+}
+
+.empty-map {
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  color: var(--muted);
+  font-weight: 850;
+}
+
 .sync-list {
   display: grid;
   gap: 0.65rem;
@@ -1064,7 +1265,8 @@ tbody tr:nth-child(even) {
   .topbar,
   .section-head,
   .home-hero,
-  .home-grid {
+  .home-grid,
+  .map-layout {
     display: grid;
     grid-template-columns: 1fr;
   }
@@ -1143,6 +1345,14 @@ tbody tr:nth-child(even) {
 
   .bar-row {
     grid-template-columns: 1fr;
+  }
+
+  .historical-map-svg {
+    min-height: 280px;
+  }
+
+  .map-note {
+    font-size: 18px;
   }
 
   .section-summary {

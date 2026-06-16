@@ -45,6 +45,22 @@
 | `etiqueta` | Etiqueta legible. |
 | `valor` | Valor guardado; multiseleccion separada por barra vertical. |
 
+## map-data.js
+
+Resumen territorial estatico usado por la vista `Mapa`. No contiene fichas individuales.
+
+| Campo | Descripcion |
+| --- | --- |
+| `comunidad` | Nombre normalizado mostrado en la app. |
+| `registros` | Cantidad de fichas historicas del Excel fuente. |
+| `distrito` | Distrito asociado en la capa GIS. |
+| `departamento` | Departamento asociado en la capa GIS. |
+| `pueblo` | Pueblo indigena segun capa GIS. |
+| `familia` | Familia linguistica segun capa GIS. |
+| `viviendasGis` | Cantidad de viviendas registrada en la capa GIS cuando esta disponible. |
+| `gisNombre` | Nombre de referencia usado para encontrar el poligono o localidad en GIS. |
+| `coordinates` | Punto WGS84 `[longitud, latitud]` del centroide GIS. |
+
 ## Secciones del instrumento
 
 - Identificacion y consentimiento.

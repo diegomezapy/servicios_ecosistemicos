@@ -28,3 +28,7 @@ Corregir el acceso y el backend: resolver `Failed to fetch`, crear backend GAS s
 ## Prompt 4
 
 La app ya funciona, pero la interfaz es aburrida y descolorida. Modernizar estilos y colores, permitiendo salir moderadamente de la norma institucional, agregar iconos, figuras y bloques con colores distintos sin romper la app web ni la experiencia movil.
+
+## Prompt 5
+
+Identificar cuales fueron las comunidades donde se ejecuto el relevamiento anterior y usar los datos GIS locales de `Archivos de Jose Nicolas Duarte - GIS PARACEL (NICO)` para crear una vista mapa que muestre con claridad donde se tomaron los datos anteriormente.
