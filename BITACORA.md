@@ -378,3 +378,11 @@ La vista `Registros cargados` seguia mostrando el mensaje anterior: `La planilla
 - `npm run check`: OK.
 - Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
 - Chrome headless local con 86 historicos simulados y 0 registros 2026: KPIs `Linea base 2025 = 86`, `Edicion 2026 = 0`, `Total visible = 86`, 86 filas historicas visibles, mensaje anterior ausente, sin scroll horizontal.
+
+### Deployment y verificacion publica
+
+- `npx clasp deployments`: deployment operativo `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX` en version `@11`, descripcion `Servicios Ecosistemicos registros historicos 2025 v0.1.8`.
+- Healthcheck `/exec`: `appVersion 0.1.8`, `status online`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616j`: `index.html`, `config.js`, `app.js` y `service-worker.js` sirven `0.1.8` / `20260616j`.
+- Google Sheets CSV: `REFERENCIA_2025` devuelve 87 lineas incluyendo encabezado, equivalentes a 86 registros historicos; `RESUMEN_REFERENCIA_2025` devuelve `TOTAL = 86`.
+- Chrome headless publico movil `390x844`: version `0.1.8`, KPIs `Linea base 2025 = 86`, `Edicion 2026 = 0`, `Pendientes = 0`, `Total visible = 86`, tabla `Linea base 2025 - registros historicos` con 86 filas, mensaje anterior ausente y sin scroll horizontal.
