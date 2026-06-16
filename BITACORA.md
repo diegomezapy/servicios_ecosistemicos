@@ -33,11 +33,13 @@ Crear la app web para repetir el relevamiento de servicios ecosistemicos ATP-Par
 - Deployment detectado: `AKfycby7WuVYa4ErUiVXtXpgFzRVbusSiql8lxjhZy3QtXk @HEAD`.
 - Deployment versionado creado: `AKfycbwbwtGByEDS1IsVEyCHOv81s5r3Etn-z_XJCXB4qBM0KeKf1PxZ2Thw9qsB2NHHiauH @1`.
 - Verificacion `/exec`: bloqueada por permisos de Apps Script; Google devuelve HTML `Necesitas acceso`. Falta editar el deployment para `Anyone / ANYONE_ANONYMOUS`.
+- Commit inicial publicado: `66d7888514d444c97b4bb04c7fb026b37c8f93bb`.
+- GitHub Pages activado desde `main /`.
+- URL publica verificada HTTP 200: `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
 
 ### Pendientes de despliegue vivo
 
 - Editar deployment `@HEAD` en Apps Script para acceso `Anyone / ANYONE_ANONYMOUS`.
 - Ejecutar `setupServiciosEcosistemicos()` desde Apps Script cuando el propietario autorice scopes.
-- Commit/push a GitHub.
-- Activar GitHub Pages desde rama `main` raiz.
-- Verificar URL publica, `/exec`, login y guardado real en Sheets.
+- Verificar nuevamente `/exec` cuando se ajuste el permiso.
+- Verificar login y guardado real en Sheets despues de ejecutar setup.
