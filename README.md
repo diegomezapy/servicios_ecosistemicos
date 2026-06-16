@@ -7,8 +7,8 @@ La app esta basada en:
 - Informe: `Actualizacion de Servicios Ecosistemicos en comunidades de Concepcion_Paracel_ATP.pdf`.
 - Base fuente local: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL.xlsx`.
 - Planilla operativa online: https://docs.google.com/spreadsheets/d/1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4/edit
-- Apps Script asociado a la planilla: https://script.google.com/u/0/home/projects/1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9/edit
-- Apps Script backend standalone: https://script.google.com/d/1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos/edit
+- Apps Script backend standalone correcto: https://script.google.com/d/1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos/edit
+- Apps Script asociado a la planilla, legado/no usar para setup: https://script.google.com/u/0/home/projects/1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9/edit
 - Carpeta compartida: https://drive.google.com/drive/folders/1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow
 
 ## Arquitectura
@@ -47,16 +47,17 @@ La vista `Mapa` usa `map-data.js` con centroides convertidos desde la capa GIS `
    ```powershell
    npx clasp push -f
    ```
-3. Ejecutar en Apps Script la funcion:
+3. Abrir el Apps Script backend standalone y ejecutar alli la funcion:
    ```javascript
    setupServiciosEcosistemicos()
    ```
-4. Copiar la contrasena temporal devuelta si se crearon usuarios nuevos y cambiarla en la hoja `USUARIOS`.
-5. Publicar el Apps Script como Web App:
+4. No ejecutar el setup en el Apps Script asociado a la planilla vieja: esa copia puede conservar llamadas antiguas a `Session.getActiveUser()` y pedir el scope innecesario `userinfo.email`.
+5. Copiar la contrasena temporal devuelta si se crearon usuarios nuevos y cambiarla en la hoja `USUARIOS`.
+6. Publicar el Apps Script como Web App:
    - Execute as: Me / USER_DEPLOYING.
    - Access: Anyone / ANYONE_ANONYMOUS, segun politica institucional.
-6. Confirmar que el deployment `@HEAD` quede accesible publicamente. La URL configurada es `https://script.google.com/macros/s/AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU/exec`.
-7. Publicar GitHub Pages desde la rama `main`, carpeta raiz.
+7. Confirmar que el deployment `@HEAD` quede accesible publicamente. La URL configurada es `https://script.google.com/macros/s/AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU/exec`.
+8. Publicar GitHub Pages desde la rama `main`, carpeta raiz.
 
 ## Hojas creadas por setup
 

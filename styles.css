@@ -993,6 +993,135 @@ tbody tr:nth-child(even) {
   background: var(--lime);
 }
 
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.dashboard-map-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dashboard-map-card .map-canvas {
+  margin-top: 0;
+}
+
+.message-inline {
+  margin: 0 0 1rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.message-inline.warn {
+  border-color: #f1d28b;
+  background: var(--amber-soft);
+  color: #6f4a00;
+}
+
+.location-map-card {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #b9ded2;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(231, 245, 238, 0.96), rgba(224, 247, 251, 0.62)),
+    #fff;
+  box-shadow: var(--soft-shadow);
+}
+
+.location-map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.location-map-head h4 {
+  margin: 0 0 0.24rem;
+  color: var(--forest-dark);
+  font-size: 1rem;
+}
+
+.location-map-head p {
+  margin: 0;
+}
+
+.location-map-canvas {
+  overflow: hidden;
+  border: 1px solid #c7ded6;
+  border-radius: 8px;
+  background: #f6fbf9;
+}
+
+.location-map-svg {
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.location-ref-marker circle {
+  opacity: 0.88;
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.location-ref-marker text {
+  fill: var(--muted);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.survey-pin {
+  cursor: grab;
+  outline: 0;
+}
+
+.survey-pin:active {
+  cursor: grabbing;
+}
+
+.survey-pin-shadow {
+  fill: rgba(6, 51, 32, 0.18);
+}
+
+.survey-pin-body {
+  fill: var(--coral);
+  stroke: #fff;
+  stroke-width: 5;
+  filter: drop-shadow(0 14px 18px rgba(6, 51, 32, 0.24));
+}
+
+.survey-pin-core {
+  fill: #fff;
+}
+
+.survey-pin-text {
+  fill: var(--coral);
+  font-size: 14px;
+  font-weight: 950;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.location-map-status {
+  margin-top: 0.65rem;
+  color: var(--forest-dark);
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
 .map-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
@@ -1266,6 +1395,7 @@ tbody tr:nth-child(even) {
   .section-head,
   .home-hero,
   .home-grid,
+  .dashboard-grid,
   .map-layout {
     display: grid;
     grid-template-columns: 1fr;
@@ -1288,6 +1418,10 @@ tbody tr:nth-child(even) {
 
   .form-actions {
     position: static;
+  }
+
+  .location-map-head {
+    display: grid;
   }
 }
 

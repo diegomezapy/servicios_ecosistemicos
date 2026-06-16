@@ -11,8 +11,9 @@
 1. Entrar en `Instrumento`.
 2. Completar las secciones del formulario.
 3. Usar `Tomar GPS` si el dispositivo lo permite.
-4. Guardar borrador si la carga queda incompleta.
-5. Presionar `Guardar ficha`.
+4. En la seccion `Ubicacion, vivienda y servicios`, revisar el mapa de ubicacion: tocar el mapa coloca el pin y arrastrar el pin corrige la posicion. La app actualiza `Latitud` y `Longitud`.
+5. Guardar borrador si la carga queda incompleta.
+6. Presionar `Guardar ficha`.
 
 Si falta un campo obligatorio, la app desplaza la pantalla al primer campo faltante y lo resalta.
 
@@ -29,6 +30,8 @@ Para enviar pendientes:
 ## Revision
 
 En `Registros` se ven las fichas recientes. Los usuarios cargadores ven sus propias fichas; administradores y supervisores pueden revisar el conjunto operativo.
+
+Si el backend no responde, `Registros` y `Dashboard` muestran una linea base historica resumida para que la app no quede vacia mientras se corrige el acceso del Apps Script.
 
 ## Descarga del instrumento
 

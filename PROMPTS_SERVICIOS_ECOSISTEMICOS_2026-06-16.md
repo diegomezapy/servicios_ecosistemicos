@@ -32,3 +32,7 @@ La app ya funciona, pero la interfaz es aburrida y descolorida. Modernizar estil
 ## Prompt 5
 
 Identificar cuales fueron las comunidades donde se ejecuto el relevamiento anterior y usar los datos GIS locales de `Archivos de Jose Nicolas Duarte - GIS PARACEL (NICO)` para crear una vista mapa que muestre con claridad donde se tomaron los datos anteriormente.
+
+## Prompt 6
+
+La app no carga datos y al ejecutar `setupServiciosEcosistemicos()` aparece nuevamente `Session.getActiveUser` con scope `userinfo.email`. Corregir la referencia al Apps Script correcto, reforzar la lectura/fallback de datos y agregar en el registro de ubicacion un mapa donde se pueda ver, colocar y mover el pin. El mapa del tablero tampoco debe quedar vacio.

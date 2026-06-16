@@ -157,3 +157,43 @@ Responder al pedido de identificar donde se ejecuto el relevamiento anterior y c
 - GitHub Pages verificado HTTP 200 en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616e`.
 - Assets publicos verificados: `index.html` referencia `map-data.js?v=20260616e` y `app.js?v=20260616e`; `service-worker.js` sirve cache `servicios-ecosistemicos-v0.1.4-20260616e`.
 - Prueba Chrome headless/CDP sobre URL publica: version `0.1.4`, `window.SE_HISTORICAL_MAP.totalRecords = 86`, 3 marcadores, 3 tarjetas y `scrollWidth = clientWidth = 1243`.
+
+## 2026-06-16 - Hotfix backend, tablero y ubicacion con pin
+
+### Problema reportado
+
+- La app no cargaba datos.
+- Al ejecutar `setupServiciosEcosistemicos()` reaparecia el error `Session.getActiveUser` con scope `userinfo.email`.
+- El registro de ubicacion necesitaba ver mapa, colocar pin y moverlo.
+- El mapa/tablero no debia quedar vacio.
+
+### Diagnostico
+
+- El `Setup.gs` local y el backend standalone ya no contienen `Session.getActiveUser()`.
+- `config.js` seguia mostrando en Administracion el enlace al Apps Script viejo asociado a la planilla (`1rX...`), donde podia quedar una copia antigua de `Setup.gs`.
+- El `/exec` vigente `AKfycbyxHdNvkOxZOo9xdqFfWS9kX_1DtFqn9U4XwDXrXwU` respondio HTML de Google Sign-In, no JSON; falta editar el acceso del Web App en Apps Script.
+- `npx clasp run setupServiciosEcosistemicos` no pudo ejecutarse por API: `Unable to run script function`.
+- Se creo una prueba de deployment `AKfycbxZL14nF-g80HywFUP6mp7BBzMMZQee5BM7_CX6xVua0pLLg6vdfCBWRyuqWTTp68aQ @4`, devolvio 403 y fue eliminado para no dejar endpoints confusos.
+
+### Cambios
+
+- App version `0.1.5`.
+- `config.js` ahora apunta el enlace Admin al backend standalone `1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos`.
+- `README.md` y `docs/manual_tecnico.md` marcan el Apps Script asociado a la planilla como legado/no usar para setup.
+- El dashboard usa `map-data.js` como fallback si el backend no devuelve fichas: muestra 86 registros base, 3 comunidades, barras y mapa territorial.
+- La vista Registros muestra resumen historico por comunidad si no llegan fichas individuales desde backend.
+- El formulario incorpora mapa de ubicacion en la seccion `Ubicacion, vivienda y servicios`; tocar el mapa coloca el pin, arrastrarlo lo mueve y actualiza `latitud`/`longitud`.
+- Cache PWA actualizado a `servicios-ecosistemicos-v0.1.5-20260616f`.
+
+### Pruebas locales
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `npx clasp push -f`: OK, 8 archivos GAS subidos al standalone.
+- Chrome headless/CDP local: dashboard version `0.1.5`, 3 barras, 3 marcadores, `Registros base = 86`, `scrollWidth = clientWidth = 1243`.
+- Chrome headless/CDP local: en el formulario, clic sobre mapa completo `latitud=-22.687975`, `longitud=-56.906419`, mueve el pin y no genera scroll horizontal.
+- Chrome headless/CDP movil `390x844`: dashboard con 3 barras y 3 marcadores, formulario con clic sobre mapa `latitud=-22.682411`, `longitud=-56.911339`, `scrollWidth = clientWidth = bodyScrollWidth = 390`.
+
+### Pendiente operativo
+
+Abrir el Apps Script standalone correcto, ejecutar/autorizar `setupServiciosEcosistemicos()` y editar el deployment `@HEAD` para acceso `Anyone / ANYONE_ANONYMOUS`. Hasta entonces el frontend muestra linea base local y captura offline, pero el backend `/exec` seguira bloqueado por Google Sign-In.

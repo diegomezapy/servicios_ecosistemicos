@@ -3,8 +3,8 @@
 ## IDs operativos
 
 - Sheet ID: `1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4`
-- Script ID asociado a la planilla: `1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9`
-- Script ID backend standalone: `1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos`
+- Script ID backend standalone correcto: `1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos`
+- Script ID asociado a la planilla, legado/no usar para setup: `1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9`
 - Drive folder ID: `1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow`
 - GitHub repo: `https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`
 
@@ -29,6 +29,8 @@ Luego ejecutar:
 ```javascript
 setupServiciosEcosistemicos()
 ```
+
+El setup debe ejecutarse en el backend standalone. No usar el script asociado a la planilla original: puede conservar una copia antigua con `Session.getActiveUser()` y pedir el scope innecesario `userinfo.email`.
 
 El setup crea estructura y devuelve una contrasena temporal solo si crea usuarios nuevos. Esa contrasena no queda versionada.
 
