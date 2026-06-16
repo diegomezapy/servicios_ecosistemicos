@@ -1006,10 +1006,6 @@ tbody tr:nth-child(even) {
   overflow: hidden;
 }
 
-.dashboard-map-card .map-canvas {
-  margin-top: 0;
-}
-
 .message-inline {
   margin: 0 0 1rem;
   padding: 0.8rem 0.9rem;
@@ -1061,6 +1057,52 @@ tbody tr:nth-child(even) {
   border: 1px solid #c7ded6;
   border-radius: 8px;
   background: #f6fbf9;
+}
+
+.leaflet-map-shell {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.leaflet-real-map {
+  width: 100%;
+  min-height: 430px;
+  border: 1px solid #c7ded6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d8ede8;
+  z-index: 1;
+}
+
+.location-real-map {
+  min-height: 430px;
+  border: 0;
+  border-radius: 0;
+}
+
+.leaflet-map-fallback,
+.location-map-fallback {
+  display: block;
+}
+
+.leaflet-loaded .leaflet-map-fallback,
+.location-map-card.leaflet-loaded .location-map-fallback {
+  display: none;
+}
+
+.leaflet-label {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.18rem 0.38rem;
+  color: var(--forest-dark);
+  font: 900 12px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 4px 12px rgba(6, 51, 32, 0.14);
+}
+
+.leaflet-popup-content {
+  color: var(--text);
+  font: 700 13px/1.35 Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
 .location-map-svg {
@@ -1323,6 +1365,31 @@ tbody tr:nth-child(even) {
   font-weight: 850;
 }
 
+.reference-card {
+  margin-top: 1rem;
+}
+
+.reference-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.reference-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.62rem 0.72rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.reference-row span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
 .sync-list {
   display: grid;
   gap: 0.65rem;
@@ -1483,6 +1550,11 @@ tbody tr:nth-child(even) {
 
   .historical-map-svg {
     min-height: 280px;
+  }
+
+  .leaflet-real-map,
+  .location-real-map {
+    min-height: 330px;
   }
 
   .map-note {

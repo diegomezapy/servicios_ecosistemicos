@@ -31,7 +31,9 @@ Para enviar pendientes:
 
 En `Registros` se ven las fichas recientes. Los usuarios cargadores ven sus propias fichas; administradores y supervisores pueden revisar el conjunto operativo.
 
-Si el backend no responde, `Registros` y `Dashboard` muestran una linea base historica resumida para que la app no quede vacia mientras se corrige el acceso del Apps Script.
+Si la planilla operativa aun no tiene fichas sincronizadas, `Dashboard` muestra `0` en registros sincronizados y deja la referencia 2025 en un bloque separado. Esa referencia sirve para ubicar el relevamiento anterior, pero no reemplaza a los datos nuevos.
+
+En `Mapa` se ve el mapa base real con las comunidades del relevamiento anterior. Si el telefono no puede cargar OpenStreetMap, la app muestra una referencia esquematica local.
 
 ## Descarga del instrumento
 

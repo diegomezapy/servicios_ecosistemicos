@@ -1,4 +1,4 @@
-const CACHE_NAME = 'servicios-ecosistemicos-v0.1.5-20260616f';
+const CACHE_NAME = 'servicios-ecosistemicos-v0.1.6-20260616g';
 const APP_SHELL = [
   './',
   './index.html',
@@ -29,6 +29,7 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
   if (url.hostname.includes('script.google.com')) return;
   event.respondWith(
     caches.match(request).then((cached) => {

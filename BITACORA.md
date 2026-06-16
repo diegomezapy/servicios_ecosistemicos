@@ -206,3 +206,35 @@ Abrir el Apps Script standalone correcto, ejecutar/autorizar `setupServiciosEcos
 - Prueba Chrome headless/CDP sobre URL publica: version `0.1.5`, dashboard con 3 barras y 3 marcadores, registros con 3 filas resumen, mapa de ubicacion actualiza `latitud=-22.701090` y `longitud=-56.911090`, `scrollWidth = clientWidth = 1243`.
 - Service worker publico verificado con cache `servicios-ecosistemicos-v0.1.5-20260616f`.
 - Backend `/exec` verificado: HTTP 200 pero devuelve HTML de Google Sign-In (`IsJson=false`, `HasSignIn=true`); requiere ajuste manual de acceso en Apps Script standalone.
+
+## 2026-06-16 - Reintento tablero sin mezcla 2025 y mapa real
+
+### Problema reportado
+
+El tablero mostraba 86 registros como si fueran datos de la edicion nueva, pero la planilla online operativa no tenia fichas en `REGISTROS`. Ademas, el mapa debia ser un mapa base real y no solo una referencia esquematica.
+
+### Cambios
+
+- App version `0.1.6`.
+- Se retiro el fallback backend y las funciones legacy que devolvian la hoja historica `Encuesta general` como filas vivas cuando `REGISTROS` estaba vacia.
+- El dashboard ahora cuenta solo registros sincronizados desde la planilla operativa: si no hay datos nuevos muestra `Registros sincronizados = 0`.
+- La linea base 2025 queda como bloque separado `Referencia 2025`, con total `86`, barras por comunidad y advertencia de que no son datos vivos.
+- `Registros` lista solo fichas sincronizadas y muestra la referencia 2025 en una tarjeta separada.
+- Dashboard, vista `Mapa` y mapa de ubicacion del formulario usan Leaflet/OpenStreetMap como mapa base real.
+- Se mantiene fallback SVG local si Leaflet o los tiles no cargan.
+- El service worker ya no intercepta recursos externos, para no bloquear Leaflet/OpenStreetMap.
+- Al abrir secciones del formulario se recalcula el tamaño de los mapas Leaflet; tocar o arrastrar el pin actualiza `latitud` y `longitud`.
+- Cache PWA actualizado a `servicios-ecosistemicos-v0.1.6-20260616g`.
+
+### Pruebas locales
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- Chrome headless local: dashboard con `Registros sincronizados = 0`, `Referencia 2025 = 86`, Leaflet activo, 9 tiles, 3 marcadores y sin scroll horizontal.
+- Chrome headless local: vista `Mapa` con Leaflet activo, 12 tiles, 3 marcadores, `Vista = Mapa real`.
+- Chrome headless local: mapa de ubicacion con Leaflet activo, 18 tiles; click en mapa escribe `latitud=-22.717805` y `longitud=-57.141338`.
+- Chrome headless movil `390x844`: dashboard con Leaflet activo y sin scroll horizontal (`scrollWidth = clientWidth = 390`).
+
+### Pendiente operativo
+
+El backend `/exec` debe seguir revisandose despues de publicar. Si devuelve HTML de Google Sign-In, el bloqueo sigue siendo de acceso del deployment Apps Script y debe corregirse manualmente en el backend standalone.

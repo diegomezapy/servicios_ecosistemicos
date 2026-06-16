@@ -24,8 +24,8 @@ La app esta basada en:
 - Inicio: estado general, pendientes offline y accesos rapidos.
 - Instrumento: formulario por secciones para nueva ficha.
 - Registros: revision de fichas cargadas.
-- Dashboard: conteos operativos por comunidad.
-- Mapa: vista offline del relevamiento anterior con centroides GIS, conteos por comunidad y fuente de datos.
+- Dashboard: conteos sincronizados desde la planilla operativa; la referencia 2025 queda separada y no cuenta como registro vivo.
+- Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
 - Sincronizacion: envio de fichas pendientes.
 - Administracion: enlaces a Sheet, GAS y Drive para rol admin.
 - Ayuda: flujo operativo de uso.
@@ -38,7 +38,9 @@ El Excel fuente `Encuesta general` registra 86 fichas historicas en:
 - `Vy'a Renda`: 36 registros.
 - `Takuarendyju`: 4 registros.
 
-La vista `Mapa` usa `map-data.js` con centroides convertidos desde la capa GIS `Comunidades_Indigenas_Paracel.shp` (`EPSG:32721` a WGS84). Solo se publica el resumen territorial necesario para orientar el trabajo de campo, no la base completa ni archivos GIS pesados.
+La vista `Mapa` usa `map-data.js` con centroides convertidos desde la capa GIS `Comunidades_Indigenas_Paracel.shp` (`EPSG:32721` a WGS84). Solo se publica el resumen territorial necesario para orientar el trabajo de campo, no la base completa ni archivos GIS pesados. El mapa base se carga con Leaflet/OpenStreetMap; si no hay internet o fallan los tiles, la app mantiene una referencia esquematica local.
+
+La referencia 2025 es contexto historico. No se mezcla con la planilla operativa online ni se cuenta como `Registros sincronizados` cuando `REGISTROS` esta vacia.
 
 ## Instalacion tecnica
 

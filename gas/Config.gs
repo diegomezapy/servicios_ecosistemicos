@@ -1,6 +1,6 @@
 var SE_CONFIG = {
   APP_NAME: 'Servicios Ecosistemicos',
-  APP_VERSION: '0.1.5',
+  APP_VERSION: '0.1.6',
   INSTRUMENT_VERSION: '2026-01',
   SHEET_ID: '1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4',
   DRIVE_FOLDER_ID: '1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow',
@@ -28,8 +28,6 @@ var SE_SHEETS = {
   ERRORES: 'ERRORES',
   VERSIONES: 'VERSIONES'
 };
-
-var SE_SOURCE_SHEET = 'Encuesta general';
 
 var SE_HEADERS = {
   CONFIG: ['parametro', 'valor', 'descripcion', 'activo'],

@@ -36,3 +36,7 @@ Identificar cuales fueron las comunidades donde se ejecuto el relevamiento anter
 ## Prompt 6
 
 La app no carga datos y al ejecutar `setupServiciosEcosistemicos()` aparece nuevamente `Session.getActiveUser` con scope `userinfo.email`. Corregir la referencia al Apps Script correcto, reforzar la lectura/fallback de datos y agregar en el registro de ubicacion un mapa donde se pueda ver, colocar y mover el pin. El mapa del tablero tampoco debe quedar vacio.
+
+## Prompt 7
+
+Reintentar porque el tablero mostraba la cantidad de registros de la edicion 2025 aunque el Excel/Sheet online operativo no tenia datos. Corregir para que la linea base 2025 no se mezcle con registros sincronizados, y reemplazar el mapa esquematico por un mapa real visible con pin funcional para ubicacion.

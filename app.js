@@ -4,6 +4,8 @@
   var CFG = window.SE_CONFIG || {};
   var INSTRUMENT = window.SE_INSTRUMENT || { catalogs: {}, sections: [] };
   var HISTORICAL_MAP = window.SE_HISTORICAL_MAP || { featureCollection: { features: [] }, totalRecords: 0 };
+  var leafletMaps = {};
+  var locationMarker = null;
   var STORE = {
     session: 'se_session_v1',
     draft: 'se_draft_v1',
@@ -95,7 +97,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616f').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260616g').catch(function () {});
     }
   }
 
@@ -341,6 +343,7 @@
         section.open = true;
         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
         setActiveSection(btn.getAttribute('data-section'));
+        setTimeout(refreshVisibleLeafletMaps, 160);
       }
     });
 
@@ -358,6 +361,11 @@
       '<button type="submit" class="primary">' + icon('clipboard') + '<span>Guardar ficha</span></button>' +
     '</div>';
 
+    Array.prototype.forEach.call(form.querySelectorAll('details.form-section'), function (section) {
+      section.addEventListener('toggle', function () {
+        if (section.open) setTimeout(refreshVisibleLeafletMaps, 160);
+      });
+    });
     form.addEventListener('input', function () {
       updateConditionalFields();
       updateLocationMapPin();
@@ -693,7 +701,10 @@
     return '<div class="location-map-card" data-location-map>' +
       '<div class="location-map-head"><div><h4>Mapa de ubicacion de la ficha</h4><p class="muted">Toque el mapa para colocar el pin o arrastrelo si necesita corregir la posicion.</p></div>' +
       '<button type="button" class="secondary" data-location-gps>' + icon('gps') + '<span>Usar GPS</span></button></div>' +
-      '<div class="location-map-canvas">' + locationMapSvg(features) + '</div>' +
+      '<div class="location-map-canvas">' +
+        '<div id="location-real-map" class="leaflet-real-map location-real-map" aria-label="Mapa real para ubicar la ficha"></div>' +
+        '<div class="location-map-fallback">' + locationMapSvg(features) + '</div>' +
+      '</div>' +
       '<div class="location-map-status" data-location-status>Sin pin confirmado.</div>' +
     '</div>';
   }
@@ -734,10 +745,14 @@
   function bindLocationMap() {
     var holder = document.querySelector('[data-location-map]');
     if (!holder) return;
-    var svg = holder.querySelector('.location-map-svg');
-    var pin = holder.querySelector('[data-survey-pin]');
     var gps = holder.querySelector('[data-location-gps]');
     if (gps) gps.onclick = captureGps;
+    if (initLocationLeafletMap(holder)) {
+      updateLocationMapPin();
+      return;
+    }
+    var svg = holder.querySelector('.location-map-svg');
+    var pin = holder.querySelector('[data-survey-pin]');
     if (!svg || !pin) return;
     var dragging = false;
 
@@ -773,17 +788,75 @@
     updateLocationMapPin();
   }
 
+  function initLocationLeafletMap(holder) {
+    var el = document.getElementById('location-real-map');
+    var features = historicalMapFeatures();
+    if (!el || !leafletAvailable()) return false;
+    resetLeafletMap('location-real-map');
+    locationMarker = null;
+    var map = L.map(el, { scrollWheelZoom: false, tap: true });
+    addBaseTiles(map);
+    var bounds = [];
+    features.forEach(function (feature, idx) {
+      var coord = featureCoords(feature);
+      var props = feature.properties || {};
+      var latLng = [coord[1], coord[0]];
+      bounds.push(latLng);
+      L.circleMarker(latLng, {
+        radius: 7,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: mapColor(feature, idx),
+        fillOpacity: 0.86
+      }).addTo(map).bindTooltip(esc(props.comunidad || ''), { permanent: true, direction: 'top', offset: [0, -8], className: 'leaflet-label' });
+    });
+    var coord = currentLocationCoord() || defaultLocationCoord(features);
+    var markerLatLng = [coord.lat, coord.lon];
+    bounds.push(markerLatLng);
+    locationMarker = L.marker(markerLatLng, { draggable: true, autoPan: true }).addTo(map).bindPopup('Pin de la ficha');
+    locationMarker.on('click', function () {
+      var latLng = locationMarker.getLatLng();
+      setLocationFields({ lat: latLng.lat, lon: latLng.lng });
+      updateLocationMapPin();
+      autosaveDraft();
+    });
+    locationMarker.on('dragend', function () {
+      var latLng = locationMarker.getLatLng();
+      setLocationFields({ lat: latLng.lat, lon: latLng.lng });
+      updateLocationMapPin();
+      autosaveDraft();
+    });
+    map.on('click', function (ev) {
+      setLocationFields({ lat: ev.latlng.lat, lon: ev.latlng.lng });
+      updateLocationMapPin();
+      autosaveDraft();
+    });
+    if (bounds.length === 1) map.setView(bounds[0], 12);
+    else map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+    leafletMaps['location-real-map'] = map;
+    holder.classList.add('leaflet-loaded');
+    setTimeout(function () { map.invalidateSize(); }, 220);
+    return true;
+  }
+
   function updateLocationMapPin() {
     var holder = document.querySelector('[data-location-map]');
     if (!holder) return;
     var pin = holder.querySelector('[data-survey-pin]');
     var status = holder.querySelector('[data-location-status]');
+    var current = currentLocationCoord();
+    var coord = current || defaultLocationCoord(historicalMapFeatures());
+    if (locationMarker && leafletMaps['location-real-map']) {
+      locationMarker.setLatLng([coord.lat, coord.lon]);
+      if (status) {
+        status.textContent = current ? 'Pin: Lat ' + current.lat.toFixed(6) + ' / Lon ' + current.lon.toFixed(6) : 'Pin sugerido en el centro del area. Toque o arrastre para confirmar.';
+      }
+      return;
+    }
     if (!pin) return;
-    var coord = currentLocationCoord() || defaultLocationCoord(historicalMapFeatures());
     var p = locationProjection().project(coordToFeature(coord));
     pin.setAttribute('transform', 'translate(' + round(p.x) + ' ' + round(p.y) + ')');
     if (status) {
-      var current = currentLocationCoord();
       status.textContent = current ? 'Pin: Lat ' + current.lat.toFixed(6) + ' / Lon ' + current.lon.toFixed(6) : 'Pin sugerido en el centro del area. Toque o arrastre para confirmar.';
     }
   }
@@ -839,15 +912,21 @@
 
   function renderRecords() {
     var el = document.getElementById('view-registros');
-    var rows = state.records || [];
-    var fallbackRows = rows.length ? [] : historicalRecordRows();
+    var rows = liveRecords(state.records || []);
+    var referenceRows = historicalRecordRows();
     el.innerHTML =
       '<div class="section-head"><div><p class="eyebrow">Revision</p><h2>Registros cargados</h2></div>' +
       '<div class="action-row"><button id="refresh-records" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div></div>' +
-      (fallbackRows.length ? '<p class="message-inline warn">El backend no devolvio fichas individuales; se muestra un resumen de la linea base historica por comunidad.</p>' : '') +
+      (!rows.length ? '<p class="message-inline warn">La planilla operativa no devolvio registros sincronizados. La referencia 2025 se muestra separada y no cuenta como datos vivos.</p>' : '') +
       '<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Comunidad</th><th>Representante</th><th>Encuestador</th><th>Estado</th><th>Version</th></tr></thead><tbody>' +
-      (rows.length ? rows.map(recordRow).join('') : (fallbackRows.length ? fallbackRows.map(recordRow).join('') : '<tr><td colspan="6">Sin registros visibles todavia.</td></tr>')) +
-      '</tbody></table></div>';
+      (rows.length ? rows.map(recordRow).join('') : '<tr><td colspan="6">Sin registros sincronizados desde Sheets.</td></tr>') +
+      '</tbody></table></div>' +
+      '<div class="card reference-card"><div class="card-title">' + icon('map') + '<h3>Referencia 2025 no sincronizada</h3></div>' +
+        '<p class="muted">Estos son conteos historicos extraidos del Excel local/GIS y no filas cargadas en la planilla operativa online.</p>' +
+        '<div class="reference-list">' + referenceRows.map(function (row) {
+          return '<div class="reference-row"><strong>' + esc(row.comunidad_indigena) + '</strong><span>' + esc(row.nombre_representante) + '</span></div>';
+        }).join('') + '</div>' +
+      '</div>';
     document.getElementById('refresh-records').onclick = refreshRecords;
   }
 
@@ -894,27 +973,26 @@
   function renderDashboard() {
     var el = document.getElementById('view-dashboard');
     var totals = computeLocalTotals();
-    var counts = countByCommunity(state.records);
+    var counts = countByCommunity(liveRecords(state.records || []));
+    var referenceCounts = historicalCommunityCounts();
     var features = historicalMapFeatures();
     var hasLiveCounts = Object.keys(counts).length > 0;
-    if (!hasLiveCounts) counts = historicalCommunityCounts();
-    var displayTotal = totals.records || historicalRecordsTotal();
-    var displayCommunities = totals.communities || Object.keys(counts).length;
     el.innerHTML =
       '<div class="section-head"><div><p class="eyebrow">Indicadores</p><h2>Dashboard operativo</h2></div>' +
       '<button id="refresh-dashboard" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div>' +
       '<div class="kpi-grid">' +
-        kpi(hasLiveCounts ? 'Registros' : 'Registros base', displayTotal) +
+        kpi('Registros sincronizados', totals.records) +
         kpi('Pendientes', state.pending.length) +
-        kpi('Comunidades', displayCommunities) +
-        kpi('Ultima sync', esc(getLastSyncLabel())) +
+        kpi('Comunidades sincronizadas', totals.communities) +
+        kpi('Referencia 2025', historicalRecordsTotal()) +
       '</div>' +
-      (!hasLiveCounts ? '<p class="message-inline warn">El backend no devolvio fichas nuevas; se muestra la linea base historica local para que el tablero no quede vacio.</p>' : '') +
+      (!hasLiveCounts ? '<p class="message-inline warn">La planilla operativa no devolvio registros sincronizados. La referencia 2025 se muestra como contexto separado, no como datos vivos.</p>' : '') +
       '<div class="dashboard-grid">' +
-        '<div class="card chart-card"><div class="card-title">' + icon('chart') + '<h3>Registros por comunidad</h3></div><div class="bar-list">' + bars(counts) + '</div></div>' +
-        '<div class="card dashboard-map-card"><div class="card-title">' + icon('map') + '<h3>Mapa territorial</h3></div>' + mapSvg(features) + '</div>' +
+        '<div class="card chart-card"><div class="card-title">' + icon('chart') + '<h3>Registros sincronizados por comunidad</h3></div><div class="bar-list">' + bars(counts) + '</div></div>' +
+        '<div class="card chart-card reference-card"><div class="card-title">' + icon('leaf') + '<h3>Referencia 2025 no sincronizada</h3></div><div class="bar-list">' + bars(referenceCounts) + '</div></div>' +
+        '<div class="card dashboard-map-card"><div class="card-title">' + icon('map') + '<h3>Mapa real de referencia 2025</h3></div>' + leafletMapShell('dashboard-real-map', features, 'Referencia territorial 2025') + '</div>' +
       '</div>';
-    bindMapInteractions(el, features);
+    initReferenceLeafletMap('dashboard-real-map', features);
     document.getElementById('refresh-dashboard').onclick = async function () {
       try {
         var data = await api({ action: 'getDashboard', token: state.token });
@@ -942,13 +1020,13 @@
         kpi('Registros historicos', total || HISTORICAL_MAP.totalRecords || 0) +
         kpi('Comunidades', features.length) +
         kpi('Fuente GIS', 'EPSG:32721') +
-        kpi('Vista', 'Offline') +
+        kpi('Vista', 'Mapa real') +
       '</div>' +
       '<div class="map-layout">' +
         '<div class="map-panel">' +
           '<div class="card-title">' + icon('map') + '<h3>' + esc(HISTORICAL_MAP.title || 'Relevamiento anterior') + '</h3></div>' +
           '<p class="muted">' + esc(HISTORICAL_MAP.summary || '') + '</p>' +
-          mapSvg(features) +
+          leafletMapShell('historical-real-map', features, 'Comunidades del relevamiento anterior') +
         '</div>' +
         '<aside class="map-sidebar">' +
           '<div class="card map-source-card"><div class="card-title">' + icon('leaf') + '<h3>Comunidades relevadas</h3></div>' +
@@ -963,12 +1041,85 @@
         '</aside>' +
       '</div>';
     bindMapInteractions(el, features);
+    initReferenceLeafletMap('historical-real-map', features);
   }
 
   function historicalMapFeatures() {
     return ((HISTORICAL_MAP.featureCollection || {}).features || []).filter(function (feature) {
       return feature && feature.geometry && Array.isArray(feature.geometry.coordinates);
     });
+  }
+
+  function leafletMapShell(id, features, label) {
+    return '<div class="leaflet-map-shell" data-map-shell="' + esc(id) + '">' +
+      '<div id="' + esc(id) + '" class="leaflet-real-map" role="img" aria-label="' + esc(label || 'Mapa real') + '"></div>' +
+      '<div class="leaflet-map-fallback">' +
+        '<p class="message-inline warn">No se pudo cargar el mapa base. Se muestra una referencia esquematica.</p>' +
+        mapSvg(features) +
+      '</div>' +
+    '</div>';
+  }
+
+  function initReferenceLeafletMap(id, features) {
+    var el = document.getElementById(id);
+    if (!el || !features.length) return false;
+    if (!leafletAvailable()) return false;
+    resetLeafletMap(id);
+    var map = L.map(el, { scrollWheelZoom: false, tap: true });
+    addBaseTiles(map);
+    var bounds = [];
+    features.forEach(function (feature, idx) {
+      var coord = featureCoords(feature);
+      var props = feature.properties || {};
+      var latLng = [coord[1], coord[0]];
+      bounds.push(latLng);
+      var records = Number(props.registros || 0);
+      L.circleMarker(latLng, {
+        radius: Math.max(9, Math.min(22, 7 + Math.sqrt(Math.max(records, 1)) * 1.8)),
+        color: '#ffffff',
+        weight: 3,
+        fillColor: mapColor(feature, idx),
+        fillOpacity: 0.92
+      }).addTo(map).bindPopup(
+        '<strong>' + esc(props.comunidad || '') + '</strong><br>' +
+        esc(records + ' fichas de referencia 2025') + '<br>' +
+        esc((props.distrito || '') + ', ' + (props.departamento || ''))
+      ).bindTooltip(esc(props.comunidad || ''), { permanent: true, direction: 'top', offset: [0, -12], className: 'leaflet-label' });
+    });
+    if (bounds.length === 1) map.setView(bounds[0], 12);
+    else map.fitBounds(bounds, { padding: [34, 34], maxZoom: 12 });
+    leafletMaps[id] = map;
+    var shell = el.closest('.leaflet-map-shell');
+    if (shell) shell.classList.add('leaflet-loaded');
+    setTimeout(function () { map.invalidateSize(); }, 180);
+    return true;
+  }
+
+  function leafletAvailable() {
+    return !!(window.L && L.map && L.tileLayer);
+  }
+
+  function resetLeafletMap(id) {
+    if (leafletMaps[id]) {
+      leafletMaps[id].remove();
+      delete leafletMaps[id];
+    }
+  }
+
+  function refreshVisibleLeafletMaps() {
+    Object.keys(leafletMaps).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.offsetParent === null) return;
+      leafletMaps[id].invalidateSize();
+    });
+    updateLocationMapPin();
+  }
+
+  function addBaseTiles(map) {
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
   }
 
   function mapSvg(features) {
@@ -1194,7 +1345,7 @@
   }
 
   function computeLocalTotals() {
-    var records = state.records || [];
+    var records = liveRecords(state.records || []);
     return {
       records: records.length,
       communities: Object.keys(countByCommunity(records)).length || 0
@@ -1202,12 +1353,23 @@
   }
 
   function countByCommunity(records) {
-    return records.reduce(function (acc, record) {
+    return liveRecords(records || []).reduce(function (acc, record) {
       var f = record.form || record;
       var key = f.comunidad_indigena || record.comunidad_indigena || 'Sin comunidad';
       acc[key] = (acc[key] || 0) + 1;
       return acc;
     }, {});
+  }
+
+  function liveRecords(records) {
+    return (records || []).filter(function (record) {
+      return !isReferenceRecord(record);
+    });
+  }
+
+  function isReferenceRecord(record) {
+    var status = String(record.sync_status || record.estado || '').toUpperCase();
+    return status === 'BASE_2025' || String(record.instrument_version || '') === '2025-base' || String(record.id_registro || '').indexOf('BASE2025-') === 0;
   }
 
   function historicalCommunityCounts() {
@@ -1243,6 +1405,7 @@
     var text = String(label || '').toLowerCase();
     if (/pendiente/.test(text)) return { icon: 'cloud', tone: 'tone-amber' };
     if (/comunidad/.test(text)) return { icon: 'map', tone: 'tone-cyan' };
+    if (/referencia/.test(text)) return { icon: 'leaf', tone: 'tone-indigo' };
     if (/instrumento/.test(text)) return { icon: 'clipboard', tone: 'tone-indigo' };
     if (/sync/.test(text)) return { icon: 'sync', tone: 'tone-coral' };
     if (/estado/.test(text)) return { icon: 'spark', tone: 'tone-green' };

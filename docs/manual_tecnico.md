@@ -13,6 +13,7 @@
 - `instrument-schema.js`: definicion visible del instrumento.
 - `map-data.js`: resumen territorial del relevamiento anterior con centroides WGS84, conteos y fuente GIS/Excel.
 - `app.js`: SPA, login, formulario, offline y sincronizacion.
+- `index.html`: incluye Leaflet `1.9.4` por CDN para mapa base real.
 - `gas/Config.gs`: IDs, version y hojas.
 - `gas/Setup.gs`: creacion de hojas, usuarios, catalogos e instrumento.
 - `gas/Data.gs`: guardado de fichas, tabla larga y dashboard.
@@ -72,6 +73,10 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 `RESPUESTAS_LARGAS` guarda una fila por respuesta no vacia para analisis, filtros o dashboards posteriores.
 
 `map-data.js` no reemplaza a los datos GIS originales. Publica solo tres puntos de referencia para la vista `Mapa`: `Takuarita`, `Vy'a Renda` y `Takuarendyju`, derivados de `Comunidades_Indigenas_Paracel.shp` y del Excel historico.
+
+La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard cuenta solamente fichas sincronizadas en la planilla operativa; si `REGISTROS` esta vacia, muestra `0` sincronizados y `86` solo como `Referencia 2025`.
+
+El service worker cachea assets propios, pero no intercepta recursos externos. Esto evita romper la carga de Leaflet/OpenStreetMap y permite que el mapa esquematico local funcione como fallback si el mapa base real no esta disponible.
 
 ## Roles
 

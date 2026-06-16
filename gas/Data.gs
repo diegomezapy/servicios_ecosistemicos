@@ -104,8 +104,7 @@ function seRecentRecords_(session, limit) {
     rows = rows.filter(function(r) { return seNormalize_(r.usuario_carga) === seNormalize_(session.usuario); });
   }
   var records = rows.slice(0, limit || 100).map(sePublicRecord_);
-  if (records.length) return records;
-  return seLegacySourceRecords_(limit || 100);
+  return records;
 }
 
 function sePublicRecord_(row) {
@@ -137,14 +136,6 @@ function seDashboard_(session) {
   if (session.rol === 'cargador') {
     rows = rows.filter(function(r) { return seNormalize_(r.usuario_carga) === seNormalize_(session.usuario); });
   }
-  if (!rows.length) {
-    rows = seLegacySourceRecords_(1000).map(function(r) {
-      return {
-        comunidad_indigena: r.comunidad_indigena,
-        usuario_carga: r.usuario_carga || 'base_2025'
-      };
-    });
-  }
   var byCommunity = {};
   var byUser = {};
   rows.forEach(function(r) {
@@ -158,65 +149,6 @@ function seDashboard_(session) {
     byUser: byUser,
     generatedAt: seIso_()
   };
-}
-
-function seLegacySourceRecords_(limit) {
-  var ss = seSpreadsheet_();
-  var sh = ss.getSheetByName(SE_SOURCE_SHEET);
-  if (!sh || sh.getLastRow() < 3) return [];
-  var lastRow = Math.min(sh.getLastRow(), (limit || 100) + 2);
-  var lastCol = Math.min(sh.getLastColumn(), 20);
-  var values = sh.getRange(1, 1, lastRow, lastCol).getValues();
-  var headers = values[1] || [];
-  var out = [];
-  for (var r = 2; r < values.length; r++) {
-    var row = values[r];
-    if (!row.some(function(v) { return v !== '' && v !== null; })) continue;
-    var form = {
-      fecha_relevamiento: row[2] ? seDateFromValue_(row[2]) : '',
-      comunidad_indigena: row[3] || '',
-      nombre_representante: row[4] || '',
-      reside_desde: row[5] || '',
-      comunidades_frecuenta: row[6] || '',
-      fuente_alimentos: seLegacyMulti_(headers, row, ['Producion propia', ' Compra', 'Donacion', 'Trueque'], 7),
-      lugar_obtencion_alimentos: seLegacyMulti_(headers, row, ['Su comunidad', 'Estancias Vecinas'], 12)
-    };
-    out.push({
-      id_registro: 'BASE2025-' + (row[1] || (r + 1)),
-      local_id: '',
-      created_at: row[2] ? seIsoFromValue_(row[2]) : '',
-      fecha_relevamiento: form.fecha_relevamiento,
-      usuario_carga: 'base_2025',
-      nombre_usuario: 'Base 2025',
-      estado: 'BASE_2025',
-      sync_status: 'BASE_2025',
-      app_version: SE_CONFIG.APP_VERSION,
-      instrument_version: '2025-base',
-      comunidad_indigena: form.comunidad_indigena,
-      nombre_representante: form.nombre_representante,
-      form: form
-    });
-  }
-  return out.reverse();
-}
-
-function seLegacyMulti_(headers, row, labels, startIndex) {
-  var result = [];
-  labels.forEach(function(label, idx) {
-    var value = row[startIndex + idx];
-    if (String(value) === '1' || value === 1 || value === true) result.push(String(label).trim());
-  });
-  return result;
-}
-
-function seDateFromValue_(value) {
-  if (Object.prototype.toString.call(value) === '[object Date]') return seDate_(value);
-  return String(value || '').slice(0, 10);
-}
-
-function seIsoFromValue_(value) {
-  if (Object.prototype.toString.call(value) === '[object Date]') return seIso_(value);
-  return String(value || '');
 }
 
 function seCatalogs_() {
