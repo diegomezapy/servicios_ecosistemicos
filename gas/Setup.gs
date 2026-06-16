@@ -10,7 +10,7 @@ function setupServiciosEcosistemicos() {
     version: SE_CONFIG.APP_VERSION,
     instrument_version: SE_CONFIG.INSTRUMENT_VERSION,
     descripcion: 'Setup inicial o actualizacion de Servicios Ecosistemicos',
-    usuario: Session.getActiveUser().getEmail() || 'script'
+    usuario: 'setup'
   }, SE_HEADERS.VERSIONES);
   return seOk_({
     message: 'Estructura creada/actualizada',

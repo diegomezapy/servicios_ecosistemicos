@@ -1,6 +1,6 @@
 {
   "name": "servicios-ecosistemicos-app",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "App web PARACEL para repetir el relevamiento de servicios ecosistemicos en comunidades.",
   "scripts": {

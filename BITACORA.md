@@ -68,3 +68,23 @@ El usuario reporto que no lograba acceder y la app mostraba `Failed to fetch`. L
 ### Pendiente
 
 Abrir el Apps Script standalone, autorizar scopes ejecutando `setupServiciosEcosistemicos()` y confirmar que `/exec` devuelva JSON `success:true`.
+
+## 2026-06-16 - Fix setup sin Session.getActiveUser y lectura base 2025
+
+### Problema
+
+Al ejecutar `setupServiciosEcosistemicos()` desde Apps Script, el log corto en `Setup.gs:13` con:
+
+`Exception: Specified permissions are not sufficient to call Session.getActiveUser. Required permissions: https://www.googleapis.com/auth/userinfo.email`
+
+### Cambio
+
+Se retiro `Session.getActiveUser().getEmail()` del registro de `VERSIONES`. El setup ahora registra `usuario: setup`, evitando pedir el scope `userinfo.email`, que no es necesario para crear hojas, catalogos, usuarios e instrumento.
+
+Tambien se agrego lectura fallback de la hoja fuente `Encuesta general`: si `REGISTROS` todavia no tiene fichas nuevas, `getBootstrap`, `listSurveys` y `getDashboard` muestran la base historica 2025 como registros `BASE_2025`.
+
+### Resultado esperado
+
+Volver a ejecutar `setupServiciosEcosistemicos()` debe terminar con `success:true` y crear/actualizar las hojas operativas.
+
+La app version `0.1.2` debe poder mostrar registros/dashboard desde `Encuesta general` hasta que empiecen a cargarse nuevas fichas en `REGISTROS`.
