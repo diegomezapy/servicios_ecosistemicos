@@ -273,3 +273,12 @@ El deployment anterior seguia devolviendo HTML de Google Sign-In. El usuario pub
 - Cache-busting actualizado a `20260616h`.
 - Service worker actualizado a `servicios-ecosistemicos-v0.1.6-20260616h`.
 - `README.md`, `docs/manual_tecnico.md` y secuencia de prompts actualizados.
+
+### Publicacion y prueba frontend
+
+- Commit publicado: `7c42c60e1d23bca075f0228c0c46c70c4caaac52`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616h`.
+- Assets publicos: `index.html` referencia `20260616h`, `config.js` contiene el nuevo deployment y `service-worker.js` sirve cache `servicios-ecosistemicos-v0.1.6-20260616h`.
+- Prueba Chrome headless desde la URL publica: `window.SE_CONFIG.API_URL` apunta al nuevo `/exec`.
+- `fetch(GET)` desde navegador al endpoint: HTTP 200, JSON `success=true`, `status=online`.
+- `fetch(POST)` desde navegador con accion de prueba: HTTP 200, JSON de error controlado `Accion no reconocida`, confirmando que el POST llega al GAS y no cae en `Failed to fetch`.
