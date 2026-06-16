@@ -24,7 +24,7 @@ La app esta basada en:
 - Inicio: estado general, pendientes offline y accesos rapidos.
 - Instrumento: formulario por secciones para nueva ficha.
 - Registros: revision de fichas cargadas.
-- Dashboard: conteos sincronizados desde la planilla operativa; la referencia 2025 queda separada y no cuenta como registro vivo.
+- Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
 - Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
 - Sincronizacion: envio de fichas pendientes.
 - Administracion: enlaces a Sheet, GAS y Drive para rol admin.
@@ -40,7 +40,7 @@ El Excel fuente `Encuesta general` registra 86 fichas historicas en:
 
 La vista `Mapa` usa `map-data.js` con centroides convertidos desde la capa GIS `Comunidades_Indigenas_Paracel.shp` (`EPSG:32721` a WGS84). Solo se publica el resumen territorial necesario para orientar el trabajo de campo, no la base completa ni archivos GIS pesados. El mapa base se carga con Leaflet/OpenStreetMap; si no hay internet o fallan los tiles, la app mantiene una referencia esquematica local.
 
-La referencia 2025 es contexto historico. No se mezcla con la planilla operativa online ni se cuenta como `Registros sincronizados` cuando `REGISTROS` esta vacia.
+La referencia 2025 es contexto historico y tambien aparece en el dashboard para comparar con la edicion 2026. No se mezcla dentro de `REGISTROS`: se conserva en `REFERENCIA_2025`, `RESUMEN_REFERENCIA_2025` y `ENCUESTA_GENERAL_2025_RAW`.
 
 ## Instalacion tecnica
 

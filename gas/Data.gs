@@ -139,16 +139,95 @@ function seDashboard_(session) {
   var byCommunity = {};
   var byUser = {};
   rows.forEach(function(r) {
-    var community = r.comunidad_indigena || 'Sin comunidad';
+    var community = seDisplayCommunityName_(r.comunidad_indigena || 'Sin comunidad');
     byCommunity[community] = (byCommunity[community] || 0) + 1;
     byUser[r.usuario_carga || 'Sin usuario'] = (byUser[r.usuario_carga || 'Sin usuario'] || 0) + 1;
   });
+  var reference2025 = seReference2025_();
   return {
     total: rows.length,
     byCommunity: byCommunity,
     byUser: byUser,
+    edition2026: {
+      total: rows.length,
+      byCommunity: byCommunity
+    },
+    reference2025: reference2025,
+    comparison: seComparison2025_2026_(reference2025.byCommunity, byCommunity),
     generatedAt: seIso_()
   };
+}
+
+function seReference2025_() {
+  var byCommunity = {};
+  var source = 'RESUMEN_REFERENCIA_2025';
+  var rows = seRows_(SE_SHEETS.RESUMEN_REFERENCIA_2025);
+  rows.forEach(function(r) {
+    var label = seDisplayCommunityName_(r.comunidad_indigena || '');
+    if (!label || seNormalize_(label) === 'total') return;
+    var count = Number(r.registros_historicos || 0);
+    if (!count) return;
+    byCommunity[label] = (byCommunity[label] || 0) + count;
+  });
+  if (!Object.keys(byCommunity).length) {
+    source = 'REFERENCIA_2025';
+    seRows_(SE_SHEETS.REFERENCIA_2025).forEach(function(r) {
+      var label = seDisplayCommunityName_(r.comunidad_indigena || 'Sin comunidad');
+      byCommunity[label] = (byCommunity[label] || 0) + 1;
+    });
+  }
+  var total = Object.keys(byCommunity).reduce(function(sum, key) {
+    return sum + Number(byCommunity[key] || 0);
+  }, 0);
+  return {
+    year: 2025,
+    sourceSheet: source,
+    total: total,
+    byCommunity: byCommunity
+  };
+}
+
+function seComparison2025_2026_(referenceCounts, currentCounts) {
+  var rows = [];
+  var labels = {};
+  [referenceCounts || {}, currentCounts || {}].forEach(function(counts) {
+    Object.keys(counts).forEach(function(label) {
+      labels[seCommunityKey_(label)] = seDisplayCommunityName_(label);
+    });
+  });
+  Object.keys(labels).forEach(function(key) {
+    var label = labels[key];
+    var base2025 = seCountForCommunity_(referenceCounts, key);
+    var edition2026 = seCountForCommunity_(currentCounts, key);
+    rows.push({
+      comunidad: label,
+      base2025: base2025,
+      edition2026: edition2026,
+      diferencia: edition2026 - base2025,
+      avancePct: base2025 ? edition2026 / base2025 : ''
+    });
+  });
+  rows.sort(function(a, b) {
+    return (b.base2025 + b.edition2026) - (a.base2025 + a.edition2026) || String(a.comunidad).localeCompare(String(b.comunidad));
+  });
+  return rows;
+}
+
+function seCountForCommunity_(counts, key) {
+  counts = counts || {};
+  var found = 0;
+  Object.keys(counts).forEach(function(label) {
+    if (seCommunityKey_(label) === key) found += Number(counts[label] || 0);
+  });
+  return found;
+}
+
+function seCommunityKey_(value) {
+  return seNormalize_(String(value || '').replace(/[´`’]/g, "'")).replace(/\s+/g, ' ');
+}
+
+function seDisplayCommunityName_(value) {
+  return String(value || '').trim().replace(/[´`’]/g, "'");
 }
 
 function seCatalogs_() {

@@ -31,7 +31,7 @@ Para enviar pendientes:
 
 En `Registros` se ven las fichas recientes. Los usuarios cargadores ven sus propias fichas; administradores y supervisores pueden revisar el conjunto operativo.
 
-Si la planilla operativa aun no tiene fichas sincronizadas, `Dashboard` muestra `0` en registros sincronizados y deja la referencia 2025 en un bloque separado. Esa referencia sirve para ubicar el relevamiento anterior, pero no reemplaza a los datos nuevos.
+Si la planilla operativa aun no tiene fichas sincronizadas, `Dashboard` muestra la linea base 2025 y `0` para la edicion 2026. A medida que se carguen fichas nuevas, el tablero suma 2026 y permite comparar por comunidad contra 2025.
 
 En `Mapa` se ve el mapa base real con las comunidades del relevamiento anterior. Si el telefono no puede cargar OpenStreetMap, la app muestra una referencia esquematica local.
 

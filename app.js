@@ -97,7 +97,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616h').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260616i').catch(function () {});
     }
   }
 
@@ -972,24 +972,28 @@
 
   function renderDashboard() {
     var el = document.getElementById('view-dashboard');
-    var totals = computeLocalTotals();
-    var counts = countByCommunity(liveRecords(state.records || []));
-    var referenceCounts = historicalCommunityCounts();
+    var currentCounts = dashboardCurrentCounts();
+    var currentTotal = dashboardCurrentTotal(currentCounts);
+    var currentCommunities = Object.keys(currentCounts).length;
+    var referenceCounts = dashboardReferenceCounts();
+    var referenceTotal = dashboardReferenceTotal(referenceCounts);
+    var comparison = comparisonRows(referenceCounts, currentCounts);
     var features = historicalMapFeatures();
-    var hasLiveCounts = Object.keys(counts).length > 0;
+    var hasLiveCounts = currentTotal > 0;
     el.innerHTML =
       '<div class="section-head"><div><p class="eyebrow">Indicadores</p><h2>Dashboard operativo</h2></div>' +
       '<button id="refresh-dashboard" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div>' +
       '<div class="kpi-grid">' +
-        kpi('Registros sincronizados', totals.records) +
-        kpi('Pendientes', state.pending.length) +
-        kpi('Comunidades sincronizadas', totals.communities) +
-        kpi('Referencia 2025', historicalRecordsTotal()) +
+        kpi('Linea base 2025', referenceTotal) +
+        kpi('Edicion 2026', currentTotal) +
+        kpi('Diferencia 2026', formatSigned(currentTotal - referenceTotal)) +
+        kpi('Comunidades comparadas', comparison.length) +
       '</div>' +
-      (!hasLiveCounts ? '<p class="message-inline warn">La planilla operativa no devolvio registros sincronizados. La referencia 2025 se muestra como contexto separado, no como datos vivos.</p>' : '') +
+      (!hasLiveCounts ? '<p class="message-inline warn">Todavia no hay registros sincronizados de la edicion 2026. Se muestra la linea base 2025 para que el tablero quede listo para comparar cuando ingresen nuevas fichas.</p>' : '') +
       '<div class="dashboard-grid">' +
-        '<div class="card chart-card"><div class="card-title">' + icon('chart') + '<h3>Registros sincronizados por comunidad</h3></div><div class="bar-list">' + bars(counts) + '</div></div>' +
-        '<div class="card chart-card reference-card"><div class="card-title">' + icon('leaf') + '<h3>Referencia 2025 no sincronizada</h3></div><div class="bar-list">' + bars(referenceCounts) + '</div></div>' +
+        '<div class="card chart-card comparison-card"><div class="card-title">' + icon('chart') + '<h3>Comparacion 2025 vs 2026 por comunidad</h3></div>' + comparisonBars(comparison) + comparisonTable(comparison) + '</div>' +
+        '<div class="card chart-card"><div class="card-title">' + icon('chart') + '<h3>Edicion 2026 sincronizada</h3></div><div class="bar-list">' + bars(currentCounts) + '</div></div>' +
+        '<div class="card chart-card reference-card"><div class="card-title">' + icon('leaf') + '<h3>Linea base 2025</h3></div><div class="bar-list">' + bars(referenceCounts) + '</div></div>' +
         '<div class="card dashboard-map-card"><div class="card-title">' + icon('map') + '<h3>Mapa real de referencia 2025</h3></div>' + leafletMapShell('dashboard-real-map', features, 'Referencia territorial 2025') + '</div>' +
       '</div>';
     initReferenceLeafletMap('dashboard-real-map', features);
@@ -1372,10 +1376,93 @@
     return status === 'BASE_2025' || String(record.instrument_version || '') === '2025-base' || String(record.id_registro || '').indexOf('BASE2025-') === 0;
   }
 
+  function dashboardCurrentCounts() {
+    var dashboard = state.dashboard || {};
+    if (dashboard.byCommunity && Object.keys(dashboard.byCommunity).length) {
+      return normalizeCountObject(dashboard.byCommunity);
+    }
+    if (dashboard.edition2026 && dashboard.edition2026.byCommunity && Object.keys(dashboard.edition2026.byCommunity).length) {
+      return normalizeCountObject(dashboard.edition2026.byCommunity);
+    }
+    return countByCommunity(liveRecords(state.records || []));
+  }
+
+  function dashboardCurrentTotal(counts) {
+    var dashboard = state.dashboard || {};
+    if (isFinite(Number(dashboard.total))) return Number(dashboard.total);
+    if (dashboard.edition2026 && isFinite(Number(dashboard.edition2026.total))) return Number(dashboard.edition2026.total);
+    return sumCounts(counts || {});
+  }
+
+  function dashboardReferenceCounts() {
+    var dashboard = state.dashboard || {};
+    if (dashboard.reference2025 && dashboard.reference2025.byCommunity && Object.keys(dashboard.reference2025.byCommunity).length) {
+      return normalizeCountObject(dashboard.reference2025.byCommunity);
+    }
+    return historicalCommunityCounts();
+  }
+
+  function dashboardReferenceTotal(counts) {
+    var dashboard = state.dashboard || {};
+    if (dashboard.reference2025 && isFinite(Number(dashboard.reference2025.total))) return Number(dashboard.reference2025.total);
+    return sumCounts(counts || {}) || historicalRecordsTotal();
+  }
+
+  function normalizeCountObject(counts) {
+    return Object.keys(counts || {}).reduce(function (acc, label) {
+      var clean = normalizeCommunityLabel(label || 'Sin comunidad');
+      acc[clean] = (acc[clean] || 0) + Number(counts[label] || 0);
+      return acc;
+    }, {});
+  }
+
+  function comparisonRows(referenceCounts, currentCounts) {
+    var labels = {};
+    [referenceCounts || {}, currentCounts || {}].forEach(function (counts) {
+      Object.keys(counts).forEach(function (label) {
+        labels[communityKey(label)] = normalizeCommunityLabel(label);
+      });
+    });
+    return Object.keys(labels).map(function (key) {
+      var label = labels[key];
+      var base = countForCommunity(referenceCounts, key);
+      var current = countForCommunity(currentCounts, key);
+      return {
+        comunidad: label,
+        base2025: base,
+        edicion2026: current,
+        diferencia: current - base,
+        avancePct: base ? current / base : ''
+      };
+    }).sort(function (a, b) {
+      return (b.base2025 + b.edicion2026) - (a.base2025 + a.edicion2026) || String(a.comunidad).localeCompare(String(b.comunidad));
+    });
+  }
+
+  function countForCommunity(counts, key) {
+    return Object.keys(counts || {}).reduce(function (sum, label) {
+      return communityKey(label) === key ? sum + Number(counts[label] || 0) : sum;
+    }, 0);
+  }
+
+  function normalizeCommunityLabel(value) {
+    return String(value || '').trim().replace(/[´`’]/g, "'");
+  }
+
+  function communityKey(value) {
+    return normalizeCommunityLabel(value).toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function sumCounts(counts) {
+    return Object.keys(counts || {}).reduce(function (sum, key) {
+      return sum + Number(counts[key] || 0);
+    }, 0);
+  }
+
   function historicalCommunityCounts() {
     return historicalMapFeatures().reduce(function (acc, feature) {
       var props = feature.properties || {};
-      if (props.comunidad) acc[props.comunidad] = Number(props.registros || 0);
+      if (props.comunidad) acc[normalizeCommunityLabel(props.comunidad)] = Number(props.registros || 0);
       return acc;
     }, {});
   }
@@ -1396,6 +1483,42 @@
     }).join('');
   }
 
+  function comparisonBars(rows) {
+    if (!rows.length) return '<p class="muted">Sin comunidades para comparar.</p>';
+    var max = Math.max.apply(null, rows.map(function (row) { return Math.max(row.base2025, row.edicion2026); }));
+    return '<div class="comparison-list">' + rows.map(function (row) {
+      var pctBase = max ? Math.round((row.base2025 / max) * 100) : 0;
+      var pctCurrent = max ? Math.round((row.edicion2026 / max) * 100) : 0;
+      return '<div class="comparison-row">' +
+        '<strong>' + esc(row.comunidad) + '</strong>' +
+        '<div class="comparison-bars">' +
+          '<div class="comparison-bar-line"><span>2025</span><div class="comparison-track"><div class="comparison-fill base" style="width:' + pctBase + '%"></div></div><em>' + esc(row.base2025) + '</em></div>' +
+          '<div class="comparison-bar-line"><span>2026</span><div class="comparison-track"><div class="comparison-fill current" style="width:' + pctCurrent + '%"></div></div><em>' + esc(row.edicion2026) + '</em></div>' +
+        '</div>' +
+        '<span class="' + (row.diferencia < 0 ? 'delta negative' : 'delta positive') + '">' + esc(formatSigned(row.diferencia)) + '</span>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function comparisonTable(rows) {
+    if (!rows.length) return '';
+    return '<div class="table-wrap comparison-table"><table><thead><tr><th>Comunidad</th><th>2025</th><th>2026</th><th>Diferencia</th><th>2026/2025</th></tr></thead><tbody>' +
+      rows.map(function (row) {
+        return '<tr><td>' + esc(row.comunidad) + '</td><td>' + esc(row.base2025) + '</td><td>' + esc(row.edicion2026) + '</td><td>' + esc(formatSigned(row.diferencia)) + '</td><td>' + esc(formatPercent(row.avancePct)) + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>';
+  }
+
+  function formatSigned(value) {
+    var n = Number(value || 0);
+    return (n > 0 ? '+' : '') + String(n);
+  }
+
+  function formatPercent(value) {
+    if (value === '' || value === null || value === undefined || !isFinite(Number(value))) return '';
+    return Math.round(Number(value) * 100) + '%';
+  }
+
   function kpi(label, value) {
     var meta = kpiMeta(label);
     return '<div class="kpi ' + meta.tone + '"><span class="kpi-label"><span class="kpi-icon">' + icon(meta.icon) + '</span><span>' + esc(label) + '</span></span><strong>' + esc(value) + '</strong></div>';
@@ -1405,6 +1528,9 @@
     var text = String(label || '').toLowerCase();
     if (/pendiente/.test(text)) return { icon: 'cloud', tone: 'tone-amber' };
     if (/comunidad/.test(text)) return { icon: 'map', tone: 'tone-cyan' };
+    if (/linea base|2025/.test(text)) return { icon: 'leaf', tone: 'tone-indigo' };
+    if (/edicion|2026/.test(text)) return { icon: 'chart', tone: 'tone-green' };
+    if (/diferencia|variacion/.test(text)) return { icon: 'sync', tone: 'tone-coral' };
     if (/referencia/.test(text)) return { icon: 'leaf', tone: 'tone-indigo' };
     if (/instrumento/.test(text)) return { icon: 'clipboard', tone: 'tone-indigo' };
     if (/sync/.test(text)) return { icon: 'sync', tone: 'tone-coral' };

@@ -321,3 +321,32 @@ Conteos verificados:
 - El deployment se actualizo temporalmente a `@7` y `@8` para ejecutar la carga.
 - Luego se retiro la accion temporal, se subio nuevamente el backend limpio y se redeployo el mismo endpoint como version `@9`.
 - Verificacion final: llamar `seedReference2025Temporary` devuelve JSON con `Accion no reconocida`, confirmando que la accion de carga ya no existe en produccion.
+
+## 2026-06-16 - Dashboard comparativo 2025 vs 2026
+
+### Objetivo
+
+El usuario aclaro que los datos anteriores del 2025 tambien deben mostrarse en el tablero, y que los nuevos registros 2026 deben ir sumandose para comparar resultados.
+
+### Cambios
+
+- App version `0.1.7`.
+- Cache-busting actualizado a `20260616i`.
+- Backend `seDashboard_()` ahora devuelve:
+  - `edition2026`: total y conteo por comunidad desde `REGISTROS`.
+  - `reference2025`: total y conteo por comunidad desde `RESUMEN_REFERENCIA_2025`, con fallback a `REFERENCIA_2025`.
+  - `comparison`: filas comparativas 2025/2026 por comunidad.
+- Frontend `Dashboard` reemplaza el criterio anterior por KPIs comparativos:
+  - `Linea base 2025`.
+  - `Edicion 2026`.
+  - `Diferencia 2026`.
+  - `Comunidades comparadas`.
+- Se agrego tarjeta `Comparacion 2025 vs 2026 por comunidad` con barras dobles y tabla: comunidad, 2025, 2026, diferencia y avance 2026/2025.
+- Si todavia no hay registros 2026, el tablero muestra 2025 y deja 2026 en cero, sin ocultar la comparacion.
+
+### Pruebas locales
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- Chrome headless local con datos simulados: `Linea base 2025 = 86`, `Edicion 2026 = 7`, `Diferencia 2026 = -79`, 3 comunidades comparadas, sin scroll horizontal.
+- Chrome headless movil `390x844` sin datos 2026: `Linea base 2025 = 86`, `Edicion 2026 = 0`, `Diferencia 2026 = -86`, 3 comunidades comparadas, sin scroll horizontal.

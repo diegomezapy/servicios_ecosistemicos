@@ -1006,6 +1006,94 @@ tbody tr:nth-child(even) {
   overflow: hidden;
 }
 
+.comparison-card {
+  grid-column: 1 / -1;
+}
+
+.comparison-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 210px) 1fr minmax(52px, auto);
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.72rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.comparison-row strong {
+  overflow-wrap: anywhere;
+}
+
+.comparison-bars {
+  display: grid;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.comparison-bar-line {
+  display: grid;
+  grid-template-columns: 46px 1fr 42px;
+  gap: 0.52rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.comparison-bar-line span,
+.comparison-bar-line em {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 850;
+}
+
+.comparison-track {
+  height: 13px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf3f0;
+}
+
+.comparison-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.comparison-fill.base {
+  background: var(--indigo);
+}
+
+.comparison-fill.current {
+  background: var(--forest);
+}
+
+.delta {
+  justify-self: end;
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.delta.positive {
+  color: var(--forest-dark);
+  background: var(--lime-soft);
+}
+
+.delta.negative {
+  color: #793308;
+  background: var(--amber-soft);
+}
+
+.comparison-table {
+  margin-top: 1rem;
+}
+
 .message-inline {
   margin: 0 0 1rem;
   padding: 0.8rem 0.9rem;
@@ -1546,6 +1634,18 @@ tbody tr:nth-child(even) {
 
   .bar-row {
     grid-template-columns: 1fr;
+  }
+
+  .comparison-row {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-bar-line {
+    grid-template-columns: 42px 1fr 36px;
+  }
+
+  .delta {
+    justify-self: start;
   }
 
   .historical-map-svg {

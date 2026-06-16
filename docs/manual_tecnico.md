@@ -74,7 +74,7 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 
 `map-data.js` no reemplaza a los datos GIS originales. Publica solo tres puntos de referencia para la vista `Mapa`: `Takuarita`, `Vy'a Renda` y `Takuarendyju`, derivados de `Comunidades_Indigenas_Paracel.shp` y del Excel historico.
 
-La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard cuenta solamente fichas sincronizadas en la planilla operativa; si `REGISTROS` esta vacia, muestra `0` sincronizados y `86` solo como `Referencia 2025`.
+La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard toma `REGISTROS` como edicion 2026 y `RESUMEN_REFERENCIA_2025`/`REFERENCIA_2025` como linea base para comparar resultados por comunidad.
 
 El service worker cachea assets propios, pero no intercepta recursos externos. Esto evita romper la carga de Leaflet/OpenStreetMap y permite que el mapa esquematico local funcione como fallback si el mapa base real no esta disponible.
 

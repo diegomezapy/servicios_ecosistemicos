@@ -48,3 +48,7 @@ Actualizar la app con el nuevo deployment GAS publicado en `https://script.googl
 ## Prompt 9
 
 El libro online seguia sin cargar los registros historicos. Verificar la planilla real, confirmar que `REGISTROS` esta vacia para datos nuevos, cargar la referencia historica 2025 desde el Excel local en hojas separadas y no mezclarla con registros sincronizados.
+
+## Prompt 10
+
+Mostrar tambien los datos anteriores 2025 en el dashboard y sumar luego los datos nuevos 2026 para poder comparar resultados por comunidad sin mezclar las hojas fuente.
