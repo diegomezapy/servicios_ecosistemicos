@@ -282,3 +282,42 @@ El deployment anterior seguia devolviendo HTML de Google Sign-In. El usuario pub
 - Prueba Chrome headless desde la URL publica: `window.SE_CONFIG.API_URL` apunta al nuevo `/exec`.
 - `fetch(GET)` desde navegador al endpoint: HTTP 200, JSON `success=true`, `status=online`.
 - `fetch(POST)` desde navegador con accion de prueba: HTTP 200, JSON de error controlado `Accion no reconocida`, confirmando que el POST llega al GAS y no cae en `Failed to fetch`.
+
+## 2026-06-16 - Carga de registros historicos al libro online
+
+### Problema reportado
+
+El libro online `SERVICIOS_ECOSITEMICOS` seguia sin tener cargados los registros historicos del relevamiento 2025.
+
+### Diagnostico
+
+- La pestaña indicada por el enlace del usuario (`gid=1306277680`) corresponde a `INSTRUMENTO`, no a una hoja de datos historicos.
+- El libro online solo tenia las pestañas creadas por `setupServiciosEcosistemicos()`.
+- `REGISTROS` estaba vacia salvo encabezados, lo cual es correcto para datos nuevos sincronizados.
+- No existia `Encuesta general`, `REFERENCIA_2025` ni resumen historico en el libro online.
+
+### Carga ejecutada
+
+Fuente local:
+
+`G:\Mi unidad\MONITOREO_PROGRAMAS_OSVALDO\SERVICIOS_ECOSISTEMICOS\Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL.xlsx`
+
+Hojas creadas/actualizadas en el Google Sheet:
+
+- `ENCUESTA_GENERAL_2025_RAW`: copia de la hoja fuente historica con 88 filas x 433 columnas; fila 1 instrucciones, fila 2 encabezados, filas 3-88 registros.
+- `REFERENCIA_2025`: tabla operativa compacta con 86 registros historicos, coordenadas `x/y`, comunidad, representante y campos clave.
+- `RESUMEN_REFERENCIA_2025`: resumen por comunidad.
+
+Conteos verificados:
+
+- `Takuarita`: 46 registros.
+- `Vy´a Renda`: 36 registros.
+- `Takuarendyju`: 4 registros.
+- Total: 86 registros.
+
+### Seguridad operativa
+
+- Se uso una accion GAS temporal `seedReference2025Temporary` para cargar los datos.
+- El deployment se actualizo temporalmente a `@7` y `@8` para ejecutar la carga.
+- Luego se retiro la accion temporal, se subio nuevamente el backend limpio y se redeployo el mismo endpoint como version `@9`.
+- Verificacion final: llamar `seedReference2025Temporary` devuelve JSON con `Accion no reconocida`, confirmando que la accion de carga ya no existe en produccion.

@@ -44,3 +44,7 @@ Reintentar porque el tablero mostraba la cantidad de registros de la edicion 202
 ## Prompt 8
 
 Actualizar la app con el nuevo deployment GAS publicado en `https://script.google.com/macros/s/AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX/exec`, verificar que responda JSON y publicar el cache-busting correspondiente.
+
+## Prompt 9
+
+El libro online seguia sin cargar los registros historicos. Verificar la planilla real, confirmar que `REGISTROS` esta vacia para datos nuevos, cargar la referencia historica 2025 desde el Excel local en hojas separadas y no mezclarla con registros sincronizados.
