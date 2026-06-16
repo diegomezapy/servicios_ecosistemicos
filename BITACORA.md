@@ -149,3 +149,11 @@ Responder al pedido de identificar donde se ejecuto el relevamiento anterior y c
 - Chrome headless/CDP desktop `1280x900`: 3 marcadores, 3 tarjetas, `scrollWidth = clientWidth = 1265`.
 - Chrome headless/CDP movil `390x844`: 3 marcadores, 3 tarjetas, `scrollWidth = clientWidth = bodyScrollWidth = 390`.
 - Captura visual desktop y movil revisada: rotulos de Takuarita, Vy'a Renda y Takuarendyju legibles, sin scroll horizontal.
+
+### Publicacion
+
+- Commit funcional publicado: `ff730840365aca3e552e3f4f2e3eb9de1bbeb87a`.
+- `git push origin main`: OK.
+- GitHub Pages verificado HTTP 200 en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616e`.
+- Assets publicos verificados: `index.html` referencia `map-data.js?v=20260616e` y `app.js?v=20260616e`; `service-worker.js` sirve cache `servicios-ecosistemicos-v0.1.4-20260616e`.
+- Prueba Chrome headless/CDP sobre URL publica: version `0.1.4`, `window.SE_HISTORICAL_MAP.totalRecords = 86`, 3 marcadores, 3 tarjetas y `scrollWidth = clientWidth = 1243`.
