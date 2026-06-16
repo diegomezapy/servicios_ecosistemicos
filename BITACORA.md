@@ -238,3 +238,16 @@ El tablero mostraba 86 registros como si fueran datos de la edicion nueva, pero 
 ### Pendiente operativo
 
 El backend `/exec` debe seguir revisandose despues de publicar. Si devuelve HTML de Google Sign-In, el bloqueo sigue siendo de acceso del deployment Apps Script y debe corregirse manualmente en el backend standalone.
+
+### Publicacion
+
+- `npx clasp push -f`: OK, 8 archivos GAS subidos al backend standalone a las 19:43.
+- Commit funcional publicado: `b828d54597ad0d827859f24b1b33420d58d4e9e7`.
+- `git push origin main`: OK.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616g`.
+- Assets publicos: `index.html` referencia `20260616g` y Leaflet `1.9.4`; `service-worker.js` sirve cache `servicios-ecosistemicos-v0.1.6-20260616g` y no intercepta recursos externos.
+- Prueba Chrome headless/CDP sobre URL publica: version `0.1.6`, dashboard con `Registros sincronizados = 0`, `Comunidades sincronizadas = 0`, `Referencia 2025 = 86`, Leaflet con 9 tiles y 3 marcadores, sin scroll horizontal.
+- Vista `Mapa` publica: Leaflet con 12 tiles, 3 marcadores y KPI `Vista = Mapa real`.
+- Formulario publico: mapa de ubicacion con Leaflet, 18 tiles, un pin; click en mapa escribe `latitud=-22.717805` y `longitud=-57.141338`.
+- Mobile publico `390x844`: dashboard con Leaflet activo y sin scroll horizontal (`scrollWidth = clientWidth = 390`).
+- Backend `/exec` vigente: HTTP 200 pero devuelve HTML de Google Sign-In (`IsJson=false`, `HasSignIn=true`); queda pendiente cambiar acceso del deployment Apps Script standalone.
