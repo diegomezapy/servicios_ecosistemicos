@@ -1,0 +1,83 @@
+# Manual tecnico
+
+## IDs operativos
+
+- Sheet ID: `1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4`
+- Script ID: `1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9`
+- Drive folder ID: `1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow`
+- GitHub repo: `https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`
+
+## Archivos principales
+
+- `instrument-schema.js`: definicion visible del instrumento.
+- `app.js`: SPA, login, formulario, offline y sincronizacion.
+- `gas/Config.gs`: IDs, version y hojas.
+- `gas/Setup.gs`: creacion de hojas, usuarios, catalogos e instrumento.
+- `gas/Data.gs`: guardado de fichas, tabla larga y dashboard.
+- `gas/Auth.gs`: login, sesiones y roles.
+
+## Deploy GAS
+
+```powershell
+npx clasp push -f
+```
+
+Luego ejecutar:
+
+```javascript
+setupServiciosEcosistemicos()
+```
+
+El setup crea estructura y devuelve una contrasena temporal solo si crea usuarios nuevos. Esa contrasena no queda versionada.
+
+Deployment configurado en frontend:
+
+```text
+https://script.google.com/macros/s/AKfycby7WuVYa4ErUiVXtXpgFzRVbusSiql8lxjhZy3QtXk/exec
+```
+
+Si devuelve HTML `Necesitas acceso`, abrir Apps Script > Implementar > Administrar implementaciones > deployment `@HEAD` y configurar acceso `Anyone / ANYONE_ANONYMOUS`.
+
+## Deploy GitHub Pages
+
+1. Confirmar que `config.js` tenga la URL `/exec` del deployment GAS.
+2. Ejecutar validaciones.
+3. Commit y push a `main`.
+4. Activar Pages desde la raiz del repo.
+
+## Validaciones
+
+```powershell
+npm run check
+```
+
+Chequeo GAS local:
+
+```powershell
+$tmp='C:\tmp\se_gas_check'
+if(Test-Path $tmp){Remove-Item -LiteralPath $tmp -Recurse -Force}
+New-Item -ItemType Directory -Path $tmp | Out-Null
+Get-ChildItem -Path gas -Filter *.gs | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $tmp ($_.BaseName + '.js')) }
+Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
+```
+
+## Modelo de datos
+
+`REGISTROS` guarda una fila por ficha con campos clave y `payload_json` completo.
+
+`RESPUESTAS_LARGAS` guarda una fila por respuesta no vacia para analisis, filtros o dashboards posteriores.
+
+## Roles
+
+- `admin`: administracion y todos los registros.
+- `supervisor`: revision y dashboard.
+- `cargador`: carga de fichas y sus registros.
+- `viewer`: lectura de registros/dashboard segun se habilite.
+
+Solo estos usuarios pueden quedar con rol efectivo admin:
+
+- `diego.meza`
+- `osvaldo.gonzalez`
+- `latiffi.chelala`
+- `noelia.mendoza`
+- `rafael.bobadilla`

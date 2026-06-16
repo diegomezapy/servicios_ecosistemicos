@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B5D3B">
+  <title>Servicios Ecosistemicos PARACEL</title>
+  <link rel="manifest" href="manifest.json?v=20260616a">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20260616a">
+  <script src="config.js?v=20260616a"></script>
+  <script src="instrument-schema.js?v=20260616a"></script>
+  <script src="app.js?v=20260616a" defer></script>
+</head>
+<body>
+  <noscript>Esta app necesita JavaScript habilitado.</noscript>
+
+  <section id="login-screen" class="login-screen">
+    <div class="login-panel">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <p class="eyebrow">PARACEL · Monitoreo de impacto social</p>
+      <h1>Servicios Ecosistemicos</h1>
+      <p class="muted">Instrumento digital para repetir el relevamiento comunitario y guardar una nueva version auditable.</p>
+      <form id="login-form" class="login-form">
+        <label>
+          Usuario
+          <input id="login-user" name="usuario" autocomplete="username" required>
+        </label>
+        <label>
+          Contraseña
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary" type="submit">Ingresar</button>
+      </form>
+      <div id="login-message" class="message" role="status"></div>
+      <p class="small">Version <span data-version></span> · Backend Apps Script + Google Sheets</p>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-title">
+        <div class="brand-mark small-mark" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">Instrumento de campo</p>
+          <h1>Servicios Ecosistemicos</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="online-badge" class="status-pill">Verificando</span>
+        <span id="user-badge" class="user-pill"></span>
+        <button id="logout-btn" class="ghost" type="button">Salir</button>
+      </div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Modulos"></nav>
+
+    <main class="main-content">
+      <section id="view-inicio" class="view"></section>
+      <section id="view-instrumento" class="view hidden">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Captura</p>
+            <h2>Instrumento de relevamiento</h2>
+          </div>
+          <div class="action-row">
+            <button id="gps-btn" class="secondary" type="button">Tomar GPS</button>
+            <button id="draft-btn" class="secondary" type="button">Guardar borrador</button>
+            <button id="clear-form-btn" class="ghost danger" type="button">Limpiar</button>
+          </div>
+        </div>
+        <div id="form-progress" class="progress-strip"></div>
+        <form id="survey-form" class="survey-form"></form>
+      </section>
+      <section id="view-registros" class="view hidden"></section>
+      <section id="view-dashboard" class="view hidden"></section>
+      <section id="view-sync" class="view hidden"></section>
+      <section id="view-admin" class="view hidden"></section>
+      <section id="view-ayuda" class="view hidden"></section>
+    </main>
+
+    <footer class="footer">
+      <span>Version <strong data-version></strong></span>
+      <span>Instrumento <strong data-instrument-version></strong></span>
+      <span id="last-sync-label">Sin sincronizacion reciente</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

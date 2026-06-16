@@ -1,0 +1,84 @@
+# Servicios Ecosistemicos PARACEL
+
+App web institucional para repetir el relevamiento de servicios ecosistemicos en comunidades indigenas de Concepcion y guardar una nueva version auditable del instrumento.
+
+La app esta basada en:
+
+- Informe: `Actualizacion de Servicios Ecosistemicos en comunidades de Concepcion_Paracel_ATP.pdf`.
+- Base fuente local: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL.xlsx`.
+- Planilla operativa online: https://docs.google.com/spreadsheets/d/1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4/edit
+- Apps Script asociado: https://script.google.com/u/0/home/projects/1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9/edit
+- Carpeta compartida: https://drive.google.com/drive/folders/1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow
+
+## Arquitectura
+
+- Frontend publico: GitHub Pages.
+- Backend: Google Apps Script en `gas/`.
+- Base operativa: Google Sheets.
+- Modo campo: PWA, service worker y cola offline en `localStorage`.
+- Instrumento: `instrument-schema.js`, version `2026-01`.
+
+## Modulos
+
+- Inicio: estado general, pendientes offline y accesos rapidos.
+- Instrumento: formulario por secciones para nueva ficha.
+- Registros: revision de fichas cargadas.
+- Dashboard: conteos operativos por comunidad.
+- Sincronizacion: envio de fichas pendientes.
+- Administracion: enlaces a Sheet, GAS y Drive para rol admin.
+- Ayuda: flujo operativo de uso.
+
+## Instalacion tecnica
+
+1. Ejecutar `npm run check`.
+2. Subir backend:
+   ```powershell
+   npx clasp push -f
+   ```
+3. Ejecutar en Apps Script la funcion:
+   ```javascript
+   setupServiciosEcosistemicos()
+   ```
+4. Copiar la contrasena temporal devuelta si se crearon usuarios nuevos y cambiarla en la hoja `USUARIOS`.
+5. Publicar el Apps Script como Web App:
+   - Execute as: Me / USER_DEPLOYING.
+   - Access: Anyone / ANYONE_ANONYMOUS, segun politica institucional.
+6. Confirmar que el deployment `@HEAD` quede accesible publicamente. La URL configurada es `https://script.google.com/macros/s/AKfycby7WuVYa4ErUiVXtXpgFzRVbusSiql8lxjhZy3QtXk/exec`.
+7. Publicar GitHub Pages desde la rama `main`, carpeta raiz.
+
+## Hojas creadas por setup
+
+- `CONFIG`
+- `USUARIOS`
+- `SESIONES`
+- `CATALOGOS`
+- `INSTRUMENTO`
+- `REGISTROS`
+- `RESPUESTAS_LARGAS`
+- `LOG`
+- `ERRORES`
+- `VERSIONES`
+
+La hoja fuente `Encuesta general`, si ya existe en la planilla online, no se elimina ni se modifica por el setup.
+
+## Seguridad
+
+El repositorio no versiona el PDF ni el Excel fuente porque contienen datos personales. El setup no deja una contrasena fija publicada: genera una contrasena temporal en tiempo de ejecucion solo si crea usuarios nuevos. Debe cambiarse antes de produccion.
+
+Admins iniciales permitidos:
+
+- `diego.meza`
+- `osvaldo.gonzalez`
+- `latiffi.chelala`
+- `noelia.mendoza`
+- `rafael.bobadilla`
+
+## Verificacion minima antes de uso en campo
+
+- `/exec` responde JSON con `status: online`.
+- Login valido responde `success:true`.
+- `getBootstrap` devuelve catalogos.
+- Una ficha se guarda en `REGISTROS`.
+- Las respuestas aparecen en `RESPUESTAS_LARGAS`.
+- Una ficha offline queda en cola y sincroniza luego.
+- La app se ve sin scroll horizontal en movil.

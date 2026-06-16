@@ -1,0 +1,50 @@
+var SE_CONFIG = {
+  APP_NAME: 'Servicios Ecosistemicos',
+  APP_VERSION: '0.1.0',
+  INSTRUMENT_VERSION: '2026-01',
+  SHEET_ID: '1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4',
+  DRIVE_FOLDER_ID: '1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow',
+  SESSION_TTL_HOURS: 12,
+  ADMIN_EMAIL: 'monitorimpactosocial@gmail.com'
+};
+
+var SE_ADMIN_USERS = [
+  'diego.meza',
+  'osvaldo.gonzalez',
+  'latiffi.chelala',
+  'noelia.mendoza',
+  'rafael.bobadilla'
+];
+
+var SE_SHEETS = {
+  CONFIG: 'CONFIG',
+  USUARIOS: 'USUARIOS',
+  SESIONES: 'SESIONES',
+  CATALOGOS: 'CATALOGOS',
+  INSTRUMENTO: 'INSTRUMENTO',
+  REGISTROS: 'REGISTROS',
+  RESPUESTAS: 'RESPUESTAS_LARGAS',
+  LOG: 'LOG',
+  ERRORES: 'ERRORES',
+  VERSIONES: 'VERSIONES'
+};
+
+var SE_HEADERS = {
+  CONFIG: ['parametro', 'valor', 'descripcion', 'activo'],
+  USUARIOS: ['usuario', 'password_hash', 'nombre', 'correo', 'rol', 'activo', 'fecha_creacion', 'ultimo_acceso', 'observacion'],
+  SESIONES: ['token', 'usuario', 'nombre', 'rol', 'fecha_login', 'fecha_expira', 'activo'],
+  CATALOGOS: ['catalogo', 'valor', 'etiqueta', 'orden', 'activo'],
+  INSTRUMENTO: ['version', 'seccion', 'campo', 'etiqueta', 'tipo', 'obligatorio', 'catalogo', 'orden', 'activo'],
+  REGISTROS: [
+    'id_registro', 'local_id', 'fecha_creacion', 'fecha_relevamiento', 'usuario_carga',
+    'nombre_usuario', 'rol_usuario', 'estado', 'origen', 'sync_status', 'app_version',
+    'instrument_version', 'comunidad_indigena', 'comunidad_indigena_otro', 'pueblo',
+    'distrito', 'distrito_otro', 'lider_comunitario', 'nombre_representante',
+    'reside_desde', 'comunidades_frecuenta', 'latitud', 'longitud', 'precision_gps',
+    'payload_json', 'calidad_flags_json'
+  ],
+  RESPUESTAS: ['id_registro', 'local_id', 'fecha_creacion', 'usuario_carga', 'instrument_version', 'seccion', 'campo', 'etiqueta', 'valor'],
+  LOG: ['fecha_hora', 'evento', 'usuario', 'rol', 'id_registro', 'modulo', 'detalle', 'app_version'],
+  ERRORES: ['fecha_hora', 'usuario', 'modulo', 'accion', 'mensaje_usuario', 'detalle_tecnico', 'payload_json', 'app_version'],
+  VERSIONES: ['fecha_hora', 'version', 'instrument_version', 'descripcion', 'usuario']
+};
