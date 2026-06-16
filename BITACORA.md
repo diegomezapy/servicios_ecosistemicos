@@ -350,3 +350,31 @@ El usuario aclaro que los datos anteriores del 2025 tambien deben mostrarse en e
 - Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
 - Chrome headless local con datos simulados: `Linea base 2025 = 86`, `Edicion 2026 = 7`, `Diferencia 2026 = -79`, 3 comunidades comparadas, sin scroll horizontal.
 - Chrome headless movil `390x844` sin datos 2026: `Linea base 2025 = 86`, `Edicion 2026 = 0`, `Diferencia 2026 = -86`, 3 comunidades comparadas, sin scroll horizontal.
+
+## 2026-06-16 - Vista Registros con linea base 2025
+
+### Problema reportado
+
+La vista `Registros cargados` seguia mostrando el mensaje anterior: `La planilla operativa no devolvio registros sincronizados. La referencia 2025 se muestra separada y no cuenta como datos vivos.`
+
+### Cambios
+
+- App version `0.1.8`.
+- Cache-busting actualizado a `20260616j`.
+- Backend `getBootstrap` y `listSurveys` devuelven `referenceRecords` desde `REFERENCIA_2025`.
+- Frontend guarda `se_reference_records_v1` en `localStorage`.
+- Vista `Registros` ahora muestra KPIs:
+  - `Linea base 2025`.
+  - `Edicion 2026`.
+  - `Pendientes`.
+  - `Total visible`.
+- Vista `Registros` separa dos tablas:
+  - `Edicion 2026 - registros sincronizados`.
+  - `Linea base 2025 - registros historicos`.
+- El mensaje anterior fue reemplazado por una explicacion correcta: no hay fichas 2026 aun, pero se muestran los registros 2025 cargados desde el libro online.
+
+### Pruebas locales
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- Chrome headless local con 86 historicos simulados y 0 registros 2026: KPIs `Linea base 2025 = 86`, `Edicion 2026 = 0`, `Total visible = 86`, 86 filas historicas visibles, mensaje anterior ausente, sin scroll horizontal.

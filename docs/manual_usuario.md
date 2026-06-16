@@ -29,7 +29,7 @@ Para enviar pendientes:
 
 ## Revision
 
-En `Registros` se ven las fichas recientes. Los usuarios cargadores ven sus propias fichas; administradores y supervisores pueden revisar el conjunto operativo.
+En `Registros` se ven dos bloques: `Edicion 2026`, con fichas nuevas sincronizadas desde `REGISTROS`, y `Linea base 2025`, con los registros historicos cargados en `REFERENCIA_2025`.
 
 Si la planilla operativa aun no tiene fichas sincronizadas, `Dashboard` muestra la linea base 2025 y `0` para la edicion 2026. A medida que se carguen fichas nuevas, el tablero suma 2026 y permite comparar por comunidad contra 2025.
 

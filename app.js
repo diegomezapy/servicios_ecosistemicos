@@ -11,6 +11,7 @@
     draft: 'se_draft_v1',
     pending: 'se_pending_v1',
     records: 'se_records_v1',
+    referenceRecords: 'se_reference_records_v1',
     dashboard: 'se_dashboard_v1',
     lastSync: 'se_last_sync_v1'
   };
@@ -40,6 +41,7 @@
     user: null,
     catalogs: INSTRUMENT.catalogs || {},
     records: loadJson(STORE.records, []),
+    referenceRecords: loadJson(STORE.referenceRecords, []),
     dashboard: loadJson(STORE.dashboard, null),
     pending: loadJson(STORE.pending, []),
     formRendered: false,
@@ -97,7 +99,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616i').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260616j').catch(function () {});
     }
   }
 
@@ -182,6 +184,10 @@
       if (data.recent) {
         state.records = data.recent;
         localStorage.setItem(STORE.records, JSON.stringify(state.records));
+      }
+      if (data.referenceRecords) {
+        state.referenceRecords = data.referenceRecords;
+        localStorage.setItem(STORE.referenceRecords, JSON.stringify(state.referenceRecords));
       }
       if (data.dashboard) {
         state.dashboard = data.dashboard;
@@ -913,21 +919,53 @@
   function renderRecords() {
     var el = document.getElementById('view-registros');
     var rows = liveRecords(state.records || []);
-    var referenceRows = historicalRecordRows();
+    var referenceRows = referenceRecordRows();
+    var referenceTotal = referenceRowsTotal(referenceRows);
     el.innerHTML =
       '<div class="section-head"><div><p class="eyebrow">Revision</p><h2>Registros cargados</h2></div>' +
       '<div class="action-row"><button id="refresh-records" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div></div>' +
-      (!rows.length ? '<p class="message-inline warn">La planilla operativa no devolvio registros sincronizados. La referencia 2025 se muestra separada y no cuenta como datos vivos.</p>' : '') +
+      '<div class="kpi-grid">' +
+        kpi('Linea base 2025', referenceTotal) +
+        kpi('Edicion 2026', rows.length) +
+        kpi('Pendientes', state.pending.length) +
+        kpi('Total visible', referenceTotal + rows.length) +
+      '</div>' +
+      (!rows.length ? '<p class="message-inline warn">Aun no hay fichas sincronizadas de la edicion 2026. Abajo se muestra la linea base 2025 cargada desde el libro online para consulta y comparacion.</p>' : '') +
+      '<div class="card records-section-card"><div class="card-title">' + icon('table') + '<h3>Edicion 2026 - registros sincronizados</h3></div>' +
       '<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Comunidad</th><th>Representante</th><th>Encuestador</th><th>Estado</th><th>Version</th></tr></thead><tbody>' +
-      (rows.length ? rows.map(recordRow).join('') : '<tr><td colspan="6">Sin registros sincronizados desde Sheets.</td></tr>') +
-      '</tbody></table></div>' +
-      '<div class="card reference-card"><div class="card-title">' + icon('map') + '<h3>Referencia 2025 no sincronizada</h3></div>' +
-        '<p class="muted">Estos son conteos historicos extraidos del Excel local/GIS y no filas cargadas en la planilla operativa online.</p>' +
-        '<div class="reference-list">' + referenceRows.map(function (row) {
-          return '<div class="reference-row"><strong>' + esc(row.comunidad_indigena) + '</strong><span>' + esc(row.nombre_representante) + '</span></div>';
-        }).join('') + '</div>' +
+      (rows.length ? rows.map(recordRow).join('') : '<tr><td colspan="6">Sin registros 2026 sincronizados desde REGISTROS.</td></tr>') +
+      '</tbody></table></div></div>' +
+      '<div class="card reference-card records-section-card"><div class="card-title">' + icon('leaf') + '<h3>Linea base 2025 - registros historicos</h3></div>' +
+        '<p class="muted">Estos registros vienen de la hoja REFERENCIA_2025 del libro online. Se muestran para consulta y comparacion, separados de REGISTROS 2026.</p>' +
+        '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Comunidad</th><th>Representante</th><th>Reside desde</th><th>Comunidades que frecuenta</th><th>Coordenadas</th></tr></thead><tbody>' +
+        (referenceRows.length ? referenceRows.map(referenceRecordRow).join('') : '<tr><td colspan="6">Sin referencia 2025 disponible.</td></tr>') +
+        '</tbody></table></div>' +
       '</div>';
     document.getElementById('refresh-records').onclick = refreshRecords;
+  }
+
+  function referenceRecordRows() {
+    return (state.referenceRecords && state.referenceRecords.length) ? state.referenceRecords : historicalRecordRows();
+  }
+
+  function referenceRowsTotal(rows) {
+    if (state.referenceRecords && state.referenceRecords.length) return state.referenceRecords.length;
+    return historicalRecordsTotal() || (rows || []).length;
+  }
+
+  function referenceRecordRow(record) {
+    var f = record.form || record;
+    var coord = [];
+    if (f.latitud || record.latitud) coord.push('Lat ' + (f.latitud || record.latitud));
+    if (f.longitud || record.longitud) coord.push('Lon ' + (f.longitud || record.longitud));
+    return '<tr>' +
+      '<td>' + esc(record.id_registro || record.object_id || '') + '</td>' +
+      '<td>' + esc(f.comunidad_indigena || record.comunidad_indigena || '') + '</td>' +
+      '<td>' + esc(f.nombre_representante || record.nombre_representante || '') + '</td>' +
+      '<td>' + esc(f.reside_desde || record.reside_desde || '') + '</td>' +
+      '<td>' + esc(f.comunidades_frecuenta || record.comunidades_frecuenta || '') + '</td>' +
+      '<td>' + esc(coord.join(' / ')) + '</td>' +
+    '</tr>';
   }
 
   function historicalRecordRows() {
@@ -937,6 +975,8 @@
         fecha_relevamiento: 'Base 2025',
         comunidad_indigena: props.comunidad || '',
         nombre_representante: (props.registros || 0) + ' fichas historicas',
+        reside_desde: '',
+        comunidades_frecuenta: '',
         usuario_carga: 'ATP-Paracel',
         estado: 'BASE_2025',
         sync_status: 'BASE_2025',
@@ -947,9 +987,11 @@
 
   async function refreshRecords() {
     try {
-      var data = await api({ action: 'listSurveys', token: state.token, limit: 200 });
+      var data = await api({ action: 'listSurveys', token: state.token, limit: 200, referenceLimit: 200 });
       state.records = data.records || [];
+      if (data.referenceRecords) state.referenceRecords = data.referenceRecords;
       localStorage.setItem(STORE.records, JSON.stringify(state.records));
+      localStorage.setItem(STORE.referenceRecords, JSON.stringify(state.referenceRecords));
       setLastSync();
       renderRecords();
       toast('success', 'Registros actualizados.');

@@ -52,3 +52,7 @@ El libro online seguia sin cargar los registros historicos. Verificar la planill
 ## Prompt 10
 
 Mostrar tambien los datos anteriores 2025 en el dashboard y sumar luego los datos nuevos 2026 para poder comparar resultados por comunidad sin mezclar las hojas fuente.
+
+## Prompt 11
+
+La vista `Registros cargados` sigue mostrando que no hay registros sincronizados y que la referencia 2025 no cuenta como datos vivos. Corregir para que tambien muestre la linea base 2025 en registros, separada de la edicion 2026.

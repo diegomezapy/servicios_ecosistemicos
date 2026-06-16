@@ -1,4 +1,4 @@
-const CACHE_NAME = 'servicios-ecosistemicos-v0.1.7-20260616i';
+const CACHE_NAME = 'servicios-ecosistemicos-v0.1.8-20260616j';
 const APP_SHELL = [
   './',
   './index.html',

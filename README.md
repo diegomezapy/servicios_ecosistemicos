@@ -23,7 +23,7 @@ La app esta basada en:
 
 - Inicio: estado general, pendientes offline y accesos rapidos.
 - Instrumento: formulario por secciones para nueva ficha.
-- Registros: revision de fichas cargadas.
+- Registros: revision separada de `Edicion 2026` y `Linea base 2025`, con los historicos leidos desde `REFERENCIA_2025`.
 - Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
 - Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
 - Sincronizacion: envio de fichas pendientes.

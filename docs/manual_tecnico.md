@@ -76,6 +76,8 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 
 La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard toma `REGISTROS` como edicion 2026 y `RESUMEN_REFERENCIA_2025`/`REFERENCIA_2025` como linea base para comparar resultados por comunidad.
 
+La vista `Registros` tambien consume `REFERENCIA_2025` mediante `referenceRecords`, pero conserva la separacion visual y de fuente: `Edicion 2026` viene de `REGISTROS`; `Linea base 2025` viene de `REFERENCIA_2025`.
+
 El service worker cachea assets propios, pero no intercepta recursos externos. Esto evita romper la carga de Leaflet/OpenStreetMap y permite que el mapa esquematico local funcione como fallback si el mapa base real no esta disponible.
 
 ## Roles

@@ -4,6 +4,7 @@ function getBootstrapSe_(payload) {
     user: session,
     catalogs: seCatalogs_(),
     recent: seRecentRecords_(session, 50),
+    referenceRecords: seReferenceRecords_(120),
     dashboard: seDashboard_(session)
   });
 }
@@ -59,7 +60,10 @@ function saveSurveySe_(payload) {
 
 function listSurveysSe_(payload) {
   var session = seRequireSession_(payload.token);
-  return seOk_({ records: seRecentRecords_(session, Number(payload.limit || 100)) });
+  return seOk_({
+    records: seRecentRecords_(session, Number(payload.limit || 100)),
+    referenceRecords: seReferenceRecords_(Number(payload.referenceLimit || 120))
+  });
 }
 
 function getDashboardSe_(payload) {
@@ -129,6 +133,46 @@ function sePublicRecord_(row) {
     nombre_representante: row.nombre_representante,
     form: form
   };
+}
+
+function seReferenceRecords_(limit) {
+  var rows = seRows_(SE_SHEETS.REFERENCIA_2025);
+  var max = Number(limit || 120);
+  return rows.slice(0, max).map(function(row) {
+    var comunidad = seDisplayCommunityName_(row.comunidad_indigena || '');
+    return {
+      id_registro: row.id_historico || '',
+      local_id: '',
+      created_at: row.fecha_creacion || '',
+      fecha_relevamiento: '2025',
+      usuario_carga: 'base_2025',
+      nombre_usuario: 'Base historica 2025',
+      estado: 'BASE_2025',
+      sync_status: 'BASE_2025',
+      app_version: SE_CONFIG.APP_VERSION,
+      instrument_version: '2025-base',
+      comunidad_indigena: comunidad,
+      nombre_representante: row.nombre_representante || '',
+      source_row_excel: row.source_row_excel || '',
+      object_id: row.object_id || '',
+      longitud: row.longitud_x || '',
+      latitud: row.latitud_y || '',
+      form: {
+        fecha_relevamiento: '2025',
+        comunidad_indigena: comunidad,
+        nombre_representante: row.nombre_representante || '',
+        reside_desde: row.reside_desde || '',
+        comunidades_frecuenta: row.comunidades_frecuenta || '',
+        latitud: row.latitud_y || '',
+        longitud: row.longitud_x || '',
+        fuente_alimentos: row.fuente_alimentos || '',
+        fuente_agua_hogar_codigo: row.fuente_agua_hogar_codigo || '',
+        uso_madera_natural_codigo: row.uso_madera_natural_codigo || '',
+        pesca_codigo: row.pesca_codigo || '',
+        caza_codigo: row.caza_codigo || ''
+      }
+    };
+  });
 }
 
 function seDashboard_(session) {
