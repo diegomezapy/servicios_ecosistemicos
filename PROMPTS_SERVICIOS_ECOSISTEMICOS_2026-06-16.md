@@ -56,3 +56,7 @@ Mostrar tambien los datos anteriores 2025 en el dashboard y sumar luego los dato
 ## Prompt 11
 
 La vista `Registros cargados` sigue mostrando que no hay registros sincronizados y que la referencia 2025 no cuenta como datos vivos. Corregir para que tambien muestre la linea base 2025 en registros, separada de la edicion 2026.
+
+## Prompt 12
+
+Incluir mas estadisticas en el tablero para comparaciones futuras, abarcando las dimensiones mas importantes del relevamiento y manteniendo comparacion separada entre linea base 2025 y edicion 2026.

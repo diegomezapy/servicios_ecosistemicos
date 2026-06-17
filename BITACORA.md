@@ -386,3 +386,41 @@ La vista `Registros cargados` seguia mostrando el mensaje anterior: `La planilla
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616j`: `index.html`, `config.js`, `app.js` y `service-worker.js` sirven `0.1.8` / `20260616j`.
 - Google Sheets CSV: `REFERENCIA_2025` devuelve 87 lineas incluyendo encabezado, equivalentes a 86 registros historicos; `RESUMEN_REFERENCIA_2025` devuelve `TOTAL = 86`.
 - Chrome headless publico movil `390x844`: version `0.1.8`, KPIs `Linea base 2025 = 86`, `Edicion 2026 = 0`, `Pendientes = 0`, `Total visible = 86`, tabla `Linea base 2025 - registros historicos` con 86 filas, mensaje anterior ausente y sin scroll horizontal.
+
+## 2026-06-16 - Dashboard con matriz de dimensiones comparables
+
+### Objetivo
+
+El usuario pidio incluir mas estadisticas en el tablero para comparaciones futuras, abarcando las dimensiones mas importantes del relevamiento.
+
+### Cambios
+
+- App version `0.1.9`.
+- Cache-busting actualizado a `20260616k`.
+- Backend `seDashboard_()` agrega `dashboard.dimensions`.
+- `REFERENCIA_2025` se normaliza en backend con campos decodificados para comparar codigos 2025 contra respuestas 2026.
+- Se agregaron 11 dimensiones iniciales:
+  - Fuentes de alimentos.
+  - Recoleccion de alimentos.
+  - Tipo de vivienda declarado.
+  - Fuente principal de agua del hogar.
+  - Agua disponible 24 horas.
+  - Uso de fuentes naturales de agua.
+  - Uso de madera de origen natural.
+  - Pesca.
+  - Caza.
+  - Recoleccion de miel.
+  - Artesania.
+- Frontend `Dashboard` agrega:
+  - KPI `Cobertura 2026`.
+  - KPI `Dimensiones seguidas`.
+  - Matriz comparativa por dimensiones.
+  - Bloques de distribuciones principales 2025/2026.
+  - Lecturas operativas para seguimiento 2026.
+- Se mantiene la separacion de fuentes: 2026 desde `REGISTROS`; 2025 desde `REFERENCIA_2025`.
+
+### Validaciones previstas
+
+- `npm run check`.
+- Chequeo sintactico GAS con `node --check` sobre copia temporal `.js`.
+- Prueba local y publica del dashboard con 86 registros historicos simulados, confirmando dimensiones visibles y sin scroll horizontal de pagina en movil.

@@ -99,7 +99,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616j').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260616k').catch(function () {});
     }
   }
 
@@ -1020,6 +1020,7 @@
     var referenceCounts = dashboardReferenceCounts();
     var referenceTotal = dashboardReferenceTotal(referenceCounts);
     var comparison = comparisonRows(referenceCounts, currentCounts);
+    var dimensions = dashboardDimensions();
     var features = historicalMapFeatures();
     var hasLiveCounts = currentTotal > 0;
     el.innerHTML =
@@ -1028,12 +1029,17 @@
       '<div class="kpi-grid">' +
         kpi('Linea base 2025', referenceTotal) +
         kpi('Edicion 2026', currentTotal) +
+        kpi('Cobertura 2026', referenceTotal ? formatPercent(currentTotal / referenceTotal) : '') +
         kpi('Diferencia 2026', formatSigned(currentTotal - referenceTotal)) +
         kpi('Comunidades comparadas', comparison.length) +
+        kpi('Dimensiones seguidas', dimensions.length) +
       '</div>' +
       (!hasLiveCounts ? '<p class="message-inline warn">Todavia no hay registros sincronizados de la edicion 2026. Se muestra la linea base 2025 para que el tablero quede listo para comparar cuando ingresen nuevas fichas.</p>' : '') +
       '<div class="dashboard-grid">' +
         '<div class="card chart-card comparison-card"><div class="card-title">' + icon('chart') + '<h3>Comparacion 2025 vs 2026 por comunidad</h3></div>' + comparisonBars(comparison) + comparisonTable(comparison) + '</div>' +
+        '<div class="card chart-card dimension-matrix-card"><div class="card-title">' + icon('spark') + '<h3>Matriz comparativa por dimensiones</h3></div>' + dimensionMatrix(dimensions) + '</div>' +
+        '<div class="card chart-card dimension-detail-card"><div class="card-title">' + icon('leaf') + '<h3>Distribuciones principales</h3></div>' + dimensionDistributionBlocks(dimensions) + '</div>' +
+        '<div class="card chart-card insight-card"><div class="card-title">' + icon('help') + '<h3>Lecturas para seguimiento 2026</h3></div>' + dashboardInsightList(dimensions, currentTotal) + '</div>' +
         '<div class="card chart-card"><div class="card-title">' + icon('chart') + '<h3>Edicion 2026 sincronizada</h3></div><div class="bar-list">' + bars(currentCounts) + '</div></div>' +
         '<div class="card chart-card reference-card"><div class="card-title">' + icon('leaf') + '<h3>Linea base 2025</h3></div><div class="bar-list">' + bars(referenceCounts) + '</div></div>' +
         '<div class="card dashboard-map-card"><div class="card-title">' + icon('map') + '<h3>Mapa real de referencia 2025</h3></div>' + leafletMapShell('dashboard-real-map', features, 'Referencia territorial 2025') + '</div>' +
@@ -1052,6 +1058,82 @@
         toast('warn', friendlyError(err));
       }
     };
+  }
+
+  function dimensionMatrix(dimensions) {
+    if (!dimensions.length) return '<p class="muted">Sin dimensiones comparables disponibles.</p>';
+    return '<div class="dimension-matrix">' +
+      '<div class="dimension-matrix-head"><span>Dimension</span><span>2025</span><span>2026</span><span>Diferencia</span><span>Base respondida</span></div>' +
+      dimensions.map(function (item) {
+        return '<div class="dimension-matrix-row">' +
+          '<div><span class="dimension-section">' + esc(item.section || '') + '</span><strong>' + esc(item.title || '') + '</strong>' + (item.note ? '<small>' + esc(item.note) + '</small>' : '') + '</div>' +
+          '<div data-label="2025">' + dimensionMetricText(item.reference2025, item) + '</div>' +
+          '<div data-label="2026">' + dimensionMetricText(item.edition2026, item) + '</div>' +
+          '<div data-label="Diferencia">' + dimensionDeltaText(item) + '</div>' +
+          '<div data-label="Base respondida">' + esc((item.reference2025 && item.reference2025.answered || 0) + ' / ' + (item.reference2025 && item.reference2025.total || 0)) + '</div>' +
+        '</div>';
+      }).join('') +
+      '</div>';
+  }
+
+  function dimensionDistributionBlocks(dimensions) {
+    if (!dimensions.length) return '<p class="muted">Sin distribuciones para mostrar.</p>';
+    return '<div class="dimension-grid">' + dimensions.map(function (item) {
+      return '<section class="dimension-block">' +
+        '<div class="dimension-block-head"><span>' + esc(item.section || '') + '</span><strong>' + esc(item.title || '') + '</strong></div>' +
+        '<div class="dimension-pair">' +
+          '<div><em>2025</em>' + metricMiniBars(item.reference2025) + '</div>' +
+          '<div><em>2026</em>' + metricMiniBars(item.edition2026) + '</div>' +
+        '</div>' +
+      '</section>';
+    }).join('') + '</div>';
+  }
+
+  function dashboardInsightList(dimensions, currentTotal) {
+    var insights = [];
+    if (!currentTotal) insights.push('La edicion 2026 aun no tiene fichas sincronizadas; las brechas se activaran al ingresar los primeros registros nuevos.');
+    dimensions.forEach(function (item) {
+      if (insights.length >= 5) return;
+      var ref = item.reference2025 || {};
+      var cur = item.edition2026 || {};
+      if (item.kind === 'boolean' && ref.positivePct !== '' && Number(ref.positivePct) >= 0.7) {
+        insights.push('Linea base alta en ' + item.title + ': ' + formatPercent(ref.positivePct) + ' en 2025.');
+      } else if (cur.answered === 0 && ref.answered > 0 && currentTotal > 0) {
+        insights.push('Falta respuesta 2026 para ' + item.title + '; revisar completitud del instrumento en campo.');
+      }
+    });
+    if (!insights.length) insights.push('Las dimensiones principales ya tienen estructura comparable para seguimiento anual.');
+    return '<ul class="insight-list">' + insights.map(function (text) { return '<li>' + esc(text) + '</li>'; }).join('') + '</ul>';
+  }
+
+  function dimensionMetricText(metric, item) {
+    metric = metric || {};
+    if (!metric.answered) return '<span class="muted">Sin datos</span>';
+    if (item.kind === 'boolean') {
+      return '<strong>' + esc(metric.positiveCount || 0) + '</strong><span>' + esc(' de ' + metric.answered + ' (' + formatPercent(metric.positivePct) + ')') + '</span>';
+    }
+    var top = (metric.top || [])[0];
+    if (!top) return '<span class="muted">Sin datos</span>';
+    return '<strong>' + esc(top.label) + '</strong><span>' + esc(' ' + top.count + ' (' + formatPercent(top.pct) + ')') + '</span>';
+  }
+
+  function dimensionDeltaText(item) {
+    if (!item || item.kind !== 'boolean') return '<span class="muted">Distribucion</span>';
+    var delta = item.deltaPositivePct;
+    if (delta === '' || delta === null || delta === undefined || !isFinite(Number(delta))) return '<span class="muted">Pendiente</span>';
+    var n = Number(delta);
+    return '<span class="' + (n < 0 ? 'delta negative' : 'delta positive') + '">' + esc(formatPctPoints(n)) + '</span>';
+  }
+
+  function metricMiniBars(metric) {
+    metric = metric || {};
+    var top = metric.top || [];
+    if (!top.length) return '<p class="muted small">Sin datos</p>';
+    var max = Math.max.apply(null, top.map(function (row) { return Number(row.count || 0); })) || 1;
+    return '<div class="metric-mini-list">' + top.map(function (row, idx) {
+      var pct = Math.max(2, Math.round((Number(row.count || 0) / max) * 100));
+      return '<div class="metric-mini-row"><span>' + esc(row.label) + '</span><div class="metric-mini-track"><i class="bar-fill-' + (idx % 6) + '" style="width:' + pct + '%"></i></div><em>' + esc(row.count + ' · ' + formatPercent(row.pct)) + '</em></div>';
+    }).join('') + '</div>';
   }
 
   function renderMap() {
@@ -1450,6 +1532,171 @@
     return sumCounts(counts || {}) || historicalRecordsTotal();
   }
 
+  function dashboardDimensions() {
+    var dashboard = state.dashboard || {};
+    if (dashboard.dimensions && Array.isArray(dashboard.dimensions.items) && dashboard.dimensions.items.length) {
+      return dashboard.dimensions.items;
+    }
+    return buildDashboardDimensions(referenceRecordRows(), liveRecords(state.records || []));
+  }
+
+  function buildDashboardDimensions(referenceRecords, currentRecords) {
+    return dimensionSpecs().map(function (spec) {
+      var reference = metricCounts(referenceRecords || [], spec, 'reference');
+      var current = metricCounts(currentRecords || [], spec, 'current');
+      return {
+        id: spec.id,
+        section: spec.section,
+        title: spec.title,
+        kind: spec.kind,
+        positiveLabel: spec.positiveLabel || '',
+        note: spec.note || '',
+        reference2025: reference,
+        edition2026: current,
+        deltaPositivePct: metricDelta(reference.positivePct, current.positivePct),
+        deltaAnswered: current.answered - reference.answered
+      };
+    }).filter(function (item) {
+      return (item.reference2025 && item.reference2025.answered) || (item.edition2026 && item.edition2026.answered);
+    });
+  }
+
+  function dimensionSpecs() {
+    return [
+      { id: 'fuente_alimentos', section: 'Alimentos', title: 'Fuentes de alimentos', kind: 'distribution', field: 'fuente_alimentos', note: 'Multiple seleccion; una ficha puede contar en mas de una fuente.' },
+      { id: 'recoleccion_alimentos', section: 'Alimentos', title: 'Recoleccion de alimentos', kind: 'boolean', positiveLabel: 'SI', custom: 'recoleccion_alimentos' },
+      { id: 'tipo_vivienda', section: 'Vivienda', title: 'Tipo de vivienda declarado', kind: 'distribution', field: 'tipo_vivienda', codeField: 'tipo_vivienda_codigo', codeMap: codeMaps().tipoVivienda2025, note: 'El catalogo 2025 conserva categorias originales del Excel.' },
+      { id: 'fuente_agua_hogar', section: 'Agua', title: 'Fuente principal de agua del hogar', kind: 'distribution', field: 'fuente_agua_hogar', codeField: 'fuente_agua_hogar_codigo', codeMap: codeMaps().fuenteAguaHogar },
+      { id: 'agua_24_horas', section: 'Agua', title: 'Agua disponible 24 horas', kind: 'boolean', field: 'agua_24_horas', codeField: 'agua_24_horas_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'usa_agua_natural', section: 'Agua', title: 'Uso de fuentes naturales de agua', kind: 'boolean', custom: 'usa_agua_natural', positiveLabel: 'SI' },
+      { id: 'usa_madera', section: 'Madera', title: 'Uso de madera de origen natural', kind: 'boolean', field: 'usa_madera', codeField: 'uso_madera_natural_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'realiza_pesca', section: 'Pesca y caza', title: 'Realiza pesca', kind: 'boolean', field: 'realiza_pesca', codeField: 'pesca_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'realiza_caza', section: 'Pesca y caza', title: 'Realiza caza', kind: 'boolean', field: 'realiza_caza', codeField: 'caza_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'recolecta_miel', section: 'Miel y artesania', title: 'Recolecta miel', kind: 'boolean', field: 'recolecta_miel', codeField: 'recoleccion_miel_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'realiza_artesania', section: 'Miel y artesania', title: 'Realiza artesania', kind: 'boolean', field: 'realiza_artesania', codeField: 'artesania_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' }
+    ];
+  }
+
+  function metricCounts(records, spec, source) {
+    var counts = {};
+    var answered = 0;
+    var positive = 0;
+    (records || []).forEach(function (record) {
+      var values = metricValues(record, spec, source);
+      if (!values.length) return;
+      answered++;
+      values.forEach(function (value) {
+        var label = normalizeMetricLabel(value);
+        if (!label) return;
+        counts[label] = (counts[label] || 0) + 1;
+      });
+      if (spec.kind === 'boolean' && values.some(function (value) { return metricKey(value) === metricKey(spec.positiveLabel || 'SI'); })) {
+        positive++;
+      }
+    });
+    return {
+      total: (records || []).length,
+      answered: answered,
+      missing: Math.max((records || []).length - answered, 0),
+      counts: counts,
+      top: topMetricEntries(counts, answered, 6),
+      positiveCount: positive,
+      positivePct: answered ? positive / answered : ''
+    };
+  }
+
+  function metricValues(record, spec, source) {
+    var form = (record && record.form) || record || {};
+    if (spec.custom === 'recoleccion_alimentos') {
+      if (source === 'reference') return valueList(form.realiza_recoleccion_alimentos || decodeMetricCode(form.recoleccion_alimentos_codigo, codeMaps().siNo));
+      var foods = valueList(form.fuente_alimentos);
+      if (!foods.length) return [];
+      return foods.some(function (value) { return /recoleccion|colecta/i.test(metricKey(value)); }) ? ['SI'] : ['NO'];
+    }
+    if (spec.custom === 'usa_agua_natural') {
+      if (source === 'reference') return valueList(form.usa_agua_natural || decodeMetricCode(form.usa_agua_natural_codigo, codeMaps().siNo));
+      if (form.usa_agua_natural) return valueList(form.usa_agua_natural);
+      return valueList(form.fuente_agua_natural).length ? ['SI'] : [];
+    }
+    var value = form[spec.field];
+    if ((value === undefined || value === null || value === '') && spec.codeField) {
+      value = decodeMetricCode(form[spec.codeField], spec.codeMap);
+    }
+    return valueList(value);
+  }
+
+  function valueList(value) {
+    if (value === null || value === undefined || value === '') return [];
+    if (Array.isArray(value)) {
+      return value.reduce(function (acc, item) {
+        return acc.concat(valueList(item));
+      }, []);
+    }
+    return String(value)
+      .split(/\s*(?:;|\||,)\s*/)
+      .map(normalizeMetricLabel)
+      .filter(Boolean);
+  }
+
+  function topMetricEntries(counts, answered, limit) {
+    return Object.keys(counts || {}).map(function (label) {
+      return {
+        label: label,
+        count: Number(counts[label] || 0),
+        pct: answered ? Number(counts[label] || 0) / answered : ''
+      };
+    }).sort(function (a, b) {
+      return b.count - a.count || String(a.label).localeCompare(String(b.label));
+    }).slice(0, limit || 6);
+  }
+
+  function metricDelta(base, current) {
+    if (base === '' || current === '' || base === null || current === null || base === undefined || current === undefined) return '';
+    return Number(current) - Number(base);
+  }
+
+  function decodeMetricCode(value, map) {
+    var key = String(value || '').trim();
+    if (!key) return '';
+    return (map || {})[key] || key;
+  }
+
+  function codeMaps() {
+    return {
+      siNo: { '1': 'SI', '2': 'NO' },
+      fuenteAguaHogar: {
+        '1': 'ESSAP',
+        '2': 'Junta de saneamiento',
+        '3': 'Red comunitaria',
+        '4': 'Red o prestador privado',
+        '5': 'Pozo artesiano',
+        '6': 'Pozo con bomba',
+        '7': 'Pozo sin bomba',
+        '8': 'Manantial o naciente',
+        '9': 'Tajamar, rio o arroyo',
+        '10': 'Agua de lluvia',
+        '11': 'Aguatero',
+        '12': 'Otra fuente'
+      },
+      tipoVivienda2025: {
+        '1': 'Casa',
+        '2': 'Rancho',
+        '3': 'Departamento o piso',
+        '4': 'Pieza de inquilinato',
+        '5': 'Vivienda improvisada',
+        '6': 'Otro'
+      }
+    };
+  }
+
+  function normalizeMetricLabel(value) {
+    return String(value === undefined || value === null ? '' : value).trim().replace(/[´`’]/g, "'").replace(/\s+/g, ' ');
+  }
+
+  function metricKey(value) {
+    return normalizeMetricLabel(value).toLowerCase();
+  }
+
   function normalizeCountObject(counts) {
     return Object.keys(counts || {}).reduce(function (acc, label) {
       var clean = normalizeCommunityLabel(label || 'Sin comunidad');
@@ -1559,6 +1806,12 @@
   function formatPercent(value) {
     if (value === '' || value === null || value === undefined || !isFinite(Number(value))) return '';
     return Math.round(Number(value) * 100) + '%';
+  }
+
+  function formatPctPoints(value) {
+    if (value === '' || value === null || value === undefined || !isFinite(Number(value))) return '';
+    var n = Math.round(Number(value) * 100);
+    return (n > 0 ? '+' : '') + n + ' pp';
   }
 
   function kpi(label, value) {

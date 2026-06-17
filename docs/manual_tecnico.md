@@ -76,6 +76,8 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 
 La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard toma `REGISTROS` como edicion 2026 y `RESUMEN_REFERENCIA_2025`/`REFERENCIA_2025` como linea base para comparar resultados por comunidad.
 
+Desde la version `0.1.9`, `gas/Data.gs` tambien devuelve `dashboard.dimensions`. Esta matriz normaliza codigos historicos de `REFERENCIA_2025` y los compara con los campos nuevos de `payload_json` en `REGISTROS`. Las dimensiones iniciales son: fuentes de alimentos, recoleccion de alimentos, tipo de vivienda, fuente de agua del hogar, agua 24 horas, uso de fuentes naturales de agua, uso de madera, pesca, caza, recoleccion de miel y artesania.
+
 La vista `Registros` tambien consume `REFERENCIA_2025` mediante `referenceRecords`, pero conserva la separacion visual y de fuente: `Edicion 2026` viene de `REGISTROS`; `Linea base 2025` viene de `REFERENCIA_2025`.
 
 El service worker cachea assets propios, pero no intercepta recursos externos. Esto evita romper la carga de Leaflet/OpenStreetMap y permite que el mapa esquematico local funcione como fallback si el mapa base real no esta disponible.

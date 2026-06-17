@@ -33,6 +33,8 @@ En `Registros` se ven dos bloques: `Edicion 2026`, con fichas nuevas sincronizad
 
 Si la planilla operativa aun no tiene fichas sincronizadas, `Dashboard` muestra la linea base 2025 y `0` para la edicion 2026. A medida que se carguen fichas nuevas, el tablero suma 2026 y permite comparar por comunidad contra 2025.
 
+El tablero tambien muestra una matriz por dimensiones: alimentos, vivienda, agua, madera, pesca, caza, miel y artesania. Esa matriz sirve para ver cambios futuros en porcentajes y distribuciones, no solo cantidad de fichas.
+
 En `Mapa` se ve el mapa base real con las comunidades del relevamiento anterior. Si el telefono no puede cargar OpenStreetMap, la app muestra una referencia esquematica local.
 
 ## Descarga del instrumento

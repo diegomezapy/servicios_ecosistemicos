@@ -140,6 +140,16 @@ function seReferenceRecords_(limit) {
   var max = Number(limit || 120);
   return rows.slice(0, max).map(function(row) {
     var comunidad = seDisplayCommunityName_(row.comunidad_indigena || '');
+    var fuenteAguaHogar = seDecodeCode_(row.fuente_agua_hogar_codigo, seCodeMaps_().fuenteAguaHogar);
+    var agua24Horas = seDecodeCode_(row.agua_24_horas_codigo, seCodeMaps_().siNo);
+    var usaAguaNatural = seDecodeCode_(row.usa_agua_natural_codigo, seCodeMaps_().siNo);
+    var tipoVivienda = seDecodeCode_(row.tipo_vivienda_codigo, seCodeMaps_().tipoVivienda2025);
+    var usaMadera = seDecodeCode_(row.uso_madera_natural_codigo, seCodeMaps_().siNo);
+    var realizaPesca = seDecodeCode_(row.pesca_codigo, seCodeMaps_().siNo);
+    var realizaCaza = seDecodeCode_(row.caza_codigo, seCodeMaps_().siNo);
+    var recolectaAlimentos = seDecodeCode_(row.recoleccion_alimentos_codigo, seCodeMaps_().siNo);
+    var realizaArtesania = seDecodeCode_(row.artesania_codigo, seCodeMaps_().siNo);
+    var recolectaMiel = seDecodeCode_(row.recoleccion_miel_codigo, seCodeMaps_().siNo);
     return {
       id_registro: row.id_historico || '',
       local_id: '',
@@ -165,11 +175,28 @@ function seReferenceRecords_(limit) {
         comunidades_frecuenta: row.comunidades_frecuenta || '',
         latitud: row.latitud_y || '',
         longitud: row.longitud_x || '',
+        tipo_vivienda: tipoVivienda,
+        tipo_vivienda_codigo: row.tipo_vivienda_codigo || '',
         fuente_alimentos: row.fuente_alimentos || '',
+        lugar_obtencion_alimentos: row.lugar_obtencion_alimentos || '',
+        fuente_agua_hogar: fuenteAguaHogar,
         fuente_agua_hogar_codigo: row.fuente_agua_hogar_codigo || '',
+        agua_24_horas: agua24Horas,
+        agua_24_horas_codigo: row.agua_24_horas_codigo || '',
+        usa_agua_natural: usaAguaNatural,
+        usa_agua_natural_codigo: row.usa_agua_natural_codigo || '',
+        usa_madera: usaMadera,
         uso_madera_natural_codigo: row.uso_madera_natural_codigo || '',
+        realiza_pesca: realizaPesca,
         pesca_codigo: row.pesca_codigo || '',
-        caza_codigo: row.caza_codigo || ''
+        realiza_caza: realizaCaza,
+        caza_codigo: row.caza_codigo || '',
+        realiza_recoleccion_alimentos: recolectaAlimentos,
+        recoleccion_alimentos_codigo: row.recoleccion_alimentos_codigo || '',
+        realiza_artesania: realizaArtesania,
+        artesania_codigo: row.artesania_codigo || '',
+        recolecta_miel: recolectaMiel,
+        recoleccion_miel_codigo: row.recoleccion_miel_codigo || ''
       }
     };
   });
@@ -188,6 +215,8 @@ function seDashboard_(session) {
     byUser[r.usuario_carga || 'Sin usuario'] = (byUser[r.usuario_carga || 'Sin usuario'] || 0) + 1;
   });
   var reference2025 = seReference2025_();
+  var currentRecords = rows.map(sePublicRecord_);
+  var referenceRecords = seReferenceRecords_(1000);
   return {
     total: rows.length,
     byCommunity: byCommunity,
@@ -198,8 +227,165 @@ function seDashboard_(session) {
     },
     reference2025: reference2025,
     comparison: seComparison2025_2026_(reference2025.byCommunity, byCommunity),
+    dimensions: seDashboardDimensions_(referenceRecords, currentRecords),
     generatedAt: seIso_()
   };
+}
+
+function seDashboardDimensions_(referenceRecords, currentRecords) {
+  var specs = seDimensionSpecs_();
+  return {
+    referenceTotal: referenceRecords.length,
+    currentTotal: currentRecords.length,
+    items: specs.map(function(spec) {
+      var reference = seMetricCounts_(referenceRecords, spec, 'reference');
+      var current = seMetricCounts_(currentRecords, spec, 'current');
+      return {
+        id: spec.id,
+        section: spec.section,
+        title: spec.title,
+        kind: spec.kind,
+        positiveLabel: spec.positiveLabel || '',
+        note: spec.note || '',
+        reference2025: reference,
+        edition2026: current,
+        deltaPositivePct: seDeltaPct_(reference.positivePct, current.positivePct),
+        deltaAnswered: current.answered - reference.answered
+      };
+    })
+  };
+}
+
+function seDimensionSpecs_() {
+  return [
+    { id: 'fuente_alimentos', section: 'Alimentos', title: 'Fuentes de alimentos', kind: 'distribution', field: 'fuente_alimentos', note: 'Multiple seleccion; una ficha puede contar en mas de una fuente.' },
+    { id: 'recoleccion_alimentos', section: 'Alimentos', title: 'Recoleccion de alimentos', kind: 'boolean', positiveLabel: 'SI', custom: 'recoleccion_alimentos' },
+    { id: 'tipo_vivienda', section: 'Vivienda', title: 'Tipo de vivienda declarado', kind: 'distribution', field: 'tipo_vivienda', note: 'El catalogo 2025 conserva categorias originales del Excel.' },
+    { id: 'fuente_agua_hogar', section: 'Agua', title: 'Fuente principal de agua del hogar', kind: 'distribution', field: 'fuente_agua_hogar' },
+    { id: 'agua_24_horas', section: 'Agua', title: 'Agua disponible 24 horas', kind: 'boolean', field: 'agua_24_horas', positiveLabel: 'SI' },
+    { id: 'usa_agua_natural', section: 'Agua', title: 'Uso de fuentes naturales de agua', kind: 'boolean', custom: 'usa_agua_natural', positiveLabel: 'SI' },
+    { id: 'usa_madera', section: 'Madera', title: 'Uso de madera de origen natural', kind: 'boolean', field: 'usa_madera', positiveLabel: 'SI' },
+    { id: 'realiza_pesca', section: 'Pesca y caza', title: 'Realiza pesca', kind: 'boolean', field: 'realiza_pesca', positiveLabel: 'SI' },
+    { id: 'realiza_caza', section: 'Pesca y caza', title: 'Realiza caza', kind: 'boolean', field: 'realiza_caza', positiveLabel: 'SI' },
+    { id: 'recolecta_miel', section: 'Miel y artesania', title: 'Recolecta miel', kind: 'boolean', field: 'recolecta_miel', positiveLabel: 'SI' },
+    { id: 'realiza_artesania', section: 'Miel y artesania', title: 'Realiza artesania', kind: 'boolean', field: 'realiza_artesania', positiveLabel: 'SI' }
+  ];
+}
+
+function seMetricCounts_(records, spec, source) {
+  var counts = {};
+  var answered = 0;
+  var positive = 0;
+  records.forEach(function(record) {
+    var values = seMetricValues_(record, spec, source);
+    if (!values.length) return;
+    answered++;
+    values.forEach(function(value) {
+      var label = seCleanMetricLabel_(value);
+      if (!label) return;
+      counts[label] = (counts[label] || 0) + 1;
+    });
+    if (spec.kind === 'boolean' && values.some(function(value) { return seMetricKey_(value) === seMetricKey_(spec.positiveLabel || 'SI'); })) {
+      positive++;
+    }
+  });
+  return {
+    total: records.length,
+    answered: answered,
+    missing: Math.max(records.length - answered, 0),
+    counts: counts,
+    top: seTopMetricEntries_(counts, answered, 6),
+    positiveCount: positive,
+    positivePct: answered ? positive / answered : ''
+  };
+}
+
+function seMetricValues_(record, spec, source) {
+  var form = record.form || record || {};
+  if (spec.custom === 'recoleccion_alimentos') {
+    if (source === 'reference') return seValueList_(form.realiza_recoleccion_alimentos);
+    var foods = seValueList_(form.fuente_alimentos);
+    if (!foods.length) return [];
+    return foods.some(function(value) { return /recoleccion|colecta/i.test(seMetricKey_(value)); }) ? ['SI'] : ['NO'];
+  }
+  if (spec.custom === 'usa_agua_natural') {
+    if (source === 'reference') return seValueList_(form.usa_agua_natural);
+    if (form.usa_agua_natural) return seValueList_(form.usa_agua_natural);
+    return seValueList_(form.fuente_agua_natural).length ? ['SI'] : [];
+  }
+  return seValueList_(form[spec.field]);
+}
+
+function seValueList_(value) {
+  if (value === null || value === undefined || value === '') return [];
+  if (Array.isArray(value)) {
+    return value.reduce(function(acc, item) {
+      return acc.concat(seValueList_(item));
+    }, []);
+  }
+  return String(value)
+    .split(/\s*(?:;|\||,)\s*/)
+    .map(function(item) { return seCleanMetricLabel_(item); })
+    .filter(function(item) { return item; });
+}
+
+function seTopMetricEntries_(counts, answered, limit) {
+  return Object.keys(counts || {}).map(function(label) {
+    return {
+      label: label,
+      count: Number(counts[label] || 0),
+      pct: answered ? Number(counts[label] || 0) / answered : ''
+    };
+  }).sort(function(a, b) {
+    return b.count - a.count || String(a.label).localeCompare(String(b.label));
+  }).slice(0, limit || 6);
+}
+
+function seDeltaPct_(base, current) {
+  if (base === '' || current === '' || base === null || current === null || base === undefined || current === undefined) return '';
+  return Number(current) - Number(base);
+}
+
+function seDecodeCode_(value, map) {
+  var key = String(value || '').trim();
+  if (!key) return '';
+  return map[key] || key;
+}
+
+function seCodeMaps_() {
+  return {
+    siNo: { '1': 'SI', '2': 'NO' },
+    fuenteAguaHogar: {
+      '1': 'ESSAP',
+      '2': 'Junta de saneamiento',
+      '3': 'Red comunitaria',
+      '4': 'Red o prestador privado',
+      '5': 'Pozo artesiano',
+      '6': 'Pozo con bomba',
+      '7': 'Pozo sin bomba',
+      '8': 'Manantial o naciente',
+      '9': 'Tajamar, rio o arroyo',
+      '10': 'Agua de lluvia',
+      '11': 'Aguatero',
+      '12': 'Otra fuente'
+    },
+    tipoVivienda2025: {
+      '1': 'Casa',
+      '2': 'Rancho',
+      '3': 'Departamento o piso',
+      '4': 'Pieza de inquilinato',
+      '5': 'Vivienda improvisada',
+      '6': 'Otro'
+    }
+  };
+}
+
+function seCleanMetricLabel_(value) {
+  return String(value === undefined || value === null ? '' : value).trim().replace(/[Â´`â€™]/g, "'").replace(/\s+/g, ' ');
+}
+
+function seMetricKey_(value) {
+  return seNormalize_(seCleanMetricLabel_(value));
 }
 
 function seReference2025_() {
