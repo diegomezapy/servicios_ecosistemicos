@@ -103,7 +103,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260617b').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260617b.js').catch(function () {});
     }
   }
 

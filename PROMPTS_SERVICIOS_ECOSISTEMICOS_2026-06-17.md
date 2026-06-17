@@ -94,4 +94,5 @@ El usuario indico que se habian ignorado muchas preguntas del Excel y pidio:
 - `npx clasp version "Servicios Ecosistemicos instrumento completo Excel 2026-03 v0.3.0"`: version `14`.
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 14`: deployment estable actualizado a `@14`.
 - Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`.
+- GitHub Pages sirvio `service-worker.js` viejo durante la verificacion; se agrego `service-worker-20260617b.js` y `app.js` lo registra para romper cache.
 - `clasp run setupServiciosEcosistemicos` no pudo ejecutarse por permisos de CLI; queda pendiente ejecutar el setup desde Apps Script si se necesita sembrar inmediatamente la hoja `INSTRUMENTO`.

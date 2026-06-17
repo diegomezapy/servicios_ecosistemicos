@@ -564,6 +564,7 @@ Corregir el formulario porque el ajuste `2026-02` habia resumido el instrumento 
 - `npx clasp version "Servicios Ecosistemicos instrumento completo Excel 2026-03 v0.3.0"`: version GAS `14`.
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 14`: deployment estable actualizado a `@14`.
 - Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T20:03:49-03:00`.
+- GitHub Pages sirvio inicialmente `service-worker.js` viejo (`v0.2.0-20260617a`) pese a servir `index`, `config`, `app` e `instrument-schema` nuevos. Para romper cache de CDN se agrego `service-worker-20260617b.js` y `app.js` registra ese nombre versionado.
 
 ### Pendiente operativo
 
