@@ -419,8 +419,13 @@ El usuario pidio incluir mas estadisticas en el tablero para comparaciones futur
   - Lecturas operativas para seguimiento 2026.
 - Se mantiene la separacion de fuentes: 2026 desde `REGISTROS`; 2025 desde `REFERENCIA_2025`.
 
-### Validaciones previstas
+### Validaciones
 
 - `npm run check`.
 - Chequeo sintactico GAS con `node --check` sobre copia temporal `.js`.
-- Prueba local y publica del dashboard con 86 registros historicos simulados, confirmando dimensiones visibles y sin scroll horizontal de pagina en movil.
+- `npx clasp push -f`: OK, 8 archivos GAS.
+- `npx clasp version`: version GAS `12`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 12`: deployment estable actualizado a `@12`.
+- Healthcheck `/exec`: `appVersion 0.1.9`, `status online`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616k`: `index.html`, `config.js`, `app.js` y `service-worker.js` sirven `0.1.9` / `20260616k`.
+- Chrome headless local y publico movil `390x844`, con 86 historicos y 7 registros 2026 simulados: KPIs `Linea base 2025 = 86`, `Edicion 2026 = 7`, `Cobertura 2026 = 8%`, `Diferencia 2026 = -79`, `Comunidades comparadas = 3`, `Dimensiones seguidas = 11`, 11 filas de matriz, 11 bloques de dimensiones y sin scroll horizontal.
