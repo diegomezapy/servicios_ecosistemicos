@@ -485,6 +485,22 @@ Resolver las solicitudes recibidas por WhatsApp para el formulario publico de Se
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 13`: deployment estable actualizado a `@13`.
 - Healthcheck `/exec`: `appVersion 0.2.0`, `instrumentVersion 2026-02`, `status online`, timestamp `2026-06-17T19:24:01-03:00`.
 
-### Pendiente de esta entrada
+### GitHub Pages y commit
 
-- Commit/push a GitHub Pages y verificacion publica de `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617a`.
+- Commit funcional publicado: `1e2df3a5f4a767eb70c5a64e7863ed8c8a49f281` (`Actualizar formulario servicios ecosistemicos 2026-02`).
+- Push a `main`: OK. `git ls-remote` confirmo `refs/heads/main = 1e2df3a5f4a767eb70c5a64e7863ed8c8a49f281`.
+- `git status --branch --short`: `## main...origin/main`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617a`.
+- Assets publicos verificados:
+  - `index.html` referencia `20260617a`.
+  - `config.js` sirve `APP_VERSION 0.2.0` e `INSTRUMENT_VERSION 2026-02`.
+  - `app.js` registra `service-worker.js?v=20260617a`.
+  - `service-worker.js` sirve cache `servicios-ecosistemicos-v0.2.0-20260617a`.
+  - `instrument-schema.js` sirve `version 2026-02`, `ranked_multiselect` y `foto_ficha`.
+- Esquema publico verificado: sin campos visibles `distrito`, `lider_comunitario`, `consentimiento`, `Precision GPS estimada`, `referencia_ubicacion` ni `observaciones_alimentos`; con `Carbon`, `Pozo en el terreno propio`, `Mayor disponibilidad`, `Menor disponibilidad` y `No detectado`.
+
+### Incidencias operativas
+
+- `git push origin main` quedo bloqueado por credenciales interactivas y expiro.
+- Se publico usando HTTPS con usuario explicito `monitorimpactosocial@github.com`, sin imprimir credenciales.
+- Un `desktop.ini` creado por Drive/OneDrive dentro de `.git/refs` provoco `fatal: bad object refs/desktop.ini` durante fetch; se elimino ese archivo auxiliar de `.git/refs` y se actualizo la referencia local `origin/main` con `git update-ref`.

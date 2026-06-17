@@ -57,4 +57,6 @@ El usuario pidio concentrarse en la app publica de Servicios Ecosistemicos y res
 - `npx clasp version "Servicios Ecosistemicos formulario 2026-02 v0.2.0"`: version `13`.
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 13`: deployment estable actualizado.
 - Healthcheck `/exec`: `appVersion 0.2.0`, `instrumentVersion 2026-02`, `status online`.
-- Pendiente al momento de cerrar este archivo: commit/push a GitHub Pages y verificacion publica con `?appv=20260617a`.
+- Commit funcional publicado: `1e2df3a5f4a767eb70c5a64e7863ed8c8a49f281`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617a`.
+- Assets publicos verificados: `index.html` con `20260617a`, `config.js` con `0.2.0` / `2026-02`, `service-worker.js` con cache `servicios-ecosistemicos-v0.2.0-20260617a`, `instrument-schema.js` con `2026-02`, ranking y foto.
