@@ -9,9 +9,9 @@
 ## Cargar una ficha
 
 1. Entrar en `Instrumento`.
-2. Completar las secciones del formulario.
+2. Completar las secciones, subsecciones y preguntas numeradas. La numeracion visible ayuda a ubicar cada consulta durante la entrevista.
 3. Usar `Tomar GPS` si el dispositivo lo permite.
-4. En la seccion `Ubicacion, vivienda y servicios`, revisar el mapa de ubicacion: tocar el mapa coloca el pin y arrastrar el pin corrige la posicion. La app actualiza `Latitud` y `Longitud`. La precision GPS se guarda automaticamente solo cuando se usa `Tomar GPS`.
+4. En la seccion `1. Identificacion de la ficha`, revisar el mapa de ubicacion: tocar el mapa coloca el pin y arrastrar el pin corrige la posicion. La app actualiza `Latitud` y `Longitud`. La precision GPS se guarda automaticamente solo cuando se usa `Tomar GPS`.
 5. Adjuntar `Foto de la ficha` si corresponde. La app comprime la imagen antes de guardarla.
 6. En `Fuentes de alimentos` y `Lugar de obtencion de alimentos`, marcar primero la opcion mas importante, luego la segunda y la tercera. Cada opcion marcada muestra el numero de prioridad.
 7. En `Agua`, responder primero si utiliza fuentes naturales. Si responde `SI`, se abren las preguntas de tipo de fuente, uso, propiedades visitadas, frecuencia, tiempo y litros diarios.
@@ -21,6 +21,8 @@
 Si falta un campo obligatorio, la app desplaza la pantalla al primer campo faltante y lo resalta.
 
 Cada pregunta muestra un indicador `i` con ayuda breve para el encuestador.
+
+Las opciones de categoria se cargan con botones. No se usan listas desplegables en el instrumento `2026-03`.
 
 ## Trabajo sin conexion
 
@@ -44,4 +46,4 @@ En `Mapa` se ve el mapa base real con las comunidades del relevamiento anterior.
 
 ## Descarga del instrumento
 
-Desde `Inicio` o `Instrumento`, usar `Descargar instrumento CSV` para obtener la lista de campos, secciones, tipo de pregunta y obligatoriedad.
+Desde `Inicio` o `Instrumento`, usar `Descargar instrumento CSV` para obtener la lista de campos, secciones, subsecciones, numero de pregunta, tipo de pregunta, obligatoriedad y columnas Excel de origen.

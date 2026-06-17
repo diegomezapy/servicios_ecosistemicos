@@ -19,9 +19,9 @@
 | `comunidad_indigena` | Comunidad seleccionada. |
 | `comunidad_indigena_otro` | Texto libre si selecciono otros. |
 | `pueblo` | Pueblo declarado. |
-| `distrito` | Columna heredada; no es pregunta visible desde instrumento `2026-02`. |
-| `distrito_otro` | Columna heredada; no es pregunta visible desde instrumento `2026-02`. |
-| `lider_comunitario` | Columna heredada; no es pregunta visible desde instrumento `2026-02`. |
+| `distrito` | Columna heredada; no es pregunta visible desde instrumento `2026-03`. |
+| `distrito_otro` | Columna heredada; no es pregunta visible desde instrumento `2026-03`. |
+| `lider_comunitario` | Columna heredada; no es pregunta visible desde instrumento `2026-03`. |
 | `nombre_representante` | Representante de la familia. |
 | `reside_desde` | Ano desde el cual reside en el asentamiento. |
 | `comunidades_frecuenta` | Otra comunidad que frecuenta; multiseleccion separada por barra vertical en columnas resumen. |
@@ -63,21 +63,28 @@ Resumen territorial estatico usado por la vista `Mapa`. No contiene fichas indiv
 | `gisNombre` | Nombre de referencia usado para encontrar el poligono o localidad en GIS. |
 | `coordinates` | Punto WGS84 `[longitud, latitud]` del centroide GIS. |
 
-## Secciones del instrumento
+## Secciones del instrumento 2026-03
 
-- Identificacion de la ficha.
-- Ubicacion, vivienda y servicios.
-- Alimentos y recursos del entorno.
-- Agua.
-- Madera.
-- Recursos silvestres no maderables.
-- Pesca y caza.
-- Miel y artesania.
-- Produccion, organizacion social y documentacion.
-- Percepciones, riesgos y cierre.
+- 1. Identificacion de la ficha.
+- 2. Alimentacion, coccion y medicamentos.
+- 3. Conectividad y bienes del hogar.
+- 4. Vivienda y saneamiento.
+- 5. Agua del hogar y fuentes naturales.
+- 6. Madera de origen natural.
+- 7. Recursos naturales no maderables.
+- 8. Pesca, caza, artesania y miel.
+- 9. Genero, cuidados y visitas.
+- 10. Uso de tierra e ingresos.
+- 11. Produccion agricola y asistencia tecnica.
+- 12. Produccion ganadera.
+- 13. Credito e implementos productivos.
+- 14. Organizacion comunitaria.
 
-## Campos clave incorporados en instrumento 2026-02
+## Instrumento 2026-03
 
+- Fuente: Excel `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`.
+- Cobertura: 430 columnas operativas cubiertas, 392 campos visibles o agrupados y 0 columnas operativas sin cobertura. Ver `docs/cobertura_instrumento_excel_2026-06-17.md`.
+- Control de carga: no usa listas desplegables; usa botones de opcion unica, opcion multiple y prioridad por orden de marcacion.
 - `foto_ficha`: evidencia fotografica comprimida en frontend y guardada como archivo Drive en backend.
 - `material_pared`: seleccion multiple con codigos visibles de material principal de paredes.
 - `tipo_desague`: opcion por botones para tipo de desague sanitario.

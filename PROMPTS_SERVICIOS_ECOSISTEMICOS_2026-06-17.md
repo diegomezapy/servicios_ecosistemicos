@@ -60,3 +60,38 @@ El usuario pidio concentrarse en la app publica de Servicios Ecosistemicos y res
 - Commit funcional publicado: `1e2df3a5f4a767eb70c5a64e7863ed8c8a49f281`.
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617a`.
 - Assets publicos verificados: `index.html` con `20260617a`, `config.js` con `0.2.0` / `2026-02`, `service-worker.js` con cache `servicios-ecosistemicos-v0.2.0-20260617a`, `instrument-schema.js` con `2026-02`, ranking y foto.
+
+## Prompt de correccion recibido
+
+El usuario indico que se habian ignorado muchas preguntas del Excel y pidio:
+
+- Incluir todas las preguntas que figuran en el Excel, salvo las solicitadas explicitamente para eliminar.
+- Usar las opciones de categorias y codigos del Excel, ampliandolas y mejorandolas cuando corresponda.
+- Evitar listas desplegables y usar siempre botones que agilicen la carga de datos.
+- Enumerar bien cada seccion, subseccion y pregunta para que el encuestador pueda identificar facilmente la consulta.
+
+## Decisiones aplicadas para 2026-03
+
+- Version de app: `0.3.0`.
+- Version de instrumento: `2026-03`.
+- Cache-busting: `20260617b`.
+- Fuente directa: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`.
+- Se creo `scripts/generate_instrument_from_excel.py` para generar el instrumento desde el Excel.
+- Se genero `instrument-schema.js` con 14 secciones, 392 campos visibles o agrupados, 137 catalogos y 430 columnas operativas cubiertas.
+- Se genero `docs/cobertura_instrumento_excel_2026-06-17.md` con mapeo campo-columna y 0 columnas operativas sin cobertura.
+- Se genero `gas/InstrumentGenerated.gs` para sembrar la hoja `INSTRUMENTO` con el instrumento completo.
+- Se mantuvieron fuera del formulario visible los campos solicitados para eliminar: distrito, lider/lideresa, consentimiento, precision GPS manual, referencia textual de ubicacion y observacion agregada de alimentos.
+- Todos los controles categoricos se muestran como botones `radio`, `multiselect` o `ranked_multiselect`; no quedan tipos `select` en el esquema.
+- Secciones, subsecciones y preguntas se muestran numeradas.
+
+## Validaciones y despliegue 2026-03
+
+- `python scripts\generate_instrument_from_excel.py`: 430 columnas cubiertas, 0 faltantes.
+- Validacion estructural Node: 14 secciones, 392 campos, 137 catalogos, IDs de seccion completos, 0 campos `select` y campos clave presentes.
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `npx clasp push -f`: backend subido, 9 archivos GAS incluido `InstrumentGenerated.gs`.
+- `npx clasp version "Servicios Ecosistemicos instrumento completo Excel 2026-03 v0.3.0"`: version `14`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 14`: deployment estable actualizado a `@14`.
+- Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`.
+- `clasp run setupServiciosEcosistemicos` no pudo ejecutarse por permisos de CLI; queda pendiente ejecutar el setup desde Apps Script si se necesita sembrar inmediatamente la hoja `INSTRUMENTO`.

@@ -322,7 +322,7 @@ function seMetricCounts_(records, spec, source) {
       if (!label) return;
       counts[label] = (counts[label] || 0) + 1;
     });
-    if (spec.kind === 'boolean' && values.some(function(value) { return seMetricKey_(value) === seMetricKey_(spec.positiveLabel || 'SI'); })) {
+    if (spec.kind === 'boolean' && values.some(function(value) { return seIsPositiveMetric_(value, spec.positiveLabel || 'SI'); })) {
       positive++;
     }
   });
@@ -341,6 +341,7 @@ function seMetricValues_(record, spec, source) {
   var form = record.form || record || {};
   if (spec.custom === 'recoleccion_alimentos') {
     if (source === 'reference') return seValueList_(form.realiza_recoleccion_alimentos);
+    if (form.realiza_recoleccion_alimentos) return seValueList_(form.realiza_recoleccion_alimentos);
     var foods = seValueList_(form.fuente_alimentos);
     if (!foods.length) return [];
     return foods.some(function(value) { return /recoleccion|colecta/i.test(seMetricKey_(value)); }) ? ['SI'] : ['NO'];
@@ -419,11 +420,19 @@ function seCodeMaps_() {
 
 function seCleanMetricLabel_(value) {
   value = String(value === undefined || value === null ? '' : value).trim().replace(/^\d+\s*:\s*/, '');
-  return String(value === undefined || value === null ? '' : value).trim().replace(/[Â´`â€™]/g, "'").replace(/\s+/g, ' ');
+  return String(value === undefined || value === null ? '' : value).trim().replace(/[´`’]/g, "'").replace(/\s+/g, ' ');
 }
 
 function seMetricKey_(value) {
   return seNormalize_(seCleanMetricLabel_(value));
+}
+
+function seIsPositiveMetric_(value, positiveLabel) {
+  var key = seMetricKey_(value);
+  var expected = seMetricKey_(positiveLabel || 'SI');
+  if (key === expected) return true;
+  if (expected === 'si' && ['si', 'realiza', 'cultiva', 'tiene', 'cuenta'].indexOf(key) !== -1) return true;
+  return false;
 }
 
 function seReference2025_() {

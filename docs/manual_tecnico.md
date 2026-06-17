@@ -11,6 +11,9 @@
 ## Archivos principales
 
 - `instrument-schema.js`: definicion visible del instrumento.
+- `scripts/generate_instrument_from_excel.py`: generador reproducible desde el Excel operativo completo.
+- `docs/cobertura_instrumento_excel_2026-06-17.md`: trazabilidad campo a columna Excel.
+- `gas/InstrumentGenerated.gs`: lista generada para sembrar la hoja `INSTRUMENTO` en Apps Script.
 - `map-data.js`: resumen territorial del relevamiento anterior con centroides WGS84, conteos y fuente GIS/Excel.
 - `app.js`: SPA, login, formulario, offline y sincronizacion.
 - `index.html`: incluye Leaflet `1.9.4` por CDN para mapa base real.
@@ -56,6 +59,12 @@ Si devuelve HTML `Necesitas acceso` o redirige a Google Sign In, abrir Apps Scri
 npm run check
 ```
 
+Si cambia el Excel fuente, regenerar antes de validar:
+
+```powershell
+python scripts\generate_instrument_from_excel.py
+```
+
 Chequeo GAS local:
 
 ```powershell
@@ -72,7 +81,11 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 
 `RESPUESTAS_LARGAS` guarda una fila por respuesta no vacia para analisis, filtros o dashboards posteriores.
 
-Desde la version `0.2.0` / instrumento `2026-02`, el formulario visible ya no pide distrito, lider/lideresa, consentimiento, precision GPS manual ni referencia textual de ubicacion. Esos encabezados pueden permanecer en `REGISTROS` por compatibilidad historica, pero no son obligatorios.
+Desde la version `0.3.0` / instrumento `2026-03`, el formulario se genera desde el Excel completo `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`. La cobertura auditada es de 430 columnas operativas (`4-433`), 392 campos visibles o agrupados y 0 columnas operativas sin cobertura.
+
+El formulario visible no pide distrito, lider/lideresa, consentimiento, precision GPS manual ni referencia textual de ubicacion. Esos encabezados pueden permanecer en `REGISTROS` por compatibilidad historica, pero no son obligatorios.
+
+El instrumento `2026-03` no usa listas desplegables: las categorias se renderizan como botones `radio`, `multiselect` o `ranked_multiselect`. La hoja `INSTRUMENTO` del backend se alimenta desde `gas/InstrumentGenerated.gs` cuando la version coincide con `SE_CONFIG.INSTRUMENT_VERSION`.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.
 
@@ -84,7 +97,7 @@ La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard 
 
 Desde la version `0.1.9`, `gas/Data.gs` tambien devuelve `dashboard.dimensions`. Esta matriz normaliza codigos historicos de `REFERENCIA_2025` y los compara con los campos nuevos de `payload_json` en `REGISTROS`. Las dimensiones iniciales son: fuentes de alimentos, recoleccion de alimentos, tipo de vivienda, fuente de agua del hogar, agua 24 horas, uso de fuentes naturales de agua, uso de madera, pesca, caza, recoleccion de miel y artesania.
 
-Desde la version `0.2.0`, la normalizacion de metricas elimina prefijos de codigo como `1:` antes de comparar distribuciones. Asi el instrumento puede mostrar opciones codificadas sin duplicar categorias frente a la linea base 2025.
+Desde la version `0.3.0`, la normalizacion de metricas elimina prefijos de codigo como `1:` y acentos antes de comparar distribuciones. Asi el instrumento puede mostrar opciones codificadas como `1: Si`, `1: Si/Realiza` o `1: Casa` sin duplicar categorias frente a la linea base 2025.
 
 La vista `Registros` tambien consume `REFERENCIA_2025` mediante `referenceRecords`, pero conserva la separacion visual y de fuente: `Edicion 2026` viene de `REGISTROS`; `Linea base 2025` viene de `REFERENCIA_2025`.
 

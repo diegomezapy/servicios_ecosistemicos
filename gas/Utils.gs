@@ -33,7 +33,7 @@ function seFail_(message, detail, statusCode) {
 }
 
 function seNormalize_(value) {
-  return String(value || '').trim().toLowerCase();
+  return String(value || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 function seHashPassword_(password) {

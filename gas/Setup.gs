@@ -154,18 +154,18 @@ function seedSeInstrument_() {
   var rows = seRows_(SE_SHEETS.INSTRUMENTO);
   var hasVersion = rows.some(function(r) { return String(r.version) === SE_CONFIG.INSTRUMENT_VERSION; });
   if (hasVersion) return;
-  var fields = [
+  var fields = (typeof SE_GENERATED_INSTRUMENT_FIELDS !== 'undefined' && SE_GENERATED_INSTRUMENT_VERSION === SE_CONFIG.INSTRUMENT_VERSION) ? SE_GENERATED_INSTRUMENT_FIELDS : [
     ['Identificacion', 'fecha_relevamiento', 'Fecha del relevamiento', 'date', 'SI', '', 1],
     ['Identificacion', 'encuestador', 'Persona encuestadora', 'text', 'SI', '', 2],
-    ['Identificacion', 'comunidad_indigena', 'Comunidad indigena', 'select', 'SI', 'comunidad_indigena', 3],
+    ['Identificacion', 'comunidad_indigena', 'Comunidad indigena', 'radio', 'SI', 'comunidad_indigena', 3],
     ['Identificacion', 'nombre_representante', 'Nombre del representante de la familia', 'text', 'SI', '', 4],
     ['Identificacion', 'comunidades_frecuenta', 'Otra comunidad que frecuenta', 'multiselect', 'NO', 'comunidad_indigena', 5],
     ['Vivienda', 'latitud', 'Latitud', 'number', 'NO', '', 6],
     ['Vivienda', 'longitud', 'Longitud', 'number', 'NO', '', 7],
     ['Vivienda', 'foto_ficha', 'Foto de la ficha', 'photo', 'NO', '', 8],
-    ['Vivienda', 'tipo_vivienda', 'Tipo de vivienda', 'select', 'NO', 'tipo_vivienda', 9],
+    ['Vivienda', 'tipo_vivienda', 'Tipo de vivienda', 'radio', 'NO', 'tipo_vivienda', 9],
     ['Vivienda', 'material_pared', 'Material principal de paredes', 'multiselect', 'NO', 'material_pared', 10],
-    ['Vivienda', 'material_techo', 'Material principal del techo', 'select', 'NO', 'material_techo', 11],
+    ['Vivienda', 'material_techo', 'Material principal del techo', 'radio', 'NO', 'material_techo', 11],
     ['Vivienda', 'cuenta_bano', 'Cuenta con baño', 'radio', 'NO', 'si_no', 12],
     ['Vivienda', 'tipo_desague', 'Tipo de desagüe sanitario', 'radio', 'NO', 'tipo_desague', 13],
     ['Agua', 'fuente_agua_hogar', 'Fuente principal de agua del hogar', 'multiselect', 'NO', 'fuente_agua_hogar', 14],

@@ -103,7 +103,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260617a').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260617b').catch(function () {});
     }
   }
 
@@ -361,7 +361,7 @@
       return '<details class="form-section section-tone-' + (idx % 6) + '" id="section-' + esc(section.id) + '" ' + (idx === 0 ? 'open' : '') + '>' +
         '<summary><div class="section-summary"><span class="section-icon">' + icon(sectionIcon(section.id)) + '</span><div><h3>' + esc(section.title) + '</h3><p class="muted">' + esc(section.description || '') + '</p></div></div><span class="field-count">' + section.fields.length + ' campos</span></summary>' +
         '<div class="section-body"><div class="field-grid">' +
-          section.fields.map(function (field) { return renderField(field); }).join('') +
+          renderSectionFields(section) +
         '</div>' + sectionExtraHtml(section) + '</div>' +
       '</details>';
     }).join('') +
@@ -416,8 +416,20 @@
     bindLocationMap();
   }
 
+  function renderSectionFields(section) {
+    var currentSubsection = '';
+    return (section.fields || []).map(function (field) {
+      var heading = '';
+      if (field.subsection && field.subsection !== currentSubsection) {
+        currentSubsection = field.subsection;
+        heading = '<div class="subsection-heading"><span>' + esc(field.subsection) + '</span></div>';
+      }
+      return heading + renderField(field);
+    }).join('');
+  }
+
   function sectionExtraHtml(section) {
-    if (String(section.id || '') !== 'ubicacion_vivienda') return '';
+    if (!/ubicacion|identificacion/.test(String(section.id || ''))) return '';
     return locationMapHtml();
   }
 
@@ -429,7 +441,10 @@
     }
     var full = field.type === 'textarea' || field.type === 'multiselect' || field.type === 'ranked_multiselect' || field.type === 'radio' || field.type === 'photo';
     return '<div class="field ' + (full ? 'full' : '') + '" data-field-wrap="' + esc(field.name) + '"' + visibleAttrs + '>' +
-      '<label class="' + (field.required ? 'required' : '') + '" for="field-' + esc(field.name) + '"><span>' + esc(field.label) + '</span>' + fieldInfoHtml(field) + '</label>' +
+      '<label class="' + (field.required ? 'required' : '') + '" for="field-' + esc(field.name) + '">' +
+        (field.number ? '<span class="question-number">' + esc(field.number) + '</span>' : '') +
+        '<span>' + esc(field.label) + '</span>' + fieldInfoHtml(field) +
+      '</label>' +
       fieldControl(field) +
       (field.help ? '<small>' + esc(field.help) + '</small>' : '') +
       '<span class="field-error">Campo obligatorio.</span>' +
@@ -442,7 +457,9 @@
       return '<textarea id="' + esc(id) + '" data-field="' + esc(field.name) + '" placeholder="' + esc(field.placeholder || '') + '"></textarea>';
     }
     if (field.type === 'select') {
-      return '<select id="' + esc(id) + '" data-field="' + esc(field.name) + '"><option value="">Seleccionar</option>' + optionsHtml(field.catalog) + '</select>';
+      return '<div class="choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
+        return '<label class="choice"><input type="radio" data-field="' + esc(field.name) + '" name="' + esc(field.name) + '" value="' + esc(opt.value) + '"><span>' + esc(opt.label) + '</span></label>';
+      }).join('') + '</div>';
     }
     if (field.type === 'radio') {
       return '<div class="choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
@@ -1669,17 +1686,20 @@
   }
 
   function downloadInstrumentCsv() {
-    var rows = [['version', 'seccion', 'campo', 'etiqueta', 'tipo', 'obligatorio', 'catalogo']];
+    var rows = [['version', 'seccion', 'subseccion', 'numero', 'campo', 'etiqueta', 'tipo', 'obligatorio', 'catalogo', 'columnas_excel']];
     INSTRUMENT.sections.forEach(function (section) {
       section.fields.forEach(function (field) {
         rows.push([
           CFG.INSTRUMENT_VERSION || INSTRUMENT.version || '',
           section.title,
+          field.subsection || '',
+          field.number || '',
           field.name,
           field.label,
           field.type || 'text',
           field.required ? 'SI' : 'NO',
-          field.catalog || ''
+          field.catalog || '',
+          Array.isArray(field.source_columns) ? field.source_columns.join('|') : ''
         ]);
       });
     });
@@ -1813,7 +1833,7 @@
         if (!label) return;
         counts[label] = (counts[label] || 0) + 1;
       });
-      if (spec.kind === 'boolean' && values.some(function (value) { return metricKey(value) === metricKey(spec.positiveLabel || 'SI'); })) {
+      if (spec.kind === 'boolean' && values.some(function (value) { return isPositiveMetric(value, spec.positiveLabel || 'SI'); })) {
         positive++;
       }
     });
@@ -1832,6 +1852,7 @@
     var form = (record && record.form) || record || {};
     if (spec.custom === 'recoleccion_alimentos') {
       if (source === 'reference') return valueList(form.realiza_recoleccion_alimentos || decodeMetricCode(form.recoleccion_alimentos_codigo, codeMaps().siNo));
+      if (form.realiza_recoleccion_alimentos) return valueList(form.realiza_recoleccion_alimentos);
       var foods = valueList(form.fuente_alimentos);
       if (!foods.length) return [];
       return foods.some(function (value) { return /recoleccion|colecta/i.test(metricKey(value)); }) ? ['SI'] : ['NO'];
@@ -1918,7 +1939,15 @@
   }
 
   function metricKey(value) {
-    return normalizeMetricLabel(value).toLowerCase();
+    return normalizeMetricLabel(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function isPositiveMetric(value, positiveLabel) {
+    var key = metricKey(value);
+    var expected = metricKey(positiveLabel || 'SI');
+    if (key === expected) return true;
+    if (expected === 'si' && ['si', 'realiza', 'cultiva', 'tiene', 'cuenta'].indexOf(key) !== -1) return true;
+    return false;
   }
 
   function normalizeCountObject(counts) {

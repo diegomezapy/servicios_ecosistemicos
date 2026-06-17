@@ -5,7 +5,7 @@ App web institucional para repetir el relevamiento de servicios ecosistemicos en
 La app esta basada en:
 
 - Informe: `Actualizacion de Servicios Ecosistemicos en comunidades de Concepcion_Paracel_ATP.pdf`.
-- Base fuente local: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL.xlsx`.
+- Base fuente local: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`.
 - Planilla operativa online: https://docs.google.com/spreadsheets/d/1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4/edit
 - Apps Script backend standalone correcto: https://script.google.com/d/1vfToB3SAv6oaJJbQchqXCckGTcFgxOOYkk1ZG8jTl6P4GM_gNAPSbWos/edit
 - Apps Script asociado a la planilla, legado/no usar para setup: https://script.google.com/u/0/home/projects/1rXOFCSAnbgIUAI9e2NPytAPB0xe-_PQHbIVoVuDw9mU4hOG3k_SLKPn9/edit
@@ -17,12 +17,12 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-02`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo.
 
 ## Modulos
 
 - Inicio: estado general, pendientes offline y accesos rapidos.
-- Instrumento: formulario por secciones para nueva ficha. Desde `2026-02` elimina distrito, lider/lideresa y consentimiento como preguntas visibles; incorpora ranking por orden de marcacion, foto de ficha, mapa con pin editable y nuevas opciones codificadas de vivienda, alimentos y agua.
+- Instrumento: formulario por secciones numeradas para nueva ficha. Desde `2026-03` cubre todas las columnas operativas del Excel (`4-433`) salvo campos eliminados explicitamente; usa botones, multiseleccion y ranking por orden de marcacion, foto de ficha, mapa con pin editable y opciones codificadas visibles.
 - Registros: revision separada de `Edicion 2026` y `Linea base 2025`, con los historicos leidos desde `REFERENCIA_2025`.
 - Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; incluye cobertura por comunidad y matriz de dimensiones clave. `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
 - Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
@@ -44,7 +44,13 @@ La referencia 2025 es contexto historico y tambien aparece en el dashboard para 
 
 El dashboard normaliza codigos 2025 para comparar dimensiones principales con 2026: alimentos, recoleccion de alimentos, vivienda, agua del hogar, disponibilidad de agua 24 horas, uso de fuentes naturales, madera, pesca, caza, miel y artesania.
 
-## Instrumento 2026-02
+## Instrumento 2026-03
+
+- Fuente directa: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`.
+- Cobertura auditada: 430 columnas operativas cubiertas, 392 campos visibles o agrupados, 14 secciones numeradas y 0 columnas operativas sin cobertura. Ver `docs/cobertura_instrumento_excel_2026-06-17.md`.
+- Generacion reproducible: `scripts/generate_instrument_from_excel.py` emite `instrument-schema.js`, `docs/cobertura_instrumento_excel_2026-06-17.md` y `gas/InstrumentGenerated.gs`.
+- No se usan listas desplegables. Todas las categorias se presentan como botones de opcion unica, opcion multiple o prioridad por orden de marcacion.
+- Cada seccion, subseccion y pregunta tiene numeracion visible para facilitar la identificacion en campo.
 
 - `Distrito`, `Lider/lideresa de referencia`, consentimiento, precision GPS visible, referencia de ubicacion y observaciones de alimentos ya no se muestran en el formulario.
 - `Otra comunidad que frecuenta` es multiseleccion.

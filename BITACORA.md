@@ -504,3 +504,69 @@ Resolver las solicitudes recibidas por WhatsApp para el formulario publico de Se
 - `git push origin main` quedo bloqueado por credenciales interactivas y expiro.
 - Se publico usando HTTPS con usuario explicito `monitorimpactosocial@github.com`, sin imprimir credenciales.
 - Un `desktop.ini` creado por Drive/OneDrive dentro de `.git/refs` provoco `fatal: bad object refs/desktop.ini` durante fetch; se elimino ese archivo auxiliar de `.git/refs` y se actualizo la referencia local `origin/main` con `git update-ref`.
+
+## 2026-06-17 - Instrumento completo desde Excel 2026-03
+
+### Objetivo
+
+Corregir el formulario porque el ajuste `2026-02` habia resumido el instrumento y no habia incorporado todas las preguntas del Excel. El usuario pidio incluir todas las preguntas del Excel salvo las explicitamente eliminadas, usar codigos/categorias del Excel, evitar listas desplegables y numerar seccion, subseccion y pregunta.
+
+### Cambios funcionales
+
+- App version `0.3.0`.
+- Instrumento `2026-03`.
+- Cache-busting actualizado a `20260617b`.
+- Fuente usada: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`.
+- Se creo `scripts/generate_instrument_from_excel.py`.
+- Se genero `instrument-schema.js` desde el Excel completo: 14 secciones, 392 campos visibles o agrupados, 137 catalogos y 430 columnas operativas cubiertas.
+- Se genero `docs/cobertura_instrumento_excel_2026-06-17.md`: 0 columnas operativas sin cobertura.
+- Se genero `gas/InstrumentGenerated.gs` para sembrar `INSTRUMENTO` desde GAS cuando se ejecute setup.
+- El formulario ya no usa listas desplegables: todos los campos categoricos son botones `radio`, `multiselect` o `ranked_multiselect`.
+- Se agrego numeracion visible por seccion/subseccion/pregunta.
+- Se conservaron fuera del formulario visible los campos eliminados: distrito, lider/lideresa, consentimiento, precision GPS manual, referencia textual de ubicacion y observacion agregada de alimentos.
+- Los detalles de fuentes naturales de agua se muestran luego de marcar uso de fuente natural; la pregunta de cambio/atribucion queda disponible en cualquier caso.
+- Dashboard frontend y GAS reconocen como positivas respuestas codificadas como `1: Si` y `1: Realiza`, normalizando acentos y prefijos.
+
+### Archivos modificados
+
+- `scripts/generate_instrument_from_excel.py`
+- `instrument-schema.js`
+- `docs/cobertura_instrumento_excel_2026-06-17.md`
+- `gas/InstrumentGenerated.gs`
+- `app.js`
+- `styles.css`
+- `config.js`
+- `index.html`
+- `service-worker.js`
+- `package.json`
+- `gas/Config.gs`
+- `gas/Data.gs`
+- `gas/Setup.gs`
+- `gas/Utils.gs`
+- `README.md`
+- `docs/manual_tecnico.md`
+- `docs/manual_usuario.md`
+- `docs/diccionario_datos.md`
+- `PROMPTS_SERVICIOS_ECOSISTEMICOS_2026-06-17.md`
+
+### Validaciones locales
+
+- `python scripts\generate_instrument_from_excel.py`: OK, 430 columnas cubiertas y 0 faltantes.
+- Validacion estructural Node: instrumento `2026-03`, 14 secciones, 392 campos, 137 catalogos, IDs de seccion completos, 0 campos `select`, campos clave presentes y detalles de fuentes naturales condicionados.
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- Revision UTF-8 con Python: sin mojibake ni caracteres reemplazados en esquema, cobertura, GAS generado, app y utilidades.
+- Prueba visual con Playwright CLI no pudo completarse porque falta el binario local de Chromium (`npx playwright install` pendiente si se desea QA visual headless local).
+
+### Deployment GAS
+
+- `npx clasp push -f`: OK, 9 archivos GAS, incluido `gas/InstrumentGenerated.gs`.
+- `npx clasp version "Servicios Ecosistemicos instrumento completo Excel 2026-03 v0.3.0"`: version GAS `14`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 14`: deployment estable actualizado a `@14`.
+- Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T20:03:49-03:00`.
+
+### Pendiente operativo
+
+- `npx clasp run setupServiciosEcosistemicos --nondev`: `Script function not found`.
+- `npx clasp run setupServiciosEcosistemicos`: `Unable to run script function. Please make sure you have permission to run the script function`.
+- Pendiente: ejecutar `setupServiciosEcosistemicos()` desde el editor Apps Script standalone si se necesita sembrar inmediatamente la hoja `INSTRUMENTO` con los 392 campos generados. El frontend publico no depende de esa siembra para renderizar el formulario.
