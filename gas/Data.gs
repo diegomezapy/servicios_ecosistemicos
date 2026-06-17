@@ -24,6 +24,7 @@ function saveSurveySe_(payload) {
 
   var id = 'SE-' + Utilities.getUuid();
   var now = seIso_();
+  form = seStoreEvidencePhotos_(form, id, localId);
   var flags = qualityFlags_(form);
   seAppendObject_(SE_SHEETS.REGISTROS, {
     id_registro: id,
@@ -46,16 +47,23 @@ function saveSurveySe_(payload) {
     lider_comunitario: form.lider_comunitario || '',
     nombre_representante: form.nombre_representante || '',
     reside_desde: form.reside_desde || '',
-    comunidades_frecuenta: form.comunidades_frecuenta || '',
+    comunidades_frecuenta: seCellValue_(form.comunidades_frecuenta),
     latitud: form.latitud || '',
     longitud: form.longitud || '',
     precision_gps: form.precision_gps || '',
+    foto_ficha_url: form.foto_ficha_url || '',
+    foto_ficha_file_id: form.foto_ficha_file_id || '',
     payload_json: JSON.stringify(form),
     calidad_flags_json: JSON.stringify(flags)
   }, SE_HEADERS.REGISTROS);
   seAppendResponses_(id, localId, now, session, record.instrument_version || SE_CONFIG.INSTRUMENT_VERSION, form);
   seLog_('save_survey', session.usuario, session.rol, id, 'registro', { comunidad: form.comunidad_indigena });
-  return seOk_({ id_registro: id, flags: flags });
+  return seOk_({
+    id_registro: id,
+    flags: flags,
+    foto_ficha_url: form.foto_ficha_url || '',
+    foto_ficha_file_id: form.foto_ficha_file_id || ''
+  });
 }
 
 function listSurveysSe_(payload) {
@@ -76,9 +84,7 @@ function validateSurvey_(form) {
     ['fecha_relevamiento', 'Fecha del relevamiento'],
     ['encuestador', 'Persona encuestadora'],
     ['comunidad_indigena', 'Comunidad indigena'],
-    ['distrito', 'Distrito'],
-    ['nombre_representante', 'Nombre del representante de la familia'],
-    ['consentimiento', 'Consentimiento']
+    ['nombre_representante', 'Nombre del representante de la familia']
   ];
   required.forEach(function(item) {
     if (!form[item[0]]) throw new Error('Falta campo obligatorio: ' + item[1]);
@@ -89,9 +95,40 @@ function qualityFlags_(form) {
   var flags = [];
   if (!form.latitud || !form.longitud) flags.push('SIN_GPS');
   if (form.comunidad_indigena === 'Otros' && !form.comunidad_indigena_otro) flags.push('OTRA_COMUNIDAD_SIN_DETALLE');
-  if (form.distrito === 'Otros' && !form.distrito_otro) flags.push('OTRO_DISTRITO_SIN_DETALLE');
   if (!form.observaciones_generales) flags.push('SIN_OBSERVACION_CIERRE');
   return flags;
+}
+
+function seStoreEvidencePhotos_(form, id, localId) {
+  form = form || {};
+  var photo = form.foto_ficha;
+  if (!photo || typeof photo !== 'object' || !photo.data_url) return form;
+  var match = String(photo.data_url || '').match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+  if (!match) return form;
+  var mime = match[1] || 'image/jpeg';
+  var ext = mime.indexOf('png') !== -1 ? 'png' : 'jpg';
+  var safeName = String(photo.name || 'foto_ficha')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[^A-Za-z0-9_-]+/g, '_')
+    .slice(0, 48) || 'foto_ficha';
+  var fileName = id + '_' + safeName + '.' + ext;
+  var bytes = Utilities.base64Decode(match[2]);
+  var blob = Utilities.newBlob(bytes, mime, fileName);
+  var folder = DriveApp.getFolderById(SE_CONFIG.DRIVE_FOLDER_ID);
+  var file = folder.createFile(blob);
+  file.setDescription('Evidencia fotografica Servicios Ecosistemicos. Registro: ' + id + '. Local: ' + (localId || ''));
+  form.foto_ficha_url = file.getUrl();
+  form.foto_ficha_file_id = file.getId();
+  form.foto_ficha = {
+    name: photo.name || fileName,
+    type: mime,
+    original_size: photo.original_size || '',
+    width: photo.width || '',
+    height: photo.height || '',
+    drive_file_id: file.getId(),
+    url: file.getUrl()
+  };
+  return form;
 }
 
 function seFindRecordByLocalId_(localId) {
@@ -381,6 +418,7 @@ function seCodeMaps_() {
 }
 
 function seCleanMetricLabel_(value) {
+  value = String(value === undefined || value === null ? '' : value).trim().replace(/^\d+\s*:\s*/, '');
   return String(value === undefined || value === null ? '' : value).trim().replace(/[Â´`â€™]/g, "'").replace(/\s+/g, ' ');
 }
 
@@ -475,6 +513,13 @@ function seCatalogs_() {
   return result;
 }
 
+function seCellValue_(value) {
+  if (value === undefined || value === null) return '';
+  if (Array.isArray(value)) return value.join(' | ');
+  if (typeof value === 'object') return JSON.stringify(value);
+  return value;
+}
+
 function seAppendResponses_(id, localId, now, session, instrumentVersion, form) {
   var sh = seEnsureHeader_(SE_SHEETS.RESPUESTAS, SE_HEADERS.RESPUESTAS);
   var values = [];
@@ -491,7 +536,7 @@ function seAppendResponses_(id, localId, now, session, instrumentVersion, form) 
       sectionForField_(key),
       key,
       labelForField_(key),
-      Array.isArray(value) ? value.join(' | ') : String(value)
+      seCellValue_(value)
     ]);
   });
   if (values.length) sh.getRange(sh.getLastRow() + 1, 1, values.length, SE_HEADERS.RESPUESTAS.length).setValues(values);
@@ -502,7 +547,7 @@ function sectionForField_(field) {
   if (/madera/.test(field)) return 'Madera';
   if (/pesca|caza/.test(field)) return 'Pesca y caza';
   if (/miel|artesania/.test(field)) return 'Miel y artesania';
-  if (/vivienda|gps|latitud|longitud|bano|techo|pared|piso|luz/.test(field)) return 'Vivienda y ubicacion';
+  if (/vivienda|gps|latitud|longitud|bano|techo|pared|piso|luz|foto/.test(field)) return 'Vivienda y ubicacion';
   if (/alimento|coccion/.test(field)) return 'Alimentos';
   if (/recurso|especie/.test(field)) return 'Recursos no maderables';
   if (/mujer|aty|cedula|carnet|escolar|alfabet|responsable|visita/.test(field)) return 'Organizacion y documentacion';

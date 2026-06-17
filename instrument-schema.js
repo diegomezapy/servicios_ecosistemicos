@@ -16,19 +16,17 @@
       { value: 'Pai Tavytera', label: 'Pai Tavytera' },
       { value: 'Otros', label: 'Otros' }
     ],
-    distrito: [
-      { value: 'Sargento Jose Felix Lopez', label: 'Sargento Jose Felix Lopez / Puentesino' },
-      { value: 'Concepcion', label: 'Concepcion' },
-      { value: 'Belen', label: 'Belen' },
-      { value: 'Horqueta', label: 'Horqueta' },
-      { value: 'Otros', label: 'Otros' }
-    ],
     si_no: yesNo,
     disponibilidad: [
       { value: 'Suficiente', label: 'Suficiente' },
       { value: 'Regular', label: 'Regular' },
       { value: 'Insuficiente', label: 'Insuficiente' },
       { value: 'No sabe', label: 'No sabe / no responde' }
+    ],
+    cambio_disponibilidad: [
+      { value: 'Mayor disponibilidad', label: 'Mayor disponibilidad' },
+      { value: 'Menor disponibilidad', label: 'Menor disponibilidad' },
+      { value: 'No detectado', label: 'No detectado' }
     ],
     frecuencia: [
       { value: 'Diaria', label: 'Diaria' },
@@ -47,37 +45,84 @@
       { value: 'Otros', label: 'Otros' }
     ],
     fuente_alimentos: [
-      { value: 'Produccion propia', label: 'Produccion propia' },
+      { value: 'Produccion propia', label: 'Producción propia' },
       { value: 'Compra', label: 'Compra' },
-      { value: 'Donacion', label: 'Donacion' },
+      { value: 'Donacion', label: 'Donación' },
       { value: 'Trueque', label: 'Trueque' },
-      { value: 'Recoleccion', label: 'Recoleccion del entorno' },
+      { value: 'Recoleccion del entorno', label: 'Recolección del entorno' },
       { value: 'Otros', label: 'Otros' }
     ],
     lugar_recurso: [
-      { value: 'Comunidad', label: 'Dentro de la comunidad' },
+      { value: 'Dentro de la comunidad', label: 'Dentro de la comunidad' },
       { value: 'Estancias vecinas', label: 'Estancias vecinas' },
       { value: 'Propiedades Paracel', label: 'Propiedades Paracel' },
-      { value: 'Arroyo/rio/naciente', label: 'Arroyo, rio o naciente' },
-      { value: 'Mercado/local', label: 'Mercado o comercio local' },
+      { value: 'Arroyo, río o naciente', label: 'Arroyo, río o naciente' },
+      { value: 'Mercado o comercio local', label: 'Mercado o comercio local' },
       { value: 'Otros', label: 'Otros' }
     ],
     metodo_coccion: [
-      { value: 'Fogon', label: 'Fogon' },
-      { value: 'Lena al ras del suelo', label: 'Lena al ras del suelo' },
-      { value: 'Lena con tripode', label: 'Lena con cocina/tripode' },
+      { value: 'Fogón', label: 'Fogón' },
+      { value: 'Leña al ras del suelo', label: 'Leña al ras del suelo' },
+      { value: 'Leña con trípode', label: 'Leña con cocina/trípode' },
+      { value: 'Carbón', label: 'Carbón' },
       { value: 'Gas', label: 'Gas' },
       { value: 'Electricidad', label: 'Electricidad' },
       { value: 'Otros', label: 'Otros' }
     ],
-    fuente_agua: [
-      { value: 'Red comunitaria', label: 'Red comunitaria' },
-      { value: 'Pozo', label: 'Pozo' },
-      { value: 'Naciente', label: 'Naciente' },
+    fuente_agua_hogar: [
+      { value: '1: ESSAP', label: '1: ESSAP' },
+      { value: '2: Junta de saneamiento', label: '2: Junta de saneamiento' },
+      { value: '3: Red comunitaria', label: '3: Red comunitaria' },
+      { value: '4: Red o prestador privado', label: '4: Red o prestador privado' },
+      { value: '5: Pozo artesiano', label: '5: Pozo artesiano' },
+      { value: '6: Pozo con bomba', label: '6: Pozo con bomba' },
+      { value: '7: Pozo sin bomba', label: '7: Pozo sin bomba' },
+      { value: '8: Manantial o naciente', label: '8: Manantial o naciente' },
+      { value: '9: Tajamar, río o arroyo', label: '9: Tajamar, río o arroyo' },
+      { value: '10: Agua de lluvia', label: '10: Agua de lluvia' },
+      { value: '11: Aguatero', label: '11: Aguatero' },
+      { value: '12: Otra fuente', label: '12: Otra fuente' }
+    ],
+    fuente_agua_beber: [
+      { value: '1: ESSAP', label: '1: ESSAP' },
+      { value: '2: Junta de saneamiento', label: '2: Junta de saneamiento' },
+      { value: '3: Red comunitaria', label: '3: Red comunitaria' },
+      { value: '4: Red o prestador privado', label: '4: Red o prestador privado' },
+      { value: '5: Pozo artesiano', label: '5: Pozo artesiano' },
+      { value: '6: Pozo con bomba', label: '6: Pozo con bomba' },
+      { value: '7: Pozo sin bomba', label: '7: Pozo sin bomba' },
+      { value: '8: Manantial o naciente', label: '8: Manantial o naciente' },
+      { value: '9: Tajamar, río o arroyo', label: '9: Tajamar, río o arroyo' },
+      { value: '10: Agua de lluvia', label: '10: Agua de lluvia' },
+      { value: '11: Aguatero', label: '11: Aguatero' },
+      { value: '12: Otra fuente', label: '12: Otra fuente' }
+    ],
+    llega_agua_beber: [
+      { value: 'Cañería dentro de la vivienda', label: 'Cañería dentro de la vivienda' },
+      { value: 'Cañería fuera de la vivienda, dentro del terreno', label: 'Cañería fuera de la vivienda, dentro del terreno' },
+      { value: 'Acarreo desde una fuente cercana', label: 'Acarreo desde una fuente cercana' },
+      { value: 'Acarreo desde una fuente lejana', label: 'Acarreo desde una fuente lejana' },
+      { value: 'Entrega por aguatero o tercero', label: 'Entrega por aguatero o tercero' },
+      { value: 'Otros', label: 'Otros' }
+    ],
+    fuente_agua_natural: [
+      { value: 'Pozo común', label: 'Pozo común' },
+      { value: 'Pozo en el terreno propio', label: 'Pozo en el terreno propio' },
       { value: 'Arroyo', label: 'Arroyo' },
-      { value: 'Rio', label: 'Rio' },
+      { value: 'Río', label: 'Río' },
+      { value: 'Captación de lluvia', label: 'Captación de lluvia' },
+      { value: 'Naciente', label: 'Naciente' },
       { value: 'Tajamar', label: 'Tajamar' },
-      { value: 'Compra', label: 'Compra' },
+      { value: 'Otros', label: 'Otros' }
+    ],
+    uso_agua_natural: [
+      { value: 'Beber', label: 'Beber' },
+      { value: 'Cocinar', label: 'Cocinar' },
+      { value: 'Higiene personal', label: 'Higiene personal' },
+      { value: 'Lavado de ropa', label: 'Lavado de ropa' },
+      { value: 'Animales', label: 'Animales' },
+      { value: 'Riego o chacra', label: 'Riego o chacra' },
+      { value: 'Construcción', label: 'Construcción' },
       { value: 'Otros', label: 'Otros' }
     ],
     uso_madera: [
@@ -118,11 +163,40 @@
       { value: 'Otros', label: 'Otros' }
     ],
     tipo_vivienda: [
-      { value: 'Material', label: 'Material' },
-      { value: 'Madera', label: 'Madera' },
-      { value: 'Mixta', label: 'Mixta' },
-      { value: 'Precaria', label: 'Precaria' },
-      { value: 'Otros', label: 'Otros' }
+      { value: '1: Casa', label: '1: Casa' },
+      { value: '2: Rancho', label: '2: Rancho' },
+      { value: '3: Dpto. o piso', label: '3: Dpto. o piso' },
+      { value: '4: Pieza de inquilinato', label: '4: Pieza de inquilinato' },
+      { value: '5: Vivienda improvisada', label: '5: Vivienda improvisada' },
+      { value: '6: Otro', label: '6: Otro (especificar)' }
+    ],
+    material_pared: [
+      { value: '1: Estaqueo', label: '1: Estaqueo' },
+      { value: '2: Adobe', label: '2: Adobe' },
+      { value: '3: Madera', label: '3: Madera' },
+      { value: '4: Ladrillo', label: '4: Ladrillo' },
+      { value: '5: Bloque de cemento', label: '5: Bloque de cemento' },
+      { value: '6: Tronco de palma', label: '6: Tronco de palma' },
+      { value: '7: Cartón, hule, madera de embalaje', label: '7: Cartón, hule, madera de embalaje' },
+      { value: '8: No tiene pared', label: '8: No tiene pared' },
+      { value: '9: Otro', label: '9: Otro (especificar)' }
+    ],
+    material_techo: [
+      { value: '1: Teja', label: '1: Teja' },
+      { value: '2: Fibrocemento', label: '2: Fibrocemento' },
+      { value: '3: Chapa de zinc', label: '3: Chapa de zinc' },
+      { value: '4: Paja, palma o karanday', label: '4: Paja, palma o karanday' },
+      { value: '5: Cartón, hule o lona', label: '5: Cartón, hule o lona' },
+      { value: '6: No tiene techo', label: '6: No tiene techo' },
+      { value: '7: Otro', label: '7: Otro (especificar)' }
+    ],
+    tipo_desague: [
+      { value: '1: Red cloacal', label: '1: Red cloacal' },
+      { value: '2: Cámara séptica y pozo ciego', label: '2: Cámara séptica y pozo ciego' },
+      { value: '3: Pozo ciego', label: '3: Pozo ciego' },
+      { value: '4: Letrina común', label: '4: Letrina común' },
+      { value: '5: Superficie o campo abierto', label: '5: Superficie o campo abierto' },
+      { value: '6: Otro', label: '6: Otro (especificar)' }
     ],
     escolaridad: [
       { value: 'Sin instruccion', label: 'Sin instruccion' },
@@ -141,75 +215,80 @@
   var sections = [
     {
       id: 'identificacion',
-      title: 'Identificacion y consentimiento',
-      description: 'Datos minimos para ubicar la ficha, versionar el relevamiento y documentar la consulta.',
+      title: 'Identificación de la ficha',
+      description: 'Datos mínimos para ubicar la ficha y versionar el relevamiento.',
       fields: [
         f('fecha_relevamiento', 'Fecha del relevamiento', 'date', { required: true }),
         f('encuestador', 'Persona encuestadora', 'text', { required: true }),
-        f('comunidad_indigena', 'Comunidad indigena', 'select', { catalog: 'comunidad_indigena', required: true, otherField: 'comunidad_indigena_otro' }),
+        f('comunidad_indigena', 'Comunidad indígena', 'select', { catalog: 'comunidad_indigena', required: true, otherField: 'comunidad_indigena_otro' }),
         f('comunidad_indigena_otro', 'Otra comunidad', 'text', { showWhen: { field: 'comunidad_indigena', contains: 'Otros' } }),
         f('pueblo', 'Pueblo', 'select', { catalog: 'pueblo', otherField: 'pueblo_otro' }),
         f('pueblo_otro', 'Otro pueblo', 'text', { showWhen: { field: 'pueblo', contains: 'Otros' } }),
-        f('distrito', 'Distrito', 'select', { catalog: 'distrito', required: true, otherField: 'distrito_otro' }),
-        f('distrito_otro', 'Otro distrito', 'text', { showWhen: { field: 'distrito', contains: 'Otros' } }),
-        f('lider_comunitario', 'Lider/lideresa de referencia', 'text'),
         f('nombre_representante', 'Nombre del representante de la familia', 'text', { required: true }),
         f('reside_desde', 'Reside en el asentamiento desde', 'number', { min: 1800, max: 2100 }),
-        f('comunidades_frecuenta', 'Comunidades que frecuenta', 'text'),
-        f('consentimiento', 'Se explico y acepto la consulta previa, libre e informada', 'radio', { catalog: 'si_no', required: true })
+        f('comunidades_frecuenta', 'Otra comunidad que frecuenta', 'multiselect', { catalog: 'comunidad_indigena', otherField: 'comunidades_frecuenta_otro', help: 'Marcar una o más comunidades que la familia frecuenta además de la principal.' }),
+        f('comunidades_frecuenta_otro', 'Otra comunidad que frecuenta - especificar', 'text', { showWhen: { field: 'comunidades_frecuenta', contains: 'Otros' } })
       ]
     },
     {
       id: 'ubicacion_vivienda',
-      title: 'Ubicacion, vivienda y servicios',
-      description: 'Condiciones de vivienda, servicios basicos y coordenadas de la entrevista.',
+      title: 'Ubicación, vivienda y servicios',
+      description: 'Condiciones de vivienda, servicios básicos y coordenadas de la entrevista.',
       fields: [
         f('latitud', 'Latitud', 'number', { step: 'any' }),
         f('longitud', 'Longitud', 'number', { step: 'any' }),
-        f('precision_gps', 'Precision GPS estimada (m)', 'number', { step: 'any' }),
-        f('referencia_ubicacion', 'Referencia o descripcion de ubicacion', 'textarea'),
         f('tipo_vivienda', 'Tipo de vivienda', 'select', { catalog: 'tipo_vivienda', otherField: 'tipo_vivienda_otro' }),
-        f('tipo_vivienda_otro', 'Otro tipo de vivienda', 'text', { showWhen: { field: 'tipo_vivienda', contains: 'Otros' } }),
-        f('material_pared', 'Material principal de paredes', 'text'),
+        f('tipo_vivienda_otro', 'Otro tipo de vivienda', 'text', { showWhen: { field: 'tipo_vivienda', contains: '6: Otro' } }),
+        f('foto_ficha', 'Foto de la ficha', 'photo', { help: 'Permite tomar o adjuntar una foto. La app la comprime antes de sincronizar.' }),
+        f('material_pared', 'Material principal de paredes', 'multiselect', { catalog: 'material_pared', otherField: 'material_pared_otro' }),
+        f('material_pared_otro', 'Otro material principal de paredes', 'text', { showWhen: { field: 'material_pared', contains: '9: Otro' } }),
         f('material_piso', 'Material principal del piso', 'text'),
-        f('material_techo', 'Material principal del techo', 'text'),
-        f('luz_electrica', 'Disponibilidad de luz electrica', 'radio', { catalog: 'si_no' }),
-        f('cuenta_bano', 'Cuenta con bano', 'radio', { catalog: 'si_no' }),
-        f('tipo_desague', 'Tipo de desague sanitario', 'text'),
-        f('fuente_agua_hogar', 'Fuente principal de agua del hogar', 'multiselect', { catalog: 'fuente_agua', otherField: 'fuente_agua_hogar_otro' }),
-        f('fuente_agua_hogar_otro', 'Otra fuente de agua del hogar', 'text', { showWhen: { field: 'fuente_agua_hogar', contains: 'Otros' } }),
+        f('material_techo', 'Material principal del techo', 'select', { catalog: 'material_techo', otherField: 'material_techo_otro' }),
+        f('material_techo_otro', 'Otro material principal del techo', 'text', { showWhen: { field: 'material_techo', contains: '7: Otro' } }),
+        f('luz_electrica', 'Disponibilidad de luz eléctrica', 'radio', { catalog: 'si_no' }),
+        f('cuenta_bano', 'Cuenta con baño', 'radio', { catalog: 'si_no' }),
+        f('tipo_desague', 'Tipo de desagüe sanitario', 'radio', { catalog: 'tipo_desague', otherField: 'tipo_desague_otro' }),
+        f('tipo_desague_otro', 'Otro tipo de desagüe sanitario', 'text', { showWhen: { field: 'tipo_desague', contains: '6: Otro' } }),
+        f('fuente_agua_hogar', 'Fuente principal de agua del hogar', 'multiselect', { catalog: 'fuente_agua_hogar', otherField: 'fuente_agua_hogar_otro' }),
+        f('fuente_agua_hogar_otro', 'Otra fuente de agua del hogar', 'text', { showWhen: { field: 'fuente_agua_hogar', contains: '12: Otra fuente' } }),
         f('agua_24_horas', 'Tiene agua disponible las 24 horas', 'radio', { catalog: 'si_no' })
       ]
     },
     {
       id: 'alimentos',
       title: 'Alimentos y recursos del entorno',
-      description: 'Fuentes, lugares, prioridades y metodos de preparacion de alimentos.',
+      description: 'Fuentes, lugares, prioridades y métodos de preparación de alimentos.',
       fields: [
-        f('fuente_alimentos', 'Fuentes de alimentos', 'multiselect', { catalog: 'fuente_alimentos', required: true, otherField: 'fuente_alimentos_otro' }),
+        f('fuente_alimentos', 'Fuentes de alimentos', 'ranked_multiselect', { catalog: 'fuente_alimentos', required: true, otherField: 'fuente_alimentos_otro', help: 'Marcar primero la fuente más importante, luego la segunda y la tercera. El número indica el orden registrado.' }),
         f('fuente_alimentos_otro', 'Otra fuente de alimentos', 'text', { showWhen: { field: 'fuente_alimentos', contains: 'Otros' } }),
-        f('lugar_obtencion_alimentos', 'Lugar de obtencion de alimentos', 'multiselect', { catalog: 'lugar_recurso', otherField: 'lugar_obtencion_alimentos_otro' }),
-        f('lugar_obtencion_alimentos_otro', 'Otro lugar de obtencion', 'text', { showWhen: { field: 'lugar_obtencion_alimentos', contains: 'Otros' } }),
-        f('prioridad_alimentos', 'Orden de prioridad de las fuentes de alimentos', 'textarea', { placeholder: 'Ej.: 1 produccion propia, 2 compra, 3 recoleccion...' }),
-        f('metodo_coccion', 'Metodos de coccion de alimentos', 'multiselect', { catalog: 'metodo_coccion', otherField: 'metodo_coccion_otro' }),
-        f('metodo_coccion_otro', 'Otro metodo de coccion', 'text', { showWhen: { field: 'metodo_coccion', contains: 'Otros' } }),
-        f('observaciones_alimentos', 'Observaciones sobre alimentos', 'textarea')
+        f('lugar_obtencion_alimentos', 'Lugar de obtención de alimentos', 'ranked_multiselect', { catalog: 'lugar_recurso', otherField: 'lugar_obtencion_alimentos_otro', help: 'Marcar en orden de importancia. El primer lugar marcado queda como prioridad 1.' }),
+        f('lugar_obtencion_alimentos_otro', 'Otro lugar de obtención', 'text', { showWhen: { field: 'lugar_obtencion_alimentos', contains: 'Otros' } }),
+        f('metodo_coccion', 'Métodos de cocción de alimentos', 'multiselect', { catalog: 'metodo_coccion', otherField: 'metodo_coccion_otro' }),
+        f('metodo_coccion_otro', 'Otro método de cocción', 'text', { showWhen: { field: 'metodo_coccion', contains: 'Otros' } })
       ]
     },
     {
       id: 'agua',
       title: 'Agua',
-      description: 'Acceso a agua natural y domestica, uso territorial, suficiencia y riesgos.',
+      description: 'Acceso a agua natural y doméstica, uso territorial, suficiencia y riesgos.',
       fields: [
-        f('fuente_agua_natural', 'Fuentes naturales de agua usadas', 'multiselect', { catalog: 'fuente_agua', otherField: 'fuente_agua_natural_otro' }),
-        f('fuente_agua_natural_otro', 'Otra fuente natural de agua', 'text', { showWhen: { field: 'fuente_agua_natural', contains: 'Otros' } }),
-        f('fuente_agua_beber', 'Fuente principal de agua para beber', 'multiselect', { catalog: 'fuente_agua' }),
-        f('tipo_acceso_agua', 'Tipo de acceso al agua para beber', 'text'),
-        f('propiedades_agua', 'Propiedades/estancias visitadas para acceder al agua', 'multiselect', { catalog: 'estancias', otherField: 'propiedades_agua_otro' }),
-        f('propiedades_agua_otro', 'Otras propiedades para agua', 'text', { showWhen: { field: 'propiedades_agua', contains: 'Otros' } }),
-        f('frecuencia_agua', 'Frecuencia de acceso a fuentes de agua', 'select', { catalog: 'frecuencia' }),
+        f('fuente_agua_beber', 'Fuente principal de agua para beber', 'multiselect', { catalog: 'fuente_agua_beber', otherField: 'fuente_agua_beber_otro' }),
+        f('fuente_agua_beber_otro', 'Otra fuente principal de agua para beber', 'text', { showWhen: { field: 'fuente_agua_beber', contains: '12: Otra fuente' } }),
+        f('tipo_acceso_agua', 'El agua que beben llega a través de...', 'radio', { catalog: 'llega_agua_beber', otherField: 'tipo_acceso_agua_otro' }),
+        f('tipo_acceso_agua_otro', 'Otra forma por la que llega el agua que beben', 'text', { showWhen: { field: 'tipo_acceso_agua', contains: 'Otros' } }),
+        f('usa_agua_natural', 'Utiliza agua de fuentes naturales', 'radio', { catalog: 'si_no' }),
+        f('fuente_agua_natural', 'Tipo de fuente natural de agua utilizada', 'multiselect', { catalog: 'fuente_agua_natural', otherField: 'fuente_agua_natural_otro', showWhen: { field: 'usa_agua_natural', contains: 'SI' } }),
+        f('fuente_agua_natural_otro', 'Otra fuente natural de agua', 'text', { showWhenAll: [{ field: 'usa_agua_natural', contains: 'SI' }, { field: 'fuente_agua_natural', contains: 'Otros' }] }),
+        f('uso_agua_natural', 'Para qué utiliza el agua de la fuente natural', 'multiselect', { catalog: 'uso_agua_natural', otherField: 'uso_agua_natural_otro', showWhen: { field: 'usa_agua_natural', contains: 'SI' } }),
+        f('uso_agua_natural_otro', 'Otro uso del agua de fuente natural', 'text', { showWhenAll: [{ field: 'usa_agua_natural', contains: 'SI' }, { field: 'uso_agua_natural', contains: 'Otros' }] }),
+        f('propiedades_agua', 'Propiedades/estancias visitadas para acceder a fuentes naturales de agua', 'multiselect', { catalog: 'estancias', otherField: 'propiedades_agua_otro', showWhen: { field: 'usa_agua_natural', contains: 'SI' } }),
+        f('propiedades_agua_otro', 'Otras propiedades para acceder a fuentes naturales de agua', 'text', { showWhenAll: [{ field: 'usa_agua_natural', contains: 'SI' }, { field: 'propiedades_agua', contains: 'Otros' }] }),
+        f('frecuencia_agua', 'Frecuencia de acceso a fuentes naturales de agua', 'radio', { catalog: 'frecuencia', showWhen: { field: 'usa_agua_natural', contains: 'SI' } }),
+        f('tiempo_agua_natural', 'Tiempo dedicado a obtener agua de fuentes naturales', 'text', { showWhen: { field: 'usa_agua_natural', contains: 'SI' }, placeholder: 'Ej.: 30 minutos por viaje, 2 horas por día...' }),
+        f('cantidad_agua_natural_litros', 'Cantidad diaria de agua natural (litros)', 'number', { min: 0, step: 'any', showWhen: { field: 'usa_agua_natural', contains: 'SI' } }),
         f('suficiente_agua', 'Percepcion de disponibilidad de agua', 'select', { catalog: 'disponibilidad' }),
-        f('cambios_agua', 'Cambios percibidos en acceso/disponibilidad de agua', 'textarea'),
+        f('cambios_agua', 'Cambios percibidos en acceso/disponibilidad de agua', 'radio', { catalog: 'cambio_disponibilidad' }),
+        f('atribucion_cambio_agua', 'A qué atribuye el cambio en la disponibilidad de agua', 'textarea'),
         f('riesgos_agua', 'Riesgos percibidos durante el acceso al agua', 'textarea')
       ]
     },
@@ -345,7 +424,7 @@
   ];
 
   window.SE_INSTRUMENT = {
-    version: '2026-01',
+    version: '2026-02',
     source: 'Actualizacion de Servicios Ecosistemicos ATP-Paracel 2025 y base Excel asociada',
     catalogs: catalogs,
     sections: sections

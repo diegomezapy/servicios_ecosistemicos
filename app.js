@@ -44,6 +44,10 @@
     referenceRecords: loadJson(STORE.referenceRecords, []),
     dashboard: loadJson(STORE.dashboard, null),
     pending: loadJson(STORE.pending, []),
+    photos: {},
+    photoTasks: {},
+    rankOrder: {},
+    locationPrecision: '',
     formRendered: false,
     saving: false
   };
@@ -99,7 +103,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js?v=20260616k').catch(function () {});
+      navigator.serviceWorker.register('service-worker.js?v=20260617a').catch(function () {});
     }
   }
 
@@ -377,9 +381,24 @@
       updateLocationMapPin();
       autosaveDraft();
     });
-    form.addEventListener('change', function () {
+    form.addEventListener('change', function (ev) {
+      var target = ev.target;
+      var changedField = target && target.getAttribute ? fieldByName(target.getAttribute('data-field')) : null;
+      if (changedField && changedField.type === 'photo') {
+        handlePhotoInput(target);
+        return;
+      }
+      if (changedField && changedField.type === 'ranked_multiselect') {
+        updateRankedField(changedField.name, target.value, target.checked);
+      }
       updateConditionalFields();
       updateLocationMapPin();
+      autosaveDraft();
+    });
+    form.addEventListener('click', function (ev) {
+      var clear = ev.target.closest('[data-photo-clear]');
+      if (!clear) return;
+      clearPhotoField(clear.getAttribute('data-photo-clear'));
       autosaveDraft();
     });
     form.addEventListener('submit', function (ev) {
@@ -404,12 +423,13 @@
 
   function renderField(field) {
     var visibleAttrs = '';
-    if (field.showWhen) {
-      visibleAttrs = ' data-show-field="' + esc(field.showWhen.field) + '" data-show-value="' + esc(field.showWhen.contains) + '"';
+    var rules = fieldVisibilityRules(field);
+    if (rules.length) {
+      visibleAttrs = ' data-show-rules="' + esc(JSON.stringify(rules)) + '"';
     }
-    var full = field.type === 'textarea' || field.type === 'multiselect' || field.type === 'radio';
+    var full = field.type === 'textarea' || field.type === 'multiselect' || field.type === 'ranked_multiselect' || field.type === 'radio' || field.type === 'photo';
     return '<div class="field ' + (full ? 'full' : '') + '" data-field-wrap="' + esc(field.name) + '"' + visibleAttrs + '>' +
-      '<label class="' + (field.required ? 'required' : '') + '" for="field-' + esc(field.name) + '">' + esc(field.label) + '</label>' +
+      '<label class="' + (field.required ? 'required' : '') + '" for="field-' + esc(field.name) + '"><span>' + esc(field.label) + '</span>' + fieldInfoHtml(field) + '</label>' +
       fieldControl(field) +
       (field.help ? '<small>' + esc(field.help) + '</small>' : '') +
       '<span class="field-error">Campo obligatorio.</span>' +
@@ -433,6 +453,18 @@
       return '<div class="choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
         return '<label class="choice"><input type="checkbox" data-field="' + esc(field.name) + '" value="' + esc(opt.value) + '"><span>' + esc(opt.label) + '</span></label>';
       }).join('') + '</div>';
+    }
+    if (field.type === 'ranked_multiselect') {
+      return '<div class="choice-grid ranked-choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
+        return '<label class="choice ranked-choice"><input type="checkbox" data-field="' + esc(field.name) + '" value="' + esc(opt.value) + '"><span class="choice-rank" data-rank-badge="' + esc(field.name + '|' + opt.value) + '"></span><span>' + esc(opt.label) + '</span></label>';
+      }).join('') + '</div>';
+    }
+    if (field.type === 'photo') {
+      return '<div class="photo-control" data-photo-control="' + esc(field.name) + '">' +
+        '<input id="' + esc(id) + '" data-field="' + esc(field.name) + '" type="file" accept="image/*" capture="environment">' +
+        '<div class="photo-preview empty" data-photo-preview="' + esc(field.name) + '">Sin foto adjunta</div>' +
+        '<button type="button" class="ghost photo-clear" data-photo-clear="' + esc(field.name) + '">Quitar foto</button>' +
+      '</div>';
     }
     var attrs = '';
     if (field.min !== undefined) attrs += ' min="' + esc(field.min) + '"';
@@ -471,9 +503,15 @@
         return input.value;
       });
     }
+    if (field.type === 'ranked_multiselect') {
+      return rankedValues(field.name);
+    }
     if (field.type === 'radio') {
       var checked = document.querySelector('[data-field="' + cssEscape(field.name) + '"]:checked');
       return checked ? checked.value : '';
+    }
+    if (field.type === 'photo') {
+      return state.photos[field.name] || '';
     }
     var input = document.querySelector('[data-field="' + cssEscape(field.name) + '"]');
     return input ? input.value.trim() : '';
@@ -487,10 +525,25 @@
       });
       return;
     }
+    if (field.type === 'ranked_multiselect') {
+      var ranked = Array.isArray(value) ? value : [];
+      state.rankOrder[field.name] = ranked.slice();
+      Array.prototype.forEach.call(document.querySelectorAll('[data-field="' + cssEscape(field.name) + '"]'), function (input) {
+        input.checked = ranked.indexOf(input.value) !== -1;
+      });
+      updateRankBadges(field.name);
+      return;
+    }
     if (field.type === 'radio') {
       Array.prototype.forEach.call(document.querySelectorAll('[data-field="' + cssEscape(field.name) + '"]'), function (input) {
         input.checked = input.value === value;
       });
+      return;
+    }
+    if (field.type === 'photo') {
+      if (value && typeof value === 'object') state.photos[field.name] = value;
+      else delete state.photos[field.name];
+      updatePhotoPreview(field.name);
       return;
     }
     var input = document.querySelector('[data-field="' + cssEscape(field.name) + '"]');
@@ -503,6 +556,11 @@
         return Object.assign({ sectionId: section.id, sectionTitle: section.title }, field);
       }));
     }, []);
+  }
+
+  function fieldByName(name) {
+    if (!name) return null;
+    return allFields().filter(function (field) { return field.name === name; })[0] || null;
   }
 
   function validateForm() {
@@ -529,10 +587,12 @@
 
   async function saveSurvey() {
     if (state.saving) return;
-    if (!validateForm()) return;
     state.saving = true;
-    var record = buildRecord();
+    var record = null;
     try {
+      await waitForPhotoTasks();
+      if (!validateForm()) return;
+      record = buildRecord();
       if (!navigator.onLine || !isApiConfigured() || isLocalSession()) {
         enqueue(record, isLocalSession() ? 'Sesion local: pendiente hasta habilitar backend GAS.' : 'Sin conexion o backend no configurado.');
         clearDraftOnly();
@@ -545,6 +605,7 @@
       var data = await api({ action: 'saveSurvey', token: state.token, record: record });
       record.id_registro = data.id_registro || record.id_registro;
       record.sync_status = 'SINCRONIZADO';
+      applySaveResponseToRecord(record, data);
       state.records.unshift(record);
       state.records = state.records.slice(0, 100);
       localStorage.setItem(STORE.records, JSON.stringify(state.records));
@@ -556,7 +617,7 @@
       renderNav();
       render();
     } catch (err) {
-      enqueue(record, friendlyError(err));
+      if (record) enqueue(record, friendlyError(err));
       clearDraftOnly();
       state.view = 'sync';
       renderNav();
@@ -569,6 +630,7 @@
 
   function buildRecord() {
     var form = collectForm();
+    if (state.locationPrecision) form.precision_gps = state.locationPrecision;
     var now = new Date();
     return {
       local_id: 'local-' + now.getTime() + '-' + Math.random().toString(36).slice(2, 8),
@@ -585,6 +647,17 @@
     record.last_error = reason || '';
     state.pending.push(record);
     savePending();
+  }
+
+  function applySaveResponseToRecord(record, data) {
+    if (!record || !record.form || !data || !data.foto_ficha_url) return;
+    record.form.foto_ficha_url = data.foto_ficha_url;
+    record.form.foto_ficha_file_id = data.foto_ficha_file_id || '';
+    if (record.form.foto_ficha && typeof record.form.foto_ficha === 'object') {
+      delete record.form.foto_ficha.data_url;
+      record.form.foto_ficha.url = data.foto_ficha_url;
+      record.form.foto_ficha.drive_file_id = data.foto_ficha_file_id || '';
+    }
   }
 
   function savePending() {
@@ -613,6 +686,7 @@
         var data = await api({ action: 'saveSurvey', token: state.token, record: item });
         item.id_registro = data.id_registro || item.id_registro;
         item.sync_status = 'SINCRONIZADO';
+        applySaveResponseToRecord(item, data);
         state.records.unshift(item);
         sent++;
       } catch (err) {
@@ -663,21 +737,167 @@
   }
 
   function clearFormControls() {
-    allFields().forEach(function (field) { setFieldValue(field, field.type === 'multiselect' ? [] : ''); });
+    allFields().forEach(function (field) {
+      setFieldValue(field, field.type === 'multiselect' || field.type === 'ranked_multiselect' ? [] : '');
+    });
+    state.locationPrecision = '';
     Array.prototype.forEach.call(document.querySelectorAll('.field.invalid'), function (el) { el.classList.remove('invalid'); });
     updateConditionalFields();
     updateLocationMapPin();
   }
 
   function updateConditionalFields() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-show-field]'), function (wrap) {
-      var fieldName = wrap.getAttribute('data-show-field');
-      var expected = wrap.getAttribute('data-show-value');
-      var source = allFields().filter(function (f) { return f.name === fieldName; })[0];
-      var value = source ? getFieldValue(source) : '';
-      var show = Array.isArray(value) ? value.indexOf(expected) !== -1 : value === expected;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-show-rules]'), function (wrap) {
+      var rules = [];
+      try {
+        rules = JSON.parse(wrap.getAttribute('data-show-rules') || '[]');
+      } catch (err) {
+        rules = [];
+      }
+      var show = rules.every(conditionMatches);
       wrap.classList.toggle('hidden', !show);
     });
+  }
+
+  function fieldVisibilityRules(field) {
+    if (Array.isArray(field.showWhenAll)) return field.showWhenAll;
+    return field.showWhen ? [field.showWhen] : [];
+  }
+
+  function conditionMatches(rule) {
+    var source = fieldByName(rule.field);
+    var value = source ? getFieldValue(source) : '';
+    if (Array.isArray(value)) return value.indexOf(rule.contains) !== -1;
+    return value === rule.contains;
+  }
+
+  function fieldInfoHtml(field) {
+    var text = field.help || defaultFieldHelp(field);
+    return '<span class="field-info" title="' + esc(text) + '" aria-label="' + esc(text) + '">i</span>';
+  }
+
+  function defaultFieldHelp(field) {
+    if (field.type === 'ranked_multiselect') return 'Marque las opciones en orden de importancia; el número muestra la prioridad registrada.';
+    if (field.type === 'multiselect') return 'Puede marcar una o más opciones; use Otro cuando corresponda y especifique el detalle.';
+    if (field.type === 'radio' || field.type === 'select') return 'Seleccione la opción que corresponda según la respuesta de la persona entrevistada.';
+    if (field.type === 'photo') return 'Tomar o adjuntar una foto cuando exista evidencia asociada a la ficha.';
+    if (field.type === 'number') return 'Registrar solo números; si el dato no aplica, dejar vacío.';
+    return 'Registrar la respuesta de forma breve y fiel a lo indicado en campo.';
+  }
+
+  function updateRankedField(name, value, checked) {
+    var order = (state.rankOrder[name] || []).filter(function (item) { return item !== value; });
+    if (checked) order.push(value);
+    state.rankOrder[name] = order;
+    updateRankBadges(name);
+  }
+
+  function rankedValues(name) {
+    var checked = Array.prototype.slice.call(document.querySelectorAll('[data-field="' + cssEscape(name) + '"]:checked')).map(function (input) {
+      return input.value;
+    });
+    var order = (state.rankOrder[name] || []).filter(function (value) {
+      return checked.indexOf(value) !== -1;
+    });
+    checked.forEach(function (value) {
+      if (order.indexOf(value) === -1) order.push(value);
+    });
+    state.rankOrder[name] = order;
+    return order;
+  }
+
+  function updateRankBadges(name) {
+    var values = rankedValues(name);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-field="' + cssEscape(name) + '"]'), function (input) {
+      var badge = document.querySelector('[data-rank-badge="' + cssEscape(name + '|' + input.value) + '"]');
+      if (!badge) return;
+      var idx = values.indexOf(input.value);
+      badge.textContent = idx === -1 ? '' : String(idx + 1);
+      badge.classList.toggle('active', idx !== -1);
+    });
+  }
+
+  function handlePhotoInput(input) {
+    var name = input.getAttribute('data-field');
+    var file = input.files && input.files[0];
+    if (!name || !file) return;
+    toast('warn', 'Preparando foto...');
+    state.photoTasks[name] = compressPhoto(file).then(function (photo) {
+      state.photos[name] = photo;
+      updatePhotoPreview(name);
+      autosaveDraft();
+      toast('success', 'Foto lista para guardar.');
+    }).catch(function (err) {
+      input.value = '';
+      toast('warn', 'No se pudo preparar la foto: ' + friendlyError(err));
+    }).then(function () {
+      delete state.photoTasks[name];
+    });
+  }
+
+  function waitForPhotoTasks() {
+    var tasks = Object.keys(state.photoTasks).map(function (name) { return state.photoTasks[name]; });
+    return tasks.length ? Promise.all(tasks) : Promise.resolve();
+  }
+
+  function compressPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\//i.test(file.type || '')) {
+        reject(new Error('El archivo seleccionado no es una imagen.'));
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var maxSide = 1280;
+          var ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+          var width = Math.max(1, Math.round(img.width * ratio));
+          var height = Math.max(1, Math.round(img.height * ratio));
+          var canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.74);
+          resolve({
+            name: file.name || 'foto_ficha.jpg',
+            type: 'image/jpeg',
+            original_type: file.type || '',
+            original_size: file.size || 0,
+            width: width,
+            height: height,
+            data_url: dataUrl
+          });
+        };
+        img.onerror = function () { reject(new Error('Imagen no legible.')); };
+        img.src = reader.result;
+      };
+      reader.onerror = function () { reject(new Error('No se pudo leer el archivo.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function updatePhotoPreview(name) {
+    var preview = document.querySelector('[data-photo-preview="' + cssEscape(name) + '"]');
+    if (!preview) return;
+    var photo = state.photos[name];
+    if (!photo || !photo.data_url) {
+      preview.className = 'photo-preview empty';
+      preview.innerHTML = 'Sin foto adjunta';
+      return;
+    }
+    preview.className = 'photo-preview';
+    preview.innerHTML = '<img src="' + esc(photo.data_url) + '" alt="Foto adjunta"><span>' + esc(photo.name || 'Foto adjunta') + '</span>';
+  }
+
+  function clearPhotoField(name) {
+    if (!name) return;
+    delete state.photos[name];
+    var input = document.querySelector('[data-field="' + cssEscape(name) + '"]');
+    if (input) input.value = '';
+    updatePhotoPreview(name);
+    toast('success', 'Foto quitada.');
   }
 
   function captureGps() {
@@ -686,9 +906,7 @@
       return;
     }
     navigator.geolocation.getCurrentPosition(function (pos) {
-      setFieldByName('latitud', pos.coords.latitude);
-      setFieldByName('longitud', pos.coords.longitude);
-      setFieldByName('precision_gps', pos.coords.accuracy);
+      setLocationFields({ lat: pos.coords.latitude, lon: pos.coords.longitude }, pos.coords.accuracy);
       updateLocationMapPin();
       saveDraft();
       toast('success', 'GPS capturado.');
@@ -698,7 +916,7 @@
   }
 
   function setFieldByName(name, value) {
-    var field = allFields().filter(function (f) { return f.name === name; })[0];
+    var field = fieldByName(name);
     if (field) setFieldValue(field, String(value));
   }
 
@@ -822,18 +1040,18 @@
     locationMarker = L.marker(markerLatLng, { draggable: true, autoPan: true }).addTo(map).bindPopup('Pin de la ficha');
     locationMarker.on('click', function () {
       var latLng = locationMarker.getLatLng();
-      setLocationFields({ lat: latLng.lat, lon: latLng.lng });
+      setLocationFields({ lat: latLng.lat, lon: latLng.lng }, 'manual');
       updateLocationMapPin();
       autosaveDraft();
     });
     locationMarker.on('dragend', function () {
       var latLng = locationMarker.getLatLng();
-      setLocationFields({ lat: latLng.lat, lon: latLng.lng });
+      setLocationFields({ lat: latLng.lat, lon: latLng.lng }, 'manual');
       updateLocationMapPin();
       autosaveDraft();
     });
     map.on('click', function (ev) {
-      setLocationFields({ lat: ev.latlng.lat, lon: ev.latlng.lng });
+      setLocationFields({ lat: ev.latlng.lat, lon: ev.latlng.lng }, 'manual');
       updateLocationMapPin();
       autosaveDraft();
     });
@@ -908,6 +1126,11 @@
   function setLocationFields(coord, precision) {
     setFieldByName('latitud', coord.lat.toFixed(6));
     setFieldByName('longitud', coord.lon.toFixed(6));
+    if (precision === 'manual') {
+      state.locationPrecision = '';
+    } else if (precision !== undefined) {
+      state.locationPrecision = isFinite(Number(precision)) ? Number(precision).toFixed(1) : String(precision || '');
+    }
   }
 
   function numberFieldValue(name) {
@@ -1690,6 +1913,7 @@
   }
 
   function normalizeMetricLabel(value) {
+    value = String(value === undefined || value === null ? '' : value).trim().replace(/^\d+\s*:\s*/, '');
     return String(value === undefined || value === null ? '' : value).trim().replace(/[´`’]/g, "'").replace(/\s+/g, ' ');
   }
 
@@ -1899,9 +2123,24 @@
   function mergeCatalogs(local, remote) {
     var merged = Object.assign({}, local || {});
     Object.keys(remote || {}).forEach(function (key) {
-      if (Array.isArray(remote[key]) && remote[key].length) merged[key] = remote[key];
+      if (!Array.isArray(remote[key]) || !remote[key].length) return;
+      if (Array.isArray(local[key]) && local[key].length) {
+        merged[key] = mergeCatalogOptions(local[key], remote[key]);
+      } else {
+        merged[key] = remote[key];
+      }
     });
     return merged;
+  }
+
+  function mergeCatalogOptions(primary, secondary) {
+    var seen = {};
+    return (primary || []).concat(secondary || []).filter(function (opt) {
+      var key = String(opt && opt.value || '');
+      if (!key || seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
   }
 
   function loadJson(key, fallback) {

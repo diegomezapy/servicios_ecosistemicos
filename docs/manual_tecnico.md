@@ -72,11 +72,19 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 
 `RESPUESTAS_LARGAS` guarda una fila por respuesta no vacia para analisis, filtros o dashboards posteriores.
 
+Desde la version `0.2.0` / instrumento `2026-02`, el formulario visible ya no pide distrito, lider/lideresa, consentimiento, precision GPS manual ni referencia textual de ubicacion. Esos encabezados pueden permanecer en `REGISTROS` por compatibilidad historica, pero no son obligatorios.
+
+Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.
+
+Los campos `fuente_alimentos` y `lugar_obtencion_alimentos` son `ranked_multiselect`: el orden del arreglo guardado en `payload_json` es el orden de prioridad marcado por el encuestador.
+
 `map-data.js` no reemplaza a los datos GIS originales. Publica solo tres puntos de referencia para la vista `Mapa`: `Takuarita`, `Vy'a Renda` y `Takuarendyju`, derivados de `Comunidades_Indigenas_Paracel.shp` y del Excel historico.
 
 La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard toma `REGISTROS` como edicion 2026 y `RESUMEN_REFERENCIA_2025`/`REFERENCIA_2025` como linea base para comparar resultados por comunidad.
 
 Desde la version `0.1.9`, `gas/Data.gs` tambien devuelve `dashboard.dimensions`. Esta matriz normaliza codigos historicos de `REFERENCIA_2025` y los compara con los campos nuevos de `payload_json` en `REGISTROS`. Las dimensiones iniciales son: fuentes de alimentos, recoleccion de alimentos, tipo de vivienda, fuente de agua del hogar, agua 24 horas, uso de fuentes naturales de agua, uso de madera, pesca, caza, recoleccion de miel y artesania.
+
+Desde la version `0.2.0`, la normalizacion de metricas elimina prefijos de codigo como `1:` antes de comparar distribuciones. Asi el instrumento puede mostrar opciones codificadas sin duplicar categorias frente a la linea base 2025.
 
 La vista `Registros` tambien consume `REFERENCIA_2025` mediante `referenceRecords`, pero conserva la separacion visual y de fuente: `Edicion 2026` viene de `REGISTROS`; `Linea base 2025` viene de `REFERENCIA_2025`.
 

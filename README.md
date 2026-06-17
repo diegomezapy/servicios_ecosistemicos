@@ -17,12 +17,12 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-01`.
+- Instrumento: `instrument-schema.js`, version `2026-02`.
 
 ## Modulos
 
 - Inicio: estado general, pendientes offline y accesos rapidos.
-- Instrumento: formulario por secciones para nueva ficha.
+- Instrumento: formulario por secciones para nueva ficha. Desde `2026-02` elimina distrito, lider/lideresa y consentimiento como preguntas visibles; incorpora ranking por orden de marcacion, foto de ficha, mapa con pin editable y nuevas opciones codificadas de vivienda, alimentos y agua.
 - Registros: revision separada de `Edicion 2026` y `Linea base 2025`, con los historicos leidos desde `REFERENCIA_2025`.
 - Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; incluye cobertura por comunidad y matriz de dimensiones clave. `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
 - Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
@@ -43,6 +43,17 @@ La vista `Mapa` usa `map-data.js` con centroides convertidos desde la capa GIS `
 La referencia 2025 es contexto historico y tambien aparece en el dashboard para comparar con la edicion 2026. No se mezcla dentro de `REGISTROS`: se conserva en `REFERENCIA_2025`, `RESUMEN_REFERENCIA_2025` y `ENCUESTA_GENERAL_2025_RAW`.
 
 El dashboard normaliza codigos 2025 para comparar dimensiones principales con 2026: alimentos, recoleccion de alimentos, vivienda, agua del hogar, disponibilidad de agua 24 horas, uso de fuentes naturales, madera, pesca, caza, miel y artesania.
+
+## Instrumento 2026-02
+
+- `Distrito`, `Lider/lideresa de referencia`, consentimiento, precision GPS visible, referencia de ubicacion y observaciones de alimentos ya no se muestran en el formulario.
+- `Otra comunidad que frecuenta` es multiseleccion.
+- `Tipo de vivienda`, `Material principal de paredes`, `Material principal del techo` y `Tipo de desague sanitario` usan opciones codificadas visibles.
+- `Fuentes de alimentos` y `Lugar de obtencion de alimentos` guardan prioridad por orden de marcacion.
+- `Metodos de coccion de alimentos` incluye `Carbon`.
+- La seccion `Agua` separa fuente para beber, forma en que llega el agua, uso de fuentes naturales, tipo de fuente natural, usos, propiedades visitadas, frecuencia por botones, tiempo, litros diarios, cambio percibido y atribucion del cambio.
+- El mapa de ubicacion de la ficha permite tocar o arrastrar el pin para corregir latitud y longitud. La precision GPS se guarda como metadato cuando se usa `Tomar GPS`.
+- `Foto de la ficha` permite tomar o adjuntar una imagen; el frontend la comprime y el backend la guarda en la carpeta Drive configurada, conservando URL e ID de archivo en la ficha.
 
 ## Instalacion tecnica
 

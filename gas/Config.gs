@@ -1,7 +1,7 @@
 var SE_CONFIG = {
   APP_NAME: 'Servicios Ecosistemicos',
-  APP_VERSION: '0.1.9',
-  INSTRUMENT_VERSION: '2026-01',
+  APP_VERSION: '0.2.0',
+  INSTRUMENT_VERSION: '2026-02',
   SHEET_ID: '1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4',
   DRIVE_FOLDER_ID: '1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow',
   SESSION_TTL_HOURS: 12,
@@ -43,7 +43,7 @@ var SE_HEADERS = {
     'instrument_version', 'comunidad_indigena', 'comunidad_indigena_otro', 'pueblo',
     'distrito', 'distrito_otro', 'lider_comunitario', 'nombre_representante',
     'reside_desde', 'comunidades_frecuenta', 'latitud', 'longitud', 'precision_gps',
-    'payload_json', 'calidad_flags_json'
+    'foto_ficha_url', 'foto_ficha_file_id', 'payload_json', 'calidad_flags_json'
   ],
   RESPUESTAS: ['id_registro', 'local_id', 'fecha_creacion', 'usuario_carga', 'instrument_version', 'seccion', 'campo', 'etiqueta', 'valor'],
   LOG: ['fecha_hora', 'evento', 'usuario', 'rol', 'id_registro', 'modulo', 'detalle', 'app_version'],

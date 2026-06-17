@@ -429,3 +429,62 @@ El usuario pidio incluir mas estadisticas en el tablero para comparaciones futur
 - Healthcheck `/exec`: `appVersion 0.1.9`, `status online`.
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260616k`: `index.html`, `config.js`, `app.js` y `service-worker.js` sirven `0.1.9` / `20260616k`.
 - Chrome headless local y publico movil `390x844`, con 86 historicos y 7 registros 2026 simulados: KPIs `Linea base 2025 = 86`, `Edicion 2026 = 7`, `Cobertura 2026 = 8%`, `Diferencia 2026 = -79`, `Comunidades comparadas = 3`, `Dimensiones seguidas = 11`, 11 filas de matriz, 11 bloques de dimensiones y sin scroll horizontal.
+
+## 2026-06-17 - Ajustes integrales del formulario 2026-02
+
+### Objetivo
+
+Resolver las solicitudes recibidas por WhatsApp para el formulario publico de Servicios Ecosistemicos en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
+
+### Cambios funcionales
+
+- App version `0.2.0`.
+- Instrumento `2026-02`.
+- Cache-busting actualizado a `20260617a`.
+- Se eliminaron del formulario visible: `Distrito`, `Lider/lideresa de referencia`, consentimiento de consulta previa, `Precision GPS estimada (m)`, `Referencia o descripcion de ubicacion`, `Orden de prioridad de las fuentes de alimentos` como textarea y `Observaciones sobre alimentos`.
+- `Otra comunidad que frecuenta` reemplaza a `Comunidades que frecuenta` y ahora es multiseleccion.
+- El mapa de ubicacion de la ficha queda como mecanismo de correccion de latitud/longitud por toque o arrastre del pin. La precision GPS se guarda como metadato automatico solo si se usa `Tomar GPS`.
+- Se agrego `Foto de la ficha`: el frontend comprime la imagen y GAS la guarda en la carpeta Drive configurada, registrando `foto_ficha_url` y `foto_ficha_file_id`.
+- `Tipo de vivienda`, `Material principal de paredes`, `Material principal del techo` y `Tipo de desague sanitario` usan opciones codificadas visibles.
+- `Material principal de paredes` es seleccion multiple.
+- `Cuenta con bano` fue corregido visualmente a `Cuenta con baño`.
+- `Fuentes de alimentos` y `Lugar de obtencion de alimentos` usan `ranked_multiselect`: el orden de marcacion queda guardado como prioridad.
+- `Metodos de coccion de alimentos` incluye `Carbon`.
+- En agua se reorganizo el bloque: fuente principal para beber, `El agua que beben llega a traves de...`, uso de fuentes naturales, tipo de fuente natural, `Pozo en el terreno propio`, usos del agua natural, propiedades/estancias para fuentes naturales, frecuencia por botones, tiempo, litros diarios, cambio percibido y atribucion del cambio.
+- Se agrego ayuda tipo `i` a todos los items del formulario.
+
+### Archivos modificados
+
+- `instrument-schema.js`
+- `app.js`
+- `styles.css`
+- `config.js`
+- `index.html`
+- `service-worker.js`
+- `package.json`
+- `gas/Config.gs`
+- `gas/Data.gs`
+- `gas/Setup.gs`
+- `gas/Utils.gs`
+- `README.md`
+- `docs/manual_tecnico.md`
+- `docs/manual_usuario.md`
+- `docs/diccionario_datos.md`
+- `PROMPTS_SERVICIOS_ECOSISTEMICOS_2026-06-17.md`
+
+### Validaciones locales
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- Validacion estructural Node del instrumento: OK para campos eliminados, multiseleccion, ranking, foto, opciones de agua, `Carbon`, `Pozo en el terreno propio` y cambios de disponibilidad.
+
+### Deployment GAS
+
+- `npx clasp push -f`: OK, 8 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos formulario 2026-02 v0.2.0"`: version GAS `13`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 13`: deployment estable actualizado a `@13`.
+- Healthcheck `/exec`: `appVersion 0.2.0`, `instrumentVersion 2026-02`, `status online`, timestamp `2026-06-17T19:24:01-03:00`.
+
+### Pendiente de esta entrada
+
+- Commit/push a GitHub Pages y verificacion publica de `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617a`.

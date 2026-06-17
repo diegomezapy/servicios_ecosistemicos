@@ -138,9 +138,14 @@ function seError_(usuario, modulo, accion, mensaje, err, payload) {
     accion: accion || '',
     mensaje_usuario: mensaje || 'Error',
     detalle_tecnico: err && err.stack ? err.stack : String(err || ''),
-    payload_json: JSON.stringify(payload || {}),
+    payload_json: JSON.stringify(payload || {}, seSafeLogReplacer_),
     app_version: SE_CONFIG.APP_VERSION
   }, SE_HEADERS.ERRORES);
+}
+
+function seSafeLogReplacer_(key, value) {
+  if (key === 'data_url') return '[imagen omitida]';
+  return value;
 }
 
 function detailToText_(detail) {

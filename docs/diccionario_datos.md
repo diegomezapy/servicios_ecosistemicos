@@ -19,15 +19,17 @@
 | `comunidad_indigena` | Comunidad seleccionada. |
 | `comunidad_indigena_otro` | Texto libre si selecciono otros. |
 | `pueblo` | Pueblo declarado. |
-| `distrito` | Distrito seleccionado. |
-| `distrito_otro` | Texto libre si selecciono otros. |
-| `lider_comunitario` | Lider/lideresa de referencia. |
+| `distrito` | Columna heredada; no es pregunta visible desde instrumento `2026-02`. |
+| `distrito_otro` | Columna heredada; no es pregunta visible desde instrumento `2026-02`. |
+| `lider_comunitario` | Columna heredada; no es pregunta visible desde instrumento `2026-02`. |
 | `nombre_representante` | Representante de la familia. |
 | `reside_desde` | Ano desde el cual reside en el asentamiento. |
-| `comunidades_frecuenta` | Comunidades que frecuenta. |
+| `comunidades_frecuenta` | Otra comunidad que frecuenta; multiseleccion separada por barra vertical en columnas resumen. |
 | `latitud` | Latitud capturada o digitada. |
 | `longitud` | Longitud capturada o digitada. |
-| `precision_gps` | Precision estimada del GPS en metros. |
+| `precision_gps` | Precision estimada del GPS en metros, guardada automaticamente cuando se usa `Tomar GPS`; no es campo visible. |
+| `foto_ficha_url` | URL del archivo de foto guardado en Drive, si se adjunto evidencia. |
+| `foto_ficha_file_id` | ID Drive del archivo de foto guardado. |
 | `payload_json` | Objeto completo de respuestas del instrumento. |
 | `calidad_flags_json` | Alertas automaticas de calidad. |
 
@@ -43,7 +45,7 @@
 | `seccion` | Seccion funcional inferida. |
 | `campo` | Nombre tecnico del campo. |
 | `etiqueta` | Etiqueta legible. |
-| `valor` | Valor guardado; multiseleccion separada por barra vertical. |
+| `valor` | Valor guardado; multiseleccion separada por barra vertical. En campos `ranked_multiselect`, el orden refleja prioridad de marcacion. |
 
 ## map-data.js
 
@@ -63,7 +65,7 @@ Resumen territorial estatico usado por la vista `Mapa`. No contiene fichas indiv
 
 ## Secciones del instrumento
 
-- Identificacion y consentimiento.
+- Identificacion de la ficha.
 - Ubicacion, vivienda y servicios.
 - Alimentos y recursos del entorno.
 - Agua.
@@ -73,3 +75,11 @@ Resumen territorial estatico usado por la vista `Mapa`. No contiene fichas indiv
 - Miel y artesania.
 - Produccion, organizacion social y documentacion.
 - Percepciones, riesgos y cierre.
+
+## Campos clave incorporados en instrumento 2026-02
+
+- `foto_ficha`: evidencia fotografica comprimida en frontend y guardada como archivo Drive en backend.
+- `material_pared`: seleccion multiple con codigos visibles de material principal de paredes.
+- `tipo_desague`: opcion por botones para tipo de desague sanitario.
+- `fuente_alimentos` y `lugar_obtencion_alimentos`: seleccion multiple ordenada por prioridad de marcacion.
+- `usa_agua_natural`, `fuente_agua_natural`, `uso_agua_natural`, `tiempo_agua_natural`, `cantidad_agua_natural_litros`, `cambios_agua` y `atribucion_cambio_agua`: bloque ampliado de fuentes naturales de agua.

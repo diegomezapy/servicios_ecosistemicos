@@ -11,11 +11,16 @@
 1. Entrar en `Instrumento`.
 2. Completar las secciones del formulario.
 3. Usar `Tomar GPS` si el dispositivo lo permite.
-4. En la seccion `Ubicacion, vivienda y servicios`, revisar el mapa de ubicacion: tocar el mapa coloca el pin y arrastrar el pin corrige la posicion. La app actualiza `Latitud` y `Longitud`.
-5. Guardar borrador si la carga queda incompleta.
-6. Presionar `Guardar ficha`.
+4. En la seccion `Ubicacion, vivienda y servicios`, revisar el mapa de ubicacion: tocar el mapa coloca el pin y arrastrar el pin corrige la posicion. La app actualiza `Latitud` y `Longitud`. La precision GPS se guarda automaticamente solo cuando se usa `Tomar GPS`.
+5. Adjuntar `Foto de la ficha` si corresponde. La app comprime la imagen antes de guardarla.
+6. En `Fuentes de alimentos` y `Lugar de obtencion de alimentos`, marcar primero la opcion mas importante, luego la segunda y la tercera. Cada opcion marcada muestra el numero de prioridad.
+7. En `Agua`, responder primero si utiliza fuentes naturales. Si responde `SI`, se abren las preguntas de tipo de fuente, uso, propiedades visitadas, frecuencia, tiempo y litros diarios.
+8. Guardar borrador si la carga queda incompleta.
+9. Presionar `Guardar ficha`.
 
 Si falta un campo obligatorio, la app desplaza la pantalla al primer campo faltante y lo resalta.
+
+Cada pregunta muestra un indicador `i` con ayuda breve para el encuestador.
 
 ## Trabajo sin conexion
 
