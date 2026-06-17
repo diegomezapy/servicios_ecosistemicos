@@ -46,6 +46,17 @@ var SE_HEADERS = {
     'foto_ficha_url', 'foto_ficha_file_id', 'payload_json', 'calidad_flags_json'
   ],
   RESPUESTAS: ['id_registro', 'local_id', 'fecha_creacion', 'usuario_carga', 'instrument_version', 'seccion', 'campo', 'etiqueta', 'valor'],
+  REFERENCIA_2025: [
+    'id_historico', 'source_row_excel', 'object_id', 'fecha_creacion',
+    'comunidad_indigena', 'nombre_representante', 'reside_desde',
+    'comunidades_frecuenta', 'longitud_x', 'latitud_y',
+    'tipo_vivienda_codigo', 'fuente_alimentos', 'lugar_obtencion_alimentos',
+    'fuente_agua_hogar_codigo', 'agua_24_horas_codigo',
+    'usa_agua_natural_codigo', 'uso_madera_natural_codigo',
+    'pesca_codigo', 'caza_codigo', 'recoleccion_alimentos_codigo',
+    'artesania_codigo', 'recoleccion_miel_codigo'
+  ],
+  RESUMEN_REFERENCIA_2025: ['comunidad_indigena', 'registros_historicos'],
   LOG: ['fecha_hora', 'evento', 'usuario', 'rol', 'id_registro', 'modulo', 'detalle', 'app_version'],
   ERRORES: ['fecha_hora', 'usuario', 'modulo', 'accion', 'mensaje_usuario', 'detalle_tecnico', 'payload_json', 'app_version'],
   VERSIONES: ['fecha_hora', 'version', 'instrument_version', 'descripcion', 'usuario']

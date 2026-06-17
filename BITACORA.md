@@ -580,3 +580,36 @@ Corregir el formulario porque el ajuste `2026-02` habia resumido el instrumento 
 - `npx clasp run setupServiciosEcosistemicos --nondev`: `Script function not found`.
 - `npx clasp run setupServiciosEcosistemicos`: `Unable to run script function. Please make sure you have permission to run the script function`.
 - Pendiente: ejecutar `setupServiciosEcosistemicos()` desde el editor Apps Script standalone si se necesita sembrar inmediatamente la hoja `INSTRUMENTO` con los 392 campos generados. El frontend publico no depende de esa siembra para renderizar el formulario.
+
+## 2026-06-17 - Fix setup seCoreReady headers
+
+### Problema reportado
+
+Al ejecutar `setupServiciosEcosistemicos()` desde Apps Script, el registro mostro:
+
+```text
+TypeError: Cannot read properties of undefined (reading 'length')
+seEnsureHeader_ @ Utils.gs:61
+seCoreReady_ @ Utils.gs:157
+setupServiciosEcosistemicos @ Setup.gs:2
+```
+
+### Causa
+
+`SE_SHEETS` incluia `REFERENCIA_2025` y `RESUMEN_REFERENCIA_2025`, pero `SE_HEADERS` no tenia definiciones para esas claves. `seCoreReady_()` recorria todas las hojas y llamaba `seEnsureHeader_(sheetName, undefined)`.
+
+### Correccion
+
+- Se agregaron encabezados para `REFERENCIA_2025` y `RESUMEN_REFERENCIA_2025` en `gas/Config.gs`.
+- `seEnsureHeader_()` ahora valida que `headers` sea un arreglo y emite un error explicito si falta la definicion.
+- `seCoreReady_()` ahora valida `SE_HEADERS[key]` antes de llamar a `seEnsureHeader_()`.
+
+### Validaciones y deployment
+
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- Validacion Node de consistencia `SE_SHEETS` vs `SE_HEADERS`: 12 hojas, 12 headers, faltantes `[]`.
+- `git diff --check`: OK.
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos fix setup headers 2026-03"`: version GAS `15`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 15`: deployment estable actualizado a `@15`.
+- Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T20:48:13-03:00`.

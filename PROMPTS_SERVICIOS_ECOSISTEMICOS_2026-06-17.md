@@ -98,3 +98,23 @@ El usuario indico que se habian ignorado muchas preguntas del Excel y pidio:
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617b`: `index`, `config`, `instrument-schema`, `app.js` y `service-worker-20260617b.js` sirven la version nueva.
 - Commits publicados: `3569fd8c19ec553eb28eda286ff7b7a1b1b922e6` y `c6de5393f7c4754169d801bb2800e8cc98e81854`.
 - `clasp run setupServiciosEcosistemicos` no pudo ejecutarse por permisos de CLI; queda pendiente ejecutar el setup desde Apps Script si se necesita sembrar inmediatamente la hoja `INSTRUMENTO`.
+
+## Prompt de error setup recibido
+
+El usuario compartio el registro de ejecucion de Apps Script:
+
+```text
+TypeError: Cannot read properties of undefined (reading 'length')
+seEnsureHeader_ @ Utils.gs:61
+seCoreReady_ @ Utils.gs:157
+setupServiciosEcosistemicos @ Setup.gs:2
+```
+
+### Correccion aplicada
+
+- Causa: `SE_SHEETS` tenia `REFERENCIA_2025` y `RESUMEN_REFERENCIA_2025` sin entradas equivalentes en `SE_HEADERS`.
+- Se agregaron encabezados para ambas hojas historicas en `gas/Config.gs`.
+- Se agregaron validaciones defensivas en `gas/Utils.gs` para que cualquier header faltante futuro falle con mensaje explicito.
+- Validaciones: sintaxis GAS OK, consistencia `SE_SHEETS`/`SE_HEADERS` OK con 12/12, `git diff --check` OK.
+- Deployment: `npx clasp push -f`, version GAS `15`, deployment estable `@15`.
+- Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`.

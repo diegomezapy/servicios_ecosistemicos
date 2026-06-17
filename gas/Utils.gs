@@ -52,6 +52,9 @@ function seSheet_(name) {
 }
 
 function seEnsureHeader_(sheetName, headers) {
+  if (!Array.isArray(headers)) {
+    throw new Error('SE_HEADERS no define encabezados para la hoja: ' + sheetName);
+  }
   var sh = seSheet_(sheetName);
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, headers.length).setValues([headers]);
@@ -155,6 +158,9 @@ function detailToText_(detail) {
 
 function seCoreReady_() {
   Object.keys(SE_SHEETS).forEach(function(key) {
+    if (!SE_HEADERS[key]) {
+      throw new Error('Falta SE_HEADERS.' + key + ' para la hoja ' + SE_SHEETS[key]);
+    }
     seEnsureHeader_(SE_SHEETS[key], SE_HEADERS[key]);
   });
 }
