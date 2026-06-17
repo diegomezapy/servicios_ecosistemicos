@@ -95,4 +95,6 @@ El usuario indico que se habian ignorado muchas preguntas del Excel y pidio:
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 14`: deployment estable actualizado a `@14`.
 - Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`.
 - GitHub Pages sirvio `service-worker.js` viejo durante la verificacion; se agrego `service-worker-20260617b.js` y `app.js` lo registra para romper cache.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617b`: `index`, `config`, `instrument-schema`, `app.js` y `service-worker-20260617b.js` sirven la version nueva.
+- Commits publicados: `3569fd8c19ec553eb28eda286ff7b7a1b1b922e6` y `c6de5393f7c4754169d801bb2800e8cc98e81854`.
 - `clasp run setupServiciosEcosistemicos` no pudo ejecutarse por permisos de CLI; queda pendiente ejecutar el setup desde Apps Script si se necesita sembrar inmediatamente la hoja `INSTRUMENTO`.
