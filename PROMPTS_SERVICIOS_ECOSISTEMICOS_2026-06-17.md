@@ -153,3 +153,4 @@ El usuario indico que el cuestionario estaba mucho mejor pero todavia tenia inco
 - El dashboard compara una matriz ampliada de variables entre 2025 y 2026.
 - Validaciones: instrumento 392 campos / 430 columnas / 0 faltantes / 0 select / 0 labels auditados con incoherencias, `npm run check` OK, sintaxis GAS OK.
 - Deployment: version GAS `18`, deployment estable `@18`, `/exec` responde `appVersion 0.3.1`, `instrumentVersion 2026-03`, `status online`.
+- Publicacion: commit funcional `d1bce530f4709f5234ea61d99e4d089bcc30af9d` publicado en `main`; GitHub Pages verificado con `?appv=20260617c`, assets `config.js`, `app.js`, `instrument-schema.js` y `service-worker-20260617c.js` correctos.

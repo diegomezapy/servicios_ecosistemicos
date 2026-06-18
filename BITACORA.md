@@ -679,3 +679,5 @@ Responder al reclamo de que aun habia incoherencias visibles en el cuestionario 
 - `npx clasp version "Servicios Ecosistemicos coherencia cuestionario microdatos 2025 0.3.1"`: version GAS `18`.
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 18`: deployment estable actualizado a `@18`.
 - Healthcheck `/exec`: `appVersion 0.3.1`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T21:53:16-03:00`.
+- Commit funcional publicado en GitHub: `d1bce530f4709f5234ea61d99e4d089bcc30af9d`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617c`: `index.html` referencia `20260617c`; `config.js` sirve `APP_VERSION 0.3.1`; `app.js` contiene `listReferenceMicrodata`; `instrument-schema.js` conserva `version 2026-03` y no contiene `de de de`; `service-worker-20260617c.js` responde con cache `servicios-ecosistemicos-v0.3.1-20260617c`.
