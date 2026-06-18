@@ -681,3 +681,42 @@ Responder al reclamo de que aun habia incoherencias visibles en el cuestionario 
 - Healthcheck `/exec`: `appVersion 0.3.1`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T21:53:16-03:00`.
 - Commit funcional publicado en GitHub: `d1bce530f4709f5234ea61d99e4d089bcc30af9d`.
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260617c`: `index.html` referencia `20260617c`; `config.js` sirve `APP_VERSION 0.3.1`; `app.js` contiene `listReferenceMicrodata`; `instrument-schema.js` conserva `version 2026-03` y no contiene `de de de`; `service-worker-20260617c.js` responde con cache `servicios-ecosistemicos-v0.3.1-20260617c`.
+
+## 2026-06-18 - Correccion etiqueta foto de FINCA
+
+### Problema reportado
+
+El usuario indico que en la pregunta `1.2.3 Foto de la ficha` la palabra visible debe ser `FINCA` y no `ficha`.
+
+### Cambios funcionales
+
+- App version `0.3.2`.
+- Cache-busting actualizado a `20260618a`.
+- `instrument-schema.js` ahora muestra `1.2.3 Foto de la FINCA`.
+- `scripts/generate_instrument_from_excel.py` fue corregido para que la regeneracion del instrumento conserve `Foto de la FINCA`.
+- `gas/InstrumentGenerated.gs` y el fallback de `gas/Setup.gs` usan `Foto de la FINCA`.
+- `seedSeInstrument_()` ahora compara tambien etiquetas, tipo, obligatoriedad, catalogo y orden; si la hoja `INSTRUMENTO` tiene la misma version pero una etiqueta vieja, el setup la reescribe.
+- `README.md`, `docs/manual_usuario.md` y `docs/diccionario_datos.md` fueron actualizados en las referencias operativas a la foto.
+- Nuevo service worker versionado `service-worker-20260618a.js`.
+
+### Validaciones
+
+- `python scripts\generate_instrument_from_excel.py`: OK, 392 campos, 137 catalogos, 430 columnas cubiertas y 0 faltantes.
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `git diff --check`: OK.
+- Validacion Node del esquema: `foto_ficha.label = "Foto de la FINCA"`, version `2026-03`, 392 campos.
+- Busqueda dirigida: sin apariciones de `Foto de la ficha` en `instrument-schema.js`, `gas/InstrumentGenerated.gs`, generador, app, README, manuales y setup.
+
+### Deployment y publicacion
+
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos etiqueta Foto de la FINCA 0.3.2"`: version GAS `19`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 19`: deployment estable actualizado a `@19`.
+- Healthcheck `/exec`: `appVersion 0.3.2`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-18T04:58:15-03:00`.
+- Commit funcional publicado: `f009ab4` (`Corregir etiqueta foto finca`). El push publico tambien incluyo el commit local previo `99eacc8` que documentaba la verificacion publica `0.3.1`.
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260618a`: `index.html` referencia `20260618a`; `config.js` sirve `APP_VERSION 0.3.2`; `instrument-schema.js` contiene `Foto de la FINCA` y no contiene `Foto de la ficha`; `app.js` registra `service-worker-20260618a.js`; `service-worker-20260618a.js` responde con cache `servicios-ecosistemicos-v0.3.2-20260618a`.
+
+### Pendiente operativo
+
+- Si se desea actualizar la hoja backend `INSTRUMENTO` con la etiqueta corregida, ejecutar `setupServiciosEcosistemicos()` desde el editor Apps Script standalone. El frontend publico ya usa `instrument-schema.js` y muestra la etiqueta corregida sin depender de esa siembra.
