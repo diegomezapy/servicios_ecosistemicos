@@ -96,7 +96,7 @@ Hoja historica completa usada desde `0.3.1` como fuente principal del visor de m
 - Fuente: Excel `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`.
 - Cobertura: 430 columnas operativas cubiertas, 392 campos visibles o agrupados y 0 columnas operativas sin cobertura. Ver `docs/cobertura_instrumento_excel_2026-06-17.md`.
 - Control de carga: no usa listas desplegables; usa botones de opcion unica, opcion multiple y prioridad por orden de marcacion.
-- `foto_ficha`: evidencia fotografica comprimida en frontend y guardada como archivo Drive en backend.
+- `foto_ficha`: evidencia fotografica de la FINCA comprimida en frontend y guardada como archivo Drive en backend.
 - `material_pared`: seleccion multiple con codigos visibles de material principal de paredes.
 - `tipo_desague`: opcion por botones para tipo de desague sanitario.
 - `fuente_alimentos` y `lugar_obtencion_alimentos`: seleccion multiple ordenada por prioridad de marcacion.

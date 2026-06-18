@@ -2650,7 +2650,7 @@
         },
         {
           "name": "foto_ficha",
-          "label": "Foto de la ficha",
+          "label": "Foto de la FINCA",
           "type": "photo",
           "required": false,
           "subsection": "1.2 Mapa de ubicación de la ficha",

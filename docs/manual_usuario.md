@@ -12,7 +12,7 @@
 2. Completar las secciones, subsecciones y preguntas numeradas. La numeracion visible ayuda a ubicar cada consulta durante la entrevista.
 3. Usar `Tomar GPS` si el dispositivo lo permite.
 4. En la seccion `1. Identificacion de la ficha`, revisar el mapa de ubicacion: tocar el mapa coloca el pin y arrastrar el pin corrige la posicion. La app actualiza `Latitud` y `Longitud`. La precision GPS se guarda automaticamente solo cuando se usa `Tomar GPS`.
-5. Adjuntar `Foto de la ficha` si corresponde. La app comprime la imagen antes de guardarla.
+5. Adjuntar `Foto de la FINCA` si corresponde. La app comprime la imagen antes de guardarla.
 6. En `Fuentes de alimentos` y `Lugar de obtencion de alimentos`, marcar primero la opcion mas importante, luego la segunda y la tercera. Cada opcion marcada muestra el numero de prioridad.
 7. En `Agua`, responder primero si utiliza fuentes naturales. Si responde `SI`, se abren las preguntas de tipo de fuente, uso, propiedades visitadas, frecuencia, tiempo y litros diarios.
 8. Guardar borrador si la carga queda incompleta.

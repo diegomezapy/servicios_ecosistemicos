@@ -164,7 +164,7 @@ function seedSeInstrument_() {
     ['Identificacion', 'comunidades_frecuenta', 'Otra comunidad que frecuenta', 'multiselect', 'NO', 'comunidad_indigena', 5],
     ['Vivienda', 'latitud', 'Latitud', 'number', 'NO', '', 6],
     ['Vivienda', 'longitud', 'Longitud', 'number', 'NO', '', 7],
-    ['Vivienda', 'foto_ficha', 'Foto de la ficha', 'photo', 'NO', '', 8],
+    ['Vivienda', 'foto_ficha', 'Foto de la FINCA', 'photo', 'NO', '', 8],
     ['Vivienda', 'tipo_vivienda', 'Tipo de vivienda', 'radio', 'NO', 'tipo_vivienda', 9],
     ['Vivienda', 'material_pared', 'Material principal de paredes', 'multiselect', 'NO', 'material_pared', 10],
     ['Vivienda', 'material_techo', 'Material principal del techo', 'radio', 'NO', 'material_techo', 11],
@@ -194,8 +194,17 @@ function seedSeInstrument_() {
   var rows = seRows_(SE_SHEETS.INSTRUMENTO);
   var versionRows = rows.filter(function(r) { return String(r.version) === SE_CONFIG.INSTRUMENT_VERSION; });
   var existingFields = {};
-  versionRows.forEach(function(r) { existingFields[String(r.campo || '')] = true; });
-  var complete = versionRows.length === fields.length && fields.every(function(f) { return existingFields[String(f[1])]; });
+  versionRows.forEach(function(r) { existingFields[String(r.campo || '')] = r; });
+  var complete = versionRows.length === fields.length && fields.every(function(f) {
+    var row = existingFields[String(f[1])];
+    return row &&
+      String(row.seccion || '') === String(f[0]) &&
+      String(row.etiqueta || '') === String(f[2]) &&
+      String(row.tipo || '') === String(f[3]) &&
+      String(row.obligatorio || '') === String(f[4]) &&
+      String(row.catalogo || '') === String(f[5]) &&
+      String(row.orden || '') === String(f[6]);
+  });
   if (complete) return { added: 0, expected: fields.length };
   if (versionRows.length) {
     seDeleteRowsByNumbers_(SE_SHEETS.INSTRUMENTO, versionRows.map(function(r) { return r._row; }));

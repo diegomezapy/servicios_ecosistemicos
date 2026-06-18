@@ -95,7 +95,7 @@ var SE_GENERATED_INSTRUMENT_FIELDS = [
   [
     "1. Identificación de la ficha / 1.2 Mapa de ubicación de la ficha",
     "foto_ficha",
-    "1.2.3 Foto de la ficha",
+    "1.2.3 Foto de la FINCA",
     "photo",
     "NO",
     "",

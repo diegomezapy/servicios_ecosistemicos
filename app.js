@@ -107,7 +107,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260617c.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260618a.js').catch(function () {});
     }
   }
 
@@ -801,7 +801,7 @@
     if (field.type === 'ranked_multiselect') return 'Marque las opciones en orden de importancia; el número muestra la prioridad registrada.';
     if (field.type === 'multiselect') return 'Puede marcar una o más opciones; use Otro cuando corresponda y especifique el detalle.';
     if (field.type === 'radio' || field.type === 'select') return 'Seleccione la opción que corresponda según la respuesta de la persona entrevistada.';
-    if (field.type === 'photo') return 'Tomar o adjuntar una foto cuando exista evidencia asociada a la ficha.';
+    if (field.type === 'photo') return 'Tomar o adjuntar una foto cuando exista evidencia asociada a la FINCA.';
     if (field.type === 'number') return 'Registrar solo números; si el dato no aplica, dejar vacío.';
     return 'Registrar la respuesta de forma breve y fiel a lo indicado en campo.';
   }

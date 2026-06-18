@@ -17,12 +17,12 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.1`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.2`.
 
 ## Modulos
 
 - Inicio: estado general, pendientes offline y accesos rapidos.
-- Instrumento: formulario por secciones numeradas para nueva ficha. Desde `2026-03` cubre todas las columnas operativas del Excel (`4-433`) salvo campos eliminados explicitamente; usa botones, multiseleccion y ranking por orden de marcacion, foto de ficha, mapa con pin editable y opciones codificadas visibles.
+- Instrumento: formulario por secciones numeradas para nueva ficha. Desde `2026-03` cubre todas las columnas operativas del Excel (`4-433`) salvo campos eliminados explicitamente; usa botones, multiseleccion y ranking por orden de marcacion, foto de finca, mapa con pin editable y opciones codificadas visibles.
 - Registros: revision separada de `Edicion 2026`, `Linea base 2025` y visor autenticado de microdatos completos desde `ENCUESTA_GENERAL_2025_RAW`.
 - Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; incluye cobertura por comunidad y matriz ampliada de variables comparables. `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
 - Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
@@ -61,7 +61,7 @@ Desde `0.3.1`, el visor de `Registros` permite cargar los microdatos 2025 comple
 - `Metodos de coccion de alimentos` incluye `Carbon`.
 - La seccion `Agua` separa fuente para beber, forma en que llega el agua, uso de fuentes naturales, tipo de fuente natural, usos, propiedades visitadas, frecuencia por botones, tiempo, litros diarios, cambio percibido y atribucion del cambio.
 - El mapa de ubicacion de la ficha permite tocar o arrastrar el pin para corregir latitud y longitud. La precision GPS se guarda como metadato cuando se usa `Tomar GPS`.
-- `Foto de la ficha` permite tomar o adjuntar una imagen; el frontend la comprime y el backend la guarda en la carpeta Drive configurada, conservando URL e ID de archivo en la ficha.
+- `Foto de la FINCA` permite tomar o adjuntar una imagen; el frontend la comprime y el backend la guarda en la carpeta Drive configurada, conservando URL e ID de archivo en la ficha.
 
 ## Instalacion tecnica
 

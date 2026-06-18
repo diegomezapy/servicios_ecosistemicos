@@ -341,7 +341,7 @@ def build():
     field("identificacion", "1.1 Datos de ficha", "comunidades_frecuenta_otro", "Otra comunidad que frecuenta (especificar)", "text", cols=[], showWhen={"field": "comunidades_frecuenta", "contains": "4: Otra comunidad"})
     field("identificacion", "1.2 Mapa de ubicación de la ficha", "latitud", "Latitud de la ficha", "number", cols=[433], step="any", help_text="Se puede cargar por GPS o moviendo el PIN en el mapa.")
     field("identificacion", "1.2 Mapa de ubicación de la ficha", "longitud", "Longitud de la ficha", "number", cols=[432], step="any", help_text="Se puede cargar por GPS o moviendo el PIN en el mapa.")
-    field("identificacion", "1.2 Mapa de ubicación de la ficha", "foto_ficha", "Foto de la ficha", "photo", help_text="Adjuntar una foto cuando corresponda a la evidencia de campo.")
+    field("identificacion", "1.2 Mapa de ubicación de la ficha", "foto_ficha", "Foto de la FINCA", "photo", help_text="Adjuntar una foto cuando corresponda a la evidencia de campo.")
 
     field("alimentos", "2.1 Fuentes y prioridad de alimentos", "fuente_alimentos", "Fuentes de alimentos en orden de importancia", "ranked_multiselect", "fuente_alimentos", [8, 9, 10, 11, 16, 17, 18, 19], True, "Marcar primero la fuente más importante; cada marca recibe número de prioridad.")
     field("alimentos", "2.1 Fuentes y prioridad de alimentos", "fuente_alimentos_otro", "Otro - fuente de alimento", "text", cols=[12], showWhen={"field": "fuente_alimentos", "contains": "6: Otro (especificar)"})
