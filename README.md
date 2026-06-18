@@ -17,14 +17,14 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.1`.
 
 ## Modulos
 
 - Inicio: estado general, pendientes offline y accesos rapidos.
 - Instrumento: formulario por secciones numeradas para nueva ficha. Desde `2026-03` cubre todas las columnas operativas del Excel (`4-433`) salvo campos eliminados explicitamente; usa botones, multiseleccion y ranking por orden de marcacion, foto de ficha, mapa con pin editable y opciones codificadas visibles.
-- Registros: revision separada de `Edicion 2026` y `Linea base 2025`, con los historicos leidos desde `REFERENCIA_2025`.
-- Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; incluye cobertura por comunidad y matriz de dimensiones clave. `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
+- Registros: revision separada de `Edicion 2026`, `Linea base 2025` y visor autenticado de microdatos completos desde `ENCUESTA_GENERAL_2025_RAW`.
+- Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; incluye cobertura por comunidad y matriz ampliada de variables comparables. `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
 - Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
 - Sincronizacion: envio de fichas pendientes.
 - Administracion: enlaces a Sheet, GAS y Drive para rol admin.
@@ -42,7 +42,9 @@ La vista `Mapa` usa `map-data.js` con centroides convertidos desde la capa GIS `
 
 La referencia 2025 es contexto historico y tambien aparece en el dashboard para comparar con la edicion 2026. No se mezcla dentro de `REGISTROS`: se conserva en `REFERENCIA_2025`, `RESUMEN_REFERENCIA_2025` y `ENCUESTA_GENERAL_2025_RAW`.
 
-El dashboard normaliza codigos 2025 para comparar dimensiones principales con 2026: alimentos, recoleccion de alimentos, vivienda, agua del hogar, disponibilidad de agua 24 horas, uso de fuentes naturales, madera, pesca, caza, miel y artesania.
+El dashboard normaliza codigos 2025 desde `ENCUESTA_GENERAL_2025_RAW` para comparar dimensiones principales con 2026: alimentos, coccion, medicina, conectividad, electrodomesticos, vivienda, materiales, saneamiento, agua del hogar, agua para beber, fuentes naturales, madera, recursos del entorno, pesca, caza, miel, artesania, genero, cultivos, ganaderia y credito.
+
+Desde `0.3.1`, el visor de `Registros` permite cargar los microdatos 2025 completos bajo sesion: muestra columnas clave y abre el detalle de todas las respuestas no vacias por ficha, sin publicar la base como asset estatico en GitHub Pages.
 
 ## Instrumento 2026-03
 

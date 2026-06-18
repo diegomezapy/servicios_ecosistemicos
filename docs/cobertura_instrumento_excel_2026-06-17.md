@@ -135,65 +135,65 @@
 - `excel_131_origen_principal_del_recurso_que_utiliza` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 131 | Origen principal del recurso que utiliza
 - `excel_132_propiedades_vecinas_especificar` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 132 | Propiedades vecinas (especificar):
 - `excel_133_motivo_por_el_que_accede_a_lugares_fuera_de_` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 133 | Motivo por el que accede a lugares fuera de su comunidad para recolectar recursos
-- `excel_135_consume_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 135 | Consume "Pesca"
-- `excel_136_cantidad_kg_l_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 136 | Cantidad (kg/l) "Pesca"
+- `excel_135_consume_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 135 | Consume pesca
+- `excel_136_cantidad_de_pesca_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 136 | Cantidad de pesca (kg/l)
 - `excel_137_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 137 | Cambios percibidos en disponibilidad o acceso a pesca
-- `excel_138_vende_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 138 | Vende "Pesca"
-- `excel_139_frecuencia_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 139 | Frecuencia "Pesca"
-- `excel_140_distancia_a_la_redonda_zona_de_recorrido_pes` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 140 | Distancia a la redonda, zona de recorrido. "Pesca"
-- `excel_141_tiempo_que_dedica_en_cada_ocasion_a_la_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 141 | Tiempo que dedica en cada ocasión a la pesca
-- `excel_142_lugar_de_recorrido_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 142 | Lugar de recorrido "Pesca"
-- `excel_143_nombre_de_la_estancia_si_aplica_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 143 | Nombre de la estancia (sí aplica) "Pesca"
-- `excel_144_zona_de_actividad_ejemplo_zona_noroeste_pesc` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 144 | Zona de actividad (ejemplo zona noroeste) "Pesca"
+- `excel_138_vende_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 138 | Vende pesca
+- `excel_139_frecuencia_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 139 | Frecuencia de pesca
+- `excel_140_distancia_a_la_redonda_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 140 | Distancia a la redonda de pesca
+- `excel_141_tiempo_dedicado_a_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 141 | Tiempo dedicado a pesca
+- `excel_142_lugar_de_recorrido_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 142 | Lugar de recorrido de pesca
+- `excel_143_nombre_de_la_estancia_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 143 | Nombre de la estancia - pesca
+- `excel_144_zona_de_actividad_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 144 | Zona de actividad - pesca
 - `excel_145_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 145 | Cantidad de días que le lleva realizar la actividad de pesca
-- `excel_146_observaciones_y_detalles_sobre_la_actividad_` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 146 | Observaciones y detalles sobre la actividad de pesca
-- `excel_148_consume_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 148 | Consume "Caza"
-- `excel_149_cantidad_kg_l_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 149 | Cantidad (kg/l) "Caza"
+- `excel_146_observaciones_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 146 | Observaciones de pesca
+- `excel_148_consume_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 148 | Consume caza
+- `excel_149_cantidad_de_caza_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 149 | Cantidad de caza (kg/l)
 - `excel_150_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 150 | Cambios percibidos en disponibilidad o acceso a caza
-- `excel_151_vende_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 151 | Vende "Caza"
-- `excel_152_distancia_a_la_redonda_zona_de_recorrido_caz` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 152 | Distancia a la redonda, zona de recorrido. "Caza"
-- `excel_153_frecuencia_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 153 | Frecuencia "Caza"
-- `excel_154_tiempo_que_dedica_en_cada_ocasion_a_la_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 154 | Tiempo que dedica en cada ocasión a la caza
-- `excel_155_lugar_de_recorrido_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 155 | Lugar de recorrido"Caza"
-- `excel_156_nombre_de_la_estancia_si_aplica_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 156 | Nombre de la estancia (sí aplica)"Caza"
-- `excel_157_zona_de_actividad_ejemplo_zona_noroeste_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 157 | Zona de actividad (ejemplo zona noroeste)"Caza"
+- `excel_151_vende_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 151 | Vende caza
+- `excel_152_distancia_a_la_redonda_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 152 | Distancia a la redonda de caza
+- `excel_153_frecuencia_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 153 | Frecuencia de caza
+- `excel_154_tiempo_dedicado_a_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 154 | Tiempo dedicado a caza
+- `excel_155_lugar_de_recorrido_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 155 | Lugar de recorrido de caza
+- `excel_156_nombre_de_la_estancia_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 156 | Nombre de la estancia - caza
+- `excel_157_zona_de_actividad_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 157 | Zona de actividad - caza
 - `excel_158_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 158 | Cantidad de días que le lleva realizar la actividad de Caza
-- `excel_159_observaciones_y_detalles_sobre_la_actividad_` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 159 | Observaciones y detalles sobre la actividad de Caza
-- `excel_161_consume_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 161 | Consume "Recolección de alimentos"
-- `excel_162_cantidad_kg_l_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 162 | Cantidad (kg/l) "Recolección de alimentos"
+- `excel_159_observaciones_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 159 | Observaciones de Caza
+- `excel_161_consume_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 161 | Consume recolección de alimentos
+- `excel_162_cantidad_de_recoleccion_de_alimentos_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 162 | Cantidad de recolección de alimentos (kg/l)
 - `excel_163_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 163 | Cambios percibidos en disponibilidad o acceso a alimentos
-- `excel_164_vende_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 164 | Vende "Recolección de alimentos"
-- `excel_165_frecuencia_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 165 | Frecuencia "Recolección de alimentos"
-- `excel_166_distancia_a_la_redonda_zona_de_recorrido_rec` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 166 | Distancia a la redonda, zona de recorrido. "Recolección de alimentos"
-- `excel_167_tiempo_que_dedica_en_cada_ocasion_a_la_recol` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 167 | Tiempo que dedica en cada ocasión a la Recolección de alimentos
-- `excel_168_lugar_de_recorrido_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 168 | Lugar de recorrido "Recolección de alimentos"
-- `excel_169_nombre_de_la_estancia_si_aplica_recoleccion_` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 169 | Nombre de la estancia (sí aplica) "Recolección de alimentos"
-- `excel_170_zona_de_actividad_ejemplo_zona_noroeste_reco` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 170 | Zona de actividad (ejemplo zona noroeste) "Recolección de alimentos"
+- `excel_164_vende_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 164 | Vende recolección de alimentos
+- `excel_165_frecuencia_de_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 165 | Frecuencia de recolección de alimentos
+- `excel_166_distancia_a_la_redonda_de_recoleccion_de_ali` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 166 | Distancia a la redonda de recolección de alimentos
+- `excel_167_tiempo_dedicado_a_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 167 | Tiempo dedicado a Recolección de alimentos
+- `excel_168_lugar_de_recorrido_de_recoleccion_de_aliment` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 168 | Lugar de recorrido de recolección de alimentos
+- `excel_169_nombre_de_la_estancia_recoleccion_de_aliment` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 169 | Nombre de la estancia - recolección de alimentos
+- `excel_170_zona_de_actividad_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 170 | Zona de actividad - recolección de alimentos
 - `excel_171_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 171 | Cantidad de días que le lleva realizar la actividad de Recolección de alimentos
-- `excel_172_observaciones_y_detalles_sobre_la_actividad_` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 172 | Observaciones y detalles sobre la actividad de Recolección de alimentos
-- `excel_174_consume_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 174 | Consume "Artesania"
-- `excel_175_cantidad_kg_l_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 175 | Cantidad (kg/l) "Artesania"
-- `excel_176_vende_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 176 | Vende "Artesania"
-- `excel_177_frecuencia_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 177 | Frecuencia "Artesania"
-- `excel_178_distancia_a_la_redonda_zona_de_recorrido_art` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 178 | Distancia a la redonda, zona de recorrido. "Artesania"
-- `excel_179_cuanto_tiempo_dedica_en_cada_ocasion_artesan` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 179 | Cuánto tiempo dedica en cada ocasión "Artesania"
-- `excel_180_lugar_de_recorrido_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 180 | Lugar de recorrido "Artesania"
-- `excel_181_nombre_de_la_estancia_si_aplica_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 181 | Nombre de la estancia (sí aplica) "Artesania"
-- `excel_182_zona_de_actividad_ejemplo_zona_noroeste_arte` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 182 | Zona de actividad (ejemplo zona noroeste) "Artesania"
-- `excel_183_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 183 | Cantidad de días que le lleva realizar la actividad de Recolección de Artesania
-- `excel_184_observaciones_y_detalles_sobre_la_actividad_` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 184 | Observaciones y detalles sobre la actividad de Artesania
-- `excel_186_consume_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 186 | Consume "Recolección de miel"
-- `excel_187_cantidad_kg_l_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 187 | Cantidad (kg/l) "Recolección de miel"
+- `excel_172_observaciones_de_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 172 | Observaciones de Recolección de alimentos
+- `excel_174_consume_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 174 | Consume artesanía
+- `excel_175_cantidad_de_artesania_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 175 | Cantidad de artesanía (kg/l)
+- `excel_176_vende_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 176 | Vende artesanía
+- `excel_177_frecuencia_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 177 | Frecuencia de artesanía
+- `excel_178_distancia_a_la_redonda_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 178 | Distancia a la redonda de artesanía
+- `excel_179_tiempo_dedicado_a_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 179 | Tiempo dedicado a artesanía
+- `excel_180_lugar_de_recorrido_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 180 | Lugar de recorrido de artesanía
+- `excel_181_nombre_de_la_estancia_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 181 | Nombre de la estancia - artesanía
+- `excel_182_zona_de_actividad_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 182 | Zona de actividad - artesanía
+- `excel_183_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 183 | Cantidad de días que le lleva realizar la actividad de Artesanía
+- `excel_184_observaciones_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 184 | Observaciones de Artesanía
+- `excel_186_consume_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 186 | Consume recolección de miel
+- `excel_187_cantidad_de_recoleccion_de_miel_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 187 | Cantidad de recolección de miel (kg/l)
 - `excel_188_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 188 | Cambios percibidos en disponibilidad o acceso a miel
-- `excel_189_vende_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 189 | Vende "Recolección de miel"
-- `excel_190_frecuencia_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 190 | Frecuencia "Recolección de miel"
-- `excel_191_distancia_a_la_redonda_zona_de_recorrido_rec` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 191 | Distancia a la redonda, zona de recorrido. "Recolección de miel"
-- `excel_192_cuanto_tiempo_dedica_en_cada_ocasion_recolec` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 192 | Cuánto tiempo dedica en cada ocasión "Recolección de miel"
-- `excel_193_lugar_de_recorrido_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 193 | Lugar de recorrido "Recolección de miel"
-- `excel_194_nombre_de_la_estancia_si_aplica_recoleccion_` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 194 | Nombre de la estancia (sí aplica) "Recolección de miel"
-- `excel_195_zona_de_actividad_ejemplo_zona_noroeste_reco` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 195 | Zona de actividad (ejemplo zona noroeste) "Recolección de miel"
+- `excel_189_vende_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 189 | Vende recolección de miel
+- `excel_190_frecuencia_de_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 190 | Frecuencia de recolección de miel
+- `excel_191_distancia_a_la_redonda_de_recoleccion_de_mie` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 191 | Distancia a la redonda de recolección de miel
+- `excel_192_tiempo_dedicado_a_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 192 | Tiempo dedicado a recolección de miel
+- `excel_193_lugar_de_recorrido_de_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 193 | Lugar de recorrido de recolección de miel
+- `excel_194_nombre_de_la_estancia_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 194 | Nombre de la estancia - recolección de miel
+- `excel_195_zona_de_actividad_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 195 | Zona de actividad - recolección de miel
 - `excel_196_cuantos_dias_le_lleva_realizar_esa_actividad` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 196 | ¿Cuántos Días le lleva realizar esa actividad? "Recolección de miel"
-- `excel_197_observaciones_y_detalles_sobre_la_actividad_` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 197 | Observaciones y detalles sobre la actividad de Recolección de miel
+- `excel_197_observaciones_de_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 197 | Observaciones de Recolección de miel
 - `excel_198_ha_recibido_alguna_vez_entrenamiento_basico_` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 198 | Ha recibido alguna vez entrenamiento básico u orientación de género
 - `excel_199_participan_las_mujeres_en_el_aty_guasu` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 199 | Participan las mujeres en el Aty Guasu
 - `excel_200_castigan_a_los_ninos_y_ninas` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 200 | Castigan a los niños y niñas
@@ -212,7 +212,7 @@
 - `excel_213_recoleccion_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 213 | recoleccion_especies
 - `excel_214_otro_recoleccion_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 214 | Otro - recoleccion_especies
 - `excel_215_alimentos_especies_obs` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 215 | alimentos_especies_obs
-- `excel_216_artesania_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 216 | artesania_especies
+- `excel_216_artesania_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 216 | Artesanía - especies
 - `excel_217_miel_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 217 | miel_especies
 - `excel_218_cultivos_agricolas` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 218 | Cultivos agrícolas
 - `excel_219_pasturas_naturales_y_artificiales` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 219 | Pasturas naturales y artificiales
@@ -234,7 +234,7 @@
 - `excel_243_involucrados_en_las_labores_de_cultivo` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 243 | Involucrados en las labores de cultivo
 - `excel_244_tipo_de_siembra` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 244 | Tipo de siembra
 - `excel_245_superficie_sembrada` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 245 | Superficie sembrada
-- `excel_246_produccion_obtenida` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 246 | Produccion obtenida
+- `excel_246_produccion_obtenida` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 246 | Producción obtenida
 - `excel_247_destino_de_la_produccion` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 247 | Destino de la producción
 - `excel_248_gastos_de_produccion_gs` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 248 | Gastos de producción (Gs.)
 - `excel_249_lugar_de_venta` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 249 | Lugar de venta:

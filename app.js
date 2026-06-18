@@ -12,6 +12,7 @@
     pending: 'se_pending_v1',
     records: 'se_records_v1',
     referenceRecords: 'se_reference_records_v1',
+    referenceMicrodata: 'se_reference_microdata_v1',
     dashboard: 'se_dashboard_v1',
     lastSync: 'se_last_sync_v1'
   };
@@ -42,6 +43,9 @@
     catalogs: INSTRUMENT.catalogs || {},
     records: loadJson(STORE.records, []),
     referenceRecords: loadJson(STORE.referenceRecords, []),
+    referenceMicrodata: loadJson(STORE.referenceMicrodata, null),
+    referenceMicrodataSearch: '',
+    selectedReferenceRow: null,
     dashboard: loadJson(STORE.dashboard, null),
     pending: loadJson(STORE.pending, []),
     photos: {},
@@ -103,7 +107,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260617b.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260617c.js').catch(function () {});
     }
   }
 
@@ -1165,7 +1169,7 @@
       '<div class="section-head"><div><p class="eyebrow">Revision</p><h2>Registros cargados</h2></div>' +
       '<div class="action-row"><button id="refresh-records" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div></div>' +
       '<div class="kpi-grid">' +
-        kpi('Linea base 2025', referenceTotal) +
+        kpi('Línea base 2025', referenceTotal) +
         kpi('Edicion 2026', rows.length) +
         kpi('Pendientes', state.pending.length) +
         kpi('Total visible', referenceTotal + rows.length) +
@@ -1175,13 +1179,15 @@
       '<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Comunidad</th><th>Representante</th><th>Encuestador</th><th>Estado</th><th>Version</th></tr></thead><tbody>' +
       (rows.length ? rows.map(recordRow).join('') : '<tr><td colspan="6">Sin registros 2026 sincronizados desde REGISTROS.</td></tr>') +
       '</tbody></table></div></div>' +
-      '<div class="card reference-card records-section-card"><div class="card-title">' + icon('leaf') + '<h3>Linea base 2025 - registros historicos</h3></div>' +
-        '<p class="muted">Estos registros vienen de la hoja REFERENCIA_2025 del libro online. Se muestran para consulta y comparacion, separados de REGISTROS 2026.</p>' +
+      '<div class="card reference-card records-section-card"><div class="card-title">' + icon('leaf') + '<h3>Línea base 2025 - registros históricos</h3></div>' +
+        '<p class="muted">Estos registros vienen de la hoja REFERENCIA_2025 del libro online. Se muestran para consulta y comparación, separados de REGISTROS 2026.</p>' +
         '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Comunidad</th><th>Representante</th><th>Reside desde</th><th>Comunidades que frecuenta</th><th>Coordenadas</th></tr></thead><tbody>' +
         (referenceRows.length ? referenceRows.map(referenceRecordRow).join('') : '<tr><td colspan="6">Sin referencia 2025 disponible.</td></tr>') +
         '</tbody></table></div>' +
-      '</div>';
+      '</div>' +
+      renderReferenceMicrodataViewer();
     document.getElementById('refresh-records').onclick = refreshRecords;
+    bindReferenceMicrodataViewer();
   }
 
   function referenceRecordRows() {
@@ -1206,6 +1212,112 @@
       '<td>' + esc(f.comunidades_frecuenta || record.comunidades_frecuenta || '') + '</td>' +
       '<td>' + esc(coord.join(' / ')) + '</td>' +
     '</tr>';
+  }
+
+  function renderReferenceMicrodataViewer() {
+    var data = state.referenceMicrodata;
+    var rows = filteredReferenceMicrodataRows(data);
+    return '<div class="card reference-card records-section-card microdata-card">' +
+      '<div class="card-title">' + icon('table') + '<h3>Microdatos 2025 completos</h3></div>' +
+      '<p class="muted">Visor autenticado de la hoja ENCUESTA_GENERAL_2025_RAW. La tabla muestra columnas clave; el detalle abre todas las respuestas no vacías de la ficha.</p>' +
+      '<div class="microdata-toolbar">' +
+        '<button type="button" class="secondary" id="load-reference-microdata">' + icon('refresh') + '<span>' + (data ? 'Recargar microdatos 2025' : 'Cargar microdatos 2025') + '</span></button>' +
+        '<input id="reference-microdata-search" type="search" placeholder="Buscar en microdatos 2025" value="' + esc(state.referenceMicrodataSearch || '') + '">' +
+        (data ? '<span class="pill">' + esc((rows.length || 0) + ' de ' + (data.total || 0) + ' fichas') + '</span>' : '') +
+      '</div>' +
+      (!data ? '<p class="message-inline warn">Los microdatos completos no se cargan automáticamente para no exponer ni transferir datos sensibles sin acción del usuario.</p>' : referenceMicrodataTable(data, rows)) +
+      referenceMicrodataDetail(data) +
+    '</div>';
+  }
+
+  function bindReferenceMicrodataViewer() {
+    var load = document.getElementById('load-reference-microdata');
+    if (load) load.onclick = loadReferenceMicrodata;
+    var search = document.getElementById('reference-microdata-search');
+    if (search) {
+      search.oninput = function () {
+        state.referenceMicrodataSearch = search.value || '';
+        state.selectedReferenceRow = null;
+        renderRecords();
+      };
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-reference-row]'), function (btn) {
+      btn.onclick = function () {
+        state.selectedReferenceRow = btn.getAttribute('data-reference-row');
+        renderRecords();
+      };
+    });
+  }
+
+  async function loadReferenceMicrodata() {
+    try {
+      var data = await api({ action: 'listReferenceMicrodata', token: state.token, limit: 300, search: state.referenceMicrodataSearch || '' });
+      state.referenceMicrodata = data.referenceMicrodata || null;
+      state.selectedReferenceRow = null;
+      localStorage.setItem(STORE.referenceMicrodata, JSON.stringify(state.referenceMicrodata));
+      setLastSync();
+      renderRecords();
+      toast('success', 'Microdatos 2025 cargados.');
+    } catch (err) {
+      toast('warn', friendlyError(err));
+    }
+  }
+
+  function filteredReferenceMicrodataRows(data) {
+    if (!data || !Array.isArray(data.rows)) return [];
+    var term = metricKey(state.referenceMicrodataSearch || '');
+    if (!term) return data.rows;
+    return data.rows.filter(function (row) {
+      return metricKey([row.id, row.fecha, row.comunidad, row.representante].concat(row.values || []).join(' ')).indexOf(term) !== -1;
+    });
+  }
+
+  function referenceMicrodataTable(data, rows) {
+    var cols = data.columns || [];
+    var keyCols = [2, 3, 4, 5, 6, 7, 45, 60, 65, 75, 94, 134, 147, 160, 173, 185, 432, 433];
+    return '<div class="table-wrap microdata-table-wrap"><table><thead><tr>' +
+      '<th>Detalle</th>' +
+      keyCols.map(function (idx) {
+        var col = cols[idx - 1] || { label: 'Columna ' + idx };
+        return '<th>' + esc(shortColumnLabel(col.label)) + '</th>';
+      }).join('') +
+      '</tr></thead><tbody>' +
+      (rows.length ? rows.map(function (row) {
+        return '<tr>' +
+          '<td><button type="button" class="ghost compact" data-reference-row="' + esc(String(row.rowNumber)) + '">Ver</button></td>' +
+          keyCols.map(function (idx) { return '<td>' + esc(valueAtColumn(row, idx)) + '</td>'; }).join('') +
+        '</tr>';
+      }).join('') : '<tr><td colspan="' + (keyCols.length + 1) + '">Sin filas para el filtro aplicado.</td></tr>') +
+      '</tbody></table></div>';
+  }
+
+  function referenceMicrodataDetail(data) {
+    if (!data || !state.selectedReferenceRow) return '';
+    var row = (data.rows || []).filter(function (item) { return String(item.rowNumber) === String(state.selectedReferenceRow); })[0];
+    if (!row) return '';
+    var cols = data.columns || [];
+    var values = row.values || [];
+    var items = cols.map(function (col, idx) {
+      var value = values[idx];
+      if (value === undefined || value === null || value === '') return '';
+      return '<div class="microdata-detail-item"><span>' + esc(col.index + '. ' + shortColumnLabel(col.label)) + '</span><strong>' + esc(value) + '</strong></div>';
+    }).filter(Boolean);
+    return '<div class="microdata-detail">' +
+      '<div class="microdata-detail-head"><strong>' + esc('Ficha 2025 ' + (row.id || row.rowNumber)) + '</strong><span>' + esc((row.comunidad || '') + ' / ' + (row.representante || '')) + '</span></div>' +
+      '<div class="microdata-detail-grid">' + items.join('') + '</div>' +
+    '</div>';
+  }
+
+  function valueAtColumn(row, index) {
+    var values = row && row.values || [];
+    return values[index - 1] === undefined || values[index - 1] === null ? '' : values[index - 1];
+  }
+
+  function shortColumnLabel(label) {
+    label = normalizeMetricLabel(label || '');
+    label = label.replace(/^Escribir\s+/i, '');
+    if (label.length > 80) return label.slice(0, 77) + '...';
+    return label;
   }
 
   function historicalRecordRows() {
@@ -1267,7 +1379,7 @@
       '<div class="section-head"><div><p class="eyebrow">Indicadores</p><h2>Dashboard operativo</h2></div>' +
       '<button id="refresh-dashboard" class="secondary" type="button">' + icon('refresh') + '<span>Actualizar</span></button></div>' +
       '<div class="kpi-grid">' +
-        kpi('Linea base 2025', referenceTotal) +
+        kpi('Línea base 2025', referenceTotal) +
         kpi('Edicion 2026', currentTotal) +
         kpi('Cobertura 2026', referenceTotal ? formatPercent(currentTotal / referenceTotal) : '') +
         kpi('Diferencia 2026', formatSigned(currentTotal - referenceTotal)) +
@@ -1281,7 +1393,7 @@
         '<div class="card chart-card dimension-detail-card"><div class="card-title">' + icon('leaf') + '<h3>Distribuciones principales</h3></div>' + dimensionDistributionBlocks(dimensions) + '</div>' +
         '<div class="card chart-card insight-card"><div class="card-title">' + icon('help') + '<h3>Lecturas para seguimiento 2026</h3></div>' + dashboardInsightList(dimensions, currentTotal) + '</div>' +
         '<div class="card chart-card"><div class="card-title">' + icon('chart') + '<h3>Edicion 2026 sincronizada</h3></div><div class="bar-list">' + bars(currentCounts) + '</div></div>' +
-        '<div class="card chart-card reference-card"><div class="card-title">' + icon('leaf') + '<h3>Linea base 2025</h3></div><div class="bar-list">' + bars(referenceCounts) + '</div></div>' +
+        '<div class="card chart-card reference-card"><div class="card-title">' + icon('leaf') + '<h3>Línea base 2025</h3></div><div class="bar-list">' + bars(referenceCounts) + '</div></div>' +
         '<div class="card dashboard-map-card"><div class="card-title">' + icon('map') + '<h3>Mapa real de referencia 2025</h3></div>' + leafletMapShell('dashboard-real-map', features, 'Referencia territorial 2025') + '</div>' +
       '</div>';
     initReferenceLeafletMap('dashboard-real-map', features);
@@ -1337,7 +1449,7 @@
       var ref = item.reference2025 || {};
       var cur = item.edition2026 || {};
       if (item.kind === 'boolean' && ref.positivePct !== '' && Number(ref.positivePct) >= 0.7) {
-        insights.push('Linea base alta en ' + item.title + ': ' + formatPercent(ref.positivePct) + ' en 2025.');
+        insights.push('Línea base alta en ' + item.title + ': ' + formatPercent(ref.positivePct) + ' en 2025.');
       } else if (cur.answered === 0 && ref.answered > 0 && currentTotal > 0) {
         insights.push('Falta respuesta 2026 para ' + item.title + '; revisar completitud del instrumento en campo.');
       }
@@ -1383,9 +1495,9 @@
       return sum + Number((feature.properties || {}).registros || 0);
     }, 0);
     el.innerHTML =
-      '<div class="section-head"><div><p class="eyebrow">Linea de base territorial</p><h2>Mapa del relevamiento anterior</h2></div></div>' +
+      '<div class="section-head"><div><p class="eyebrow">Línea de base territorial</p><h2>Mapa del relevamiento anterior</h2></div></div>' +
       '<div class="kpi-grid">' +
-        kpi('Registros historicos', total || HISTORICAL_MAP.totalRecords || 0) +
+        kpi('Registros históricos', total || HISTORICAL_MAP.totalRecords || 0) +
         kpi('Comunidades', features.length) +
         kpi('Fuente GIS', 'EPSG:32721') +
         kpi('Vista', 'Mapa real') +
@@ -1806,17 +1918,48 @@
 
   function dimensionSpecs() {
     return [
-      { id: 'fuente_alimentos', section: 'Alimentos', title: 'Fuentes de alimentos', kind: 'distribution', field: 'fuente_alimentos', note: 'Multiple seleccion; una ficha puede contar en mas de una fuente.' },
-      { id: 'recoleccion_alimentos', section: 'Alimentos', title: 'Recoleccion de alimentos', kind: 'boolean', positiveLabel: 'SI', custom: 'recoleccion_alimentos' },
-      { id: 'tipo_vivienda', section: 'Vivienda', title: 'Tipo de vivienda declarado', kind: 'distribution', field: 'tipo_vivienda', codeField: 'tipo_vivienda_codigo', codeMap: codeMaps().tipoVivienda2025, note: 'El catalogo 2025 conserva categorias originales del Excel.' },
+      { id: 'fuente_alimentos', section: 'Alimentos', title: 'Fuentes de alimentos', kind: 'distribution', field: 'fuente_alimentos', note: 'Selección múltiple; una ficha puede contar en más de una fuente.' },
+      { id: 'recoleccion_alimentos', section: 'Alimentos', title: 'Recolección de alimentos', kind: 'boolean', positiveLabel: 'SI', custom: 'recoleccion_alimentos' },
+      { id: 'metodo_coccion', section: 'Alimentos', title: 'Métodos de cocción', kind: 'distribution', field: 'metodo_coccion' },
+      { id: 'medio_obtencion_medicina', section: 'Alimentos', title: 'Obtención de medicamentos o medicina', kind: 'distribution', field: 'medio_obtencion_medicina' },
+      { id: 'miembro_hogar_celular', section: 'Conectividad', title: 'Hogar con celular', kind: 'boolean', field: 'miembro_hogar_celular', positiveLabel: 'SI' },
+      { id: 'buena_senal', section: 'Conectividad', title: 'Buena señal telefónica', kind: 'boolean', field: 'buena_senal', positiveLabel: 'SI' },
+      { id: 'compania_telefonica', section: 'Conectividad', title: 'Compañía telefónica', kind: 'distribution', field: 'compania_telefonica' },
+      { id: 'electrodomesticos_hogar', section: 'Conectividad', title: 'Electrodomésticos del hogar', kind: 'distribution', field: 'electrodomesticos_hogar', note: 'Selección múltiple.' },
+      { id: 'tipo_vivienda', section: 'Vivienda', title: 'Tipo de vivienda declarado', kind: 'distribution', field: 'tipo_vivienda', codeField: 'tipo_vivienda_codigo', codeMap: codeMaps().tipoVivienda2025, note: 'El catálogo 2025 conserva categorías originales del Excel.' },
+      { id: 'material_pared', section: 'Vivienda', title: 'Material principal de paredes', kind: 'distribution', field: 'material_pared' },
+      { id: 'material_piso', section: 'Vivienda', title: 'Material principal del piso', kind: 'distribution', field: 'material_piso' },
+      { id: 'material_techo', section: 'Vivienda', title: 'Material principal del techo', kind: 'distribution', field: 'material_techo' },
+      { id: 'cuenta_bano', section: 'Vivienda', title: 'Cuenta con baño', kind: 'boolean', field: 'cuenta_bano', positiveLabel: 'SI' },
+      { id: 'tipo_desague', section: 'Vivienda', title: 'Tipo de desagüe sanitario', kind: 'distribution', field: 'tipo_desague' },
       { id: 'fuente_agua_hogar', section: 'Agua', title: 'Fuente principal de agua del hogar', kind: 'distribution', field: 'fuente_agua_hogar', codeField: 'fuente_agua_hogar_codigo', codeMap: codeMaps().fuenteAguaHogar },
+      { id: 'fuente_agua_beber', section: 'Agua', title: 'Fuente principal de agua para beber', kind: 'distribution', field: 'fuente_agua_beber' },
+      { id: 'tipo_acceso_agua', section: 'Agua', title: 'Cómo llega el agua para beber', kind: 'distribution', field: 'tipo_acceso_agua' },
       { id: 'agua_24_horas', section: 'Agua', title: 'Agua disponible 24 horas', kind: 'boolean', field: 'agua_24_horas', codeField: 'agua_24_horas_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
       { id: 'usa_agua_natural', section: 'Agua', title: 'Uso de fuentes naturales de agua', kind: 'boolean', custom: 'usa_agua_natural', positiveLabel: 'SI' },
+      { id: 'fuente_agua_natural', section: 'Agua', title: 'Tipo de fuente natural de agua', kind: 'distribution', field: 'fuente_agua_natural' },
+      { id: 'uso_agua_natural', section: 'Agua', title: 'Uso del agua natural', kind: 'distribution', field: 'uso_agua_natural' },
+      { id: 'cambios_agua', section: 'Agua', title: 'Cambios percibidos en disponibilidad de agua', kind: 'distribution', field: 'cambios_agua' },
       { id: 'usa_madera', section: 'Madera', title: 'Uso de madera de origen natural', kind: 'boolean', field: 'usa_madera', codeField: 'uso_madera_natural_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'lugar_madera', section: 'Madera', title: 'Lugar de obtención de madera', kind: 'distribution', field: 'lugar_madera' },
+      { id: 'uso_madera', section: 'Madera', title: 'Uso de madera', kind: 'distribution', field: 'uso_madera' },
+      { id: 'metodo_madera', section: 'Madera', title: 'Métodos para obtener madera', kind: 'distribution', field: 'metodo_madera' },
+      { id: 'recolecta_recursos_entorno', section: 'Recursos', title: 'Recolecta frutos, semillas o plantas', kind: 'boolean', field: 'recolecta_recursos_entorno', positiveLabel: 'SI' },
       { id: 'realiza_pesca', section: 'Pesca y caza', title: 'Realiza pesca', kind: 'boolean', field: 'realiza_pesca', codeField: 'pesca_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'consume_pesca', section: 'Pesca y caza', title: 'Consume pesca', kind: 'boolean', field: 'consume_pesca', positiveLabel: 'SI' },
+      { id: 'vende_pesca', section: 'Pesca y caza', title: 'Vende pesca', kind: 'boolean', field: 'vende_pesca', positiveLabel: 'SI' },
       { id: 'realiza_caza', section: 'Pesca y caza', title: 'Realiza caza', kind: 'boolean', field: 'realiza_caza', codeField: 'caza_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'recolecta_miel', section: 'Miel y artesania', title: 'Recolecta miel', kind: 'boolean', field: 'recolecta_miel', codeField: 'recoleccion_miel_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'realiza_artesania', section: 'Miel y artesania', title: 'Realiza artesania', kind: 'boolean', field: 'realiza_artesania', codeField: 'artesania_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' }
+      { id: 'consume_caza', section: 'Pesca y caza', title: 'Consume caza', kind: 'boolean', field: 'consume_caza', positiveLabel: 'SI' },
+      { id: 'vende_caza', section: 'Pesca y caza', title: 'Vende caza', kind: 'boolean', field: 'vende_caza', positiveLabel: 'SI' },
+      { id: 'recolecta_miel', section: 'Miel y artesanía', title: 'Recolecta miel', kind: 'boolean', field: 'recolecta_miel', codeField: 'recoleccion_miel_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'vende_miel', section: 'Miel y artesanía', title: 'Vende miel', kind: 'boolean', field: 'vende_miel', positiveLabel: 'SI' },
+      { id: 'realiza_artesania', section: 'Miel y artesanía', title: 'Realiza artesanía', kind: 'boolean', field: 'realiza_artesania', codeField: 'artesania_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
+      { id: 'vende_artesania', section: 'Miel y artesanía', title: 'Vende artesanía', kind: 'boolean', field: 'vende_artesania', positiveLabel: 'SI' },
+      { id: 'mujeres_aty_guasu', section: 'Género', title: 'Participan mujeres en Aty Guasu', kind: 'boolean', field: 'mujeres_aty_guasu', positiveLabel: 'SI' },
+      { id: 'mujeres_decisiones_hogar', section: 'Género', title: 'Mujeres participan en decisiones del hogar', kind: 'boolean', field: 'mujeres_decisiones_hogar', positiveLabel: 'SI' },
+      { id: 'tiene_cultivos_agricolas', section: 'Producción', title: 'Tiene cultivos agrícolas', kind: 'boolean', field: 'tiene_cultivos_agricolas', positiveLabel: 'SI' },
+      { id: 'produccion_ganadera', section: 'Producción', title: 'Producción ganadera', kind: 'boolean', field: 'produccion_ganadera', positiveLabel: 'SI' },
+      { id: 'accedio_credito_agropecuario', section: 'Crédito', title: 'Accedió a crédito agropecuario', kind: 'boolean', field: 'accedio_credito_agropecuario', positiveLabel: 'SI' }
     ];
   }
 

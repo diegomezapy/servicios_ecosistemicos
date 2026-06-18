@@ -644,3 +644,38 @@ El setup escribia catalogos y, sobre todo, los 392 campos del instrumento `2026-
 - `npx clasp version "Servicios Ecosistemicos setup batch 2026-03"`: version GAS `16`.
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 16`: deployment estable actualizado a `@16`.
 - Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T21:16:17-03:00`.
+
+## 2026-06-17 - Microdatos 2025 completos y dashboard ampliado
+
+### Objetivo
+
+Responder al reclamo de que aun habia incoherencias visibles en el cuestionario y que la app no cargaba los microdatos completos de la version 2025. Se pidio un visor de microdatos anteriores y un tablero que compare mas de un campo o variable entre 2025 y 2026.
+
+### Cambios funcionales
+
+- App version `0.3.1`.
+- Cache-busting actualizado a `20260617c`.
+- Se limpio el generador del instrumento para corregir etiquetas heredadas del Excel como `Consume "Pesca"`, `Cantidad (kg/l) "Caza"`, `Lugar de recorrido de de de...`, `Artesania`, `Antiguedad`, `Esribir`, `Adoble` y variantes similares.
+- `instrument-schema.js` y `gas/InstrumentGenerated.gs` se regeneraron: 392 campos, 430 columnas operativas cubiertas, 0 faltantes y 0 labels con las incoherencias auditadas.
+- Se agrego la accion GAS `listReferenceMicrodata`.
+- `gas/Data.gs` lee `ENCUESTA_GENERAL_2025_RAW` como fuente principal de microdatos 2025 completos.
+- La vista `Registros` agrega `Microdatos 2025 completos`: buscador, tabla de columnas clave y detalle completo de respuestas no vacias por ficha.
+- El dashboard ahora compara una matriz ampliada de variables: alimentos, coccion, medicina, conectividad, electrodomesticos, vivienda, materiales, saneamiento, agua del hogar, agua para beber, fuentes naturales, madera, recursos, pesca, caza, miel, artesania, genero, cultivos, ganaderia y credito.
+- Los microdatos 2025 no se versionan como asset publico; se consultan via GAS con sesion valida.
+- Nuevo service worker versionado `service-worker-20260617c.js`.
+
+### Validaciones
+
+- `python scripts\generate_instrument_from_excel.py`: OK, 430 columnas cubiertas y 0 faltantes.
+- Validacion estructural Node del instrumento: `version 2026-03`, 392 campos, 14 secciones, 0 `select`, 0 labels con incoherencias auditadas (`de de`, `bano`, `desague`, `senal`, `coccion`, `obtencion`, `produccion`, `credito`, `genero`, `Artesania`, `Adoble`, `Esribir`).
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `git diff --check`: OK.
+- Verificacion publica de hoja online `ENCUESTA_GENERAL_2025_RAW` via gviz: 433 columnas y 86 filas historicas.
+
+### Deployment
+
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos coherencia cuestionario microdatos 2025 0.3.1"`: version GAS `18`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 18`: deployment estable actualizado a `@18`.
+- Healthcheck `/exec`: `appVersion 0.3.1`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T21:53:16-03:00`.

@@ -19,6 +19,7 @@ function doPost(e) {
     else if (action === 'getBootstrap') result = getBootstrapSe_(payload);
     else if (action === 'saveSurvey') result = saveSurveySe_(payload);
     else if (action === 'listSurveys') result = listSurveysSe_(payload);
+    else if (action === 'listReferenceMicrodata') result = listReferenceMicrodataSe_(payload);
     else if (action === 'getDashboard') result = getDashboardSe_(payload);
     else if (action === 'listUsers') result = listUsersSe_(payload);
     else if (action === 'saveUser') result = saveUserSe_(payload);

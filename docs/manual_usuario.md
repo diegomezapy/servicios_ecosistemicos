@@ -38,9 +38,11 @@ Para enviar pendientes:
 
 En `Registros` se ven dos bloques: `Edicion 2026`, con fichas nuevas sincronizadas desde `REGISTROS`, y `Linea base 2025`, con los registros historicos cargados en `REFERENCIA_2025`.
 
+El bloque `Microdatos 2025 completos` permite cargar la hoja historica completa desde el backend. Use el buscador para ubicar una ficha y el boton `Ver` para abrir todas las respuestas no vacias de esa ficha.
+
 Si la planilla operativa aun no tiene fichas sincronizadas, `Dashboard` muestra la linea base 2025 y `0` para la edicion 2026. A medida que se carguen fichas nuevas, el tablero suma 2026 y permite comparar por comunidad contra 2025.
 
-El tablero tambien muestra una matriz por dimensiones: alimentos, vivienda, agua, madera, pesca, caza, miel y artesania. Esa matriz sirve para ver cambios futuros en porcentajes y distribuciones, no solo cantidad de fichas.
+El tablero tambien muestra una matriz por dimensiones ampliada: alimentos, coccion, medicina, conectividad, vivienda, agua, madera, recursos, pesca, caza, miel, artesania, genero, cultivos, ganaderia y credito. Esa matriz sirve para comparar variables 2025/2026, no solo cantidad de fichas.
 
 En `Mapa` se ve el mapa base real con las comunidades del relevamiento anterior. Si el telefono no puede cargar OpenStreetMap, la app muestra una referencia esquematica local.
 

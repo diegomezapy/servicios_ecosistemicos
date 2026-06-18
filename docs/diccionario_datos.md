@@ -63,6 +63,17 @@ Resumen territorial estatico usado por la vista `Mapa`. No contiene fichas indiv
 | `gisNombre` | Nombre de referencia usado para encontrar el poligono o localidad en GIS. |
 | `coordinates` | Punto WGS84 `[longitud, latitud]` del centroide GIS. |
 
+## ENCUESTA_GENERAL_2025_RAW
+
+Hoja historica completa usada desde `0.3.1` como fuente principal del visor de microdatos 2025 y de las dimensiones comparables del dashboard. La app la consulta mediante GAS con sesion valida; no se publica como archivo estatico.
+
+| Elemento | Descripcion |
+| --- | --- |
+| `columns` | Encabezados originales normalizados para visualizacion. |
+| `rows` | Filas historicas 2025 con valores completos. |
+| `values` | Arreglo de respuestas por columna, usado por el visor de detalle. |
+| Campos comparables | Mapeo interno desde columnas raw 2025 hacia nombres 2026 para dashboard. |
+
 ## Secciones del instrumento 2026-03
 
 - 1. Identificacion de la ficha.

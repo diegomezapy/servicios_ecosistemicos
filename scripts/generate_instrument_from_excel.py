@@ -35,10 +35,12 @@ def compact(value: str) -> str:
     value = re.sub(r"\s+", " ", text(value).replace("\n", " | ")).strip()
     fixes = {
         "Producion": "Producción",
+        "Produccion": "Producción",
         "Donacion": "Donación",
         "Fogon": "Fogón",
         "Parentezco": "Parentesco",
         "Antiguedad": "Antigüedad",
+        "Artesania": "Artesanía",
         "Adoble": "Adobe",
         "Cédito": "Crédito",
         "lavivienda": "la vivienda",
@@ -55,9 +57,26 @@ def compact(value: str) -> str:
         "Foisa": "Fosa",
         "organizacion": "organización",
         "si ": "sí ",
+        "artesania_especies": "Artesanía - especies",
+        "fuente de credito": "fuente de crédito",
     }
     for src, dst in fixes.items():
         value = value.replace(src, dst)
+    value = re.sub(r'Consume\s+"([^"]+)"', lambda m: "Consume " + compact(m.group(1)).lower(), value)
+    value = re.sub(r'Vende\s+"([^"]+)"', lambda m: "Vende " + compact(m.group(1)).lower(), value)
+    value = re.sub(r'Frecuencia\s+"([^"]+)"', lambda m: "Frecuencia de " + compact(m.group(1)).lower(), value)
+    value = re.sub(r'Cantidad\s*\(kg/l\)\s*"([^"]+)"', lambda m: "Cantidad de " + compact(m.group(1)).lower() + " (kg/l)", value)
+    value = re.sub(r'Distancia a la redonda, zona de recorrido\.\s*"([^"]+)"', lambda m: "Distancia a la redonda de " + compact(m.group(1)).lower(), value)
+    value = re.sub(r'Lugar de recorrido(?:\s+de){0,4}\s*"?([^"]+)"?', lambda m: "Lugar de recorrido de " + compact(m.group(1)).lower(), value)
+    value = re.sub(r'Nombre de la estancia \((?:si|sí) aplica\)\s*"?([^"]*)"?', lambda m: "Nombre de la estancia" + (" - " + compact(m.group(1)).lower() if compact(m.group(1)) else ""), value)
+    value = re.sub(r'Zona de actividad \(ejemplo zona noroeste\)\s*"?([^"]*)"?', lambda m: "Zona de actividad" + (" - " + compact(m.group(1)).lower() if compact(m.group(1)) else ""), value)
+    value = re.sub(r'Observaciones y detalles sobre la actividad de\s+', "Observaciones de ", value)
+    value = re.sub(r'Cuánto tiempo dedica en cada ocasión\s+"([^"]+)"', lambda m: "Tiempo dedicado a " + compact(m.group(1)).lower(), value)
+    value = re.sub(r'Tiempo que dedica en cada ocasión a la\s+', "Tiempo dedicado a ", value)
+    value = value.replace('Recolección de Artesanía', 'Artesanía')
+    value = value.replace('Recolección de alimentos alimentos', 'Recolección de alimentos')
+    value = re.sub(r'\bde\s+(?:de\s+)+', 'de ', value)
+    value = value.replace('  ', ' ')
     return value.strip()
 
 

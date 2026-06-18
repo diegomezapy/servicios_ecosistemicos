@@ -4159,7 +4159,7 @@
         },
         {
           "name": "excel_135_consume_pesca",
-          "label": "Consume \"Pesca\"",
+          "label": "Consume pesca",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4171,8 +4171,8 @@
           "number": "8.6.1"
         },
         {
-          "name": "excel_136_cantidad_kg_l_pesca",
-          "label": "Cantidad (kg/l) \"Pesca\"",
+          "name": "excel_136_cantidad_de_pesca_kg_l",
+          "label": "Cantidad de pesca (kg/l)",
           "type": "number",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4196,7 +4196,7 @@
         },
         {
           "name": "excel_138_vende_pesca",
-          "label": "Vende \"Pesca\"",
+          "label": "Vende pesca",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4208,8 +4208,8 @@
           "number": "8.6.4"
         },
         {
-          "name": "excel_139_frecuencia_pesca",
-          "label": "Frecuencia \"Pesca\"",
+          "name": "excel_139_frecuencia_de_pesca",
+          "label": "Frecuencia de pesca",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4221,8 +4221,8 @@
           "number": "8.6.5"
         },
         {
-          "name": "excel_140_distancia_a_la_redonda_zona_de_recorrido_pes",
-          "label": "Distancia a la redonda, zona de recorrido. \"Pesca\"",
+          "name": "excel_140_distancia_a_la_redonda_de_pesca",
+          "label": "Distancia a la redonda de pesca",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4234,8 +4234,8 @@
           "number": "8.6.6"
         },
         {
-          "name": "excel_141_tiempo_que_dedica_en_cada_ocasion_a_la_pesca",
-          "label": "Tiempo que dedica en cada ocasión a la pesca",
+          "name": "excel_141_tiempo_dedicado_a_pesca",
+          "label": "Tiempo dedicado a pesca",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4247,8 +4247,8 @@
           "number": "8.6.7"
         },
         {
-          "name": "excel_142_lugar_de_recorrido_pesca",
-          "label": "Lugar de recorrido \"Pesca\"",
+          "name": "excel_142_lugar_de_recorrido_de_pesca",
+          "label": "Lugar de recorrido de pesca",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4260,8 +4260,8 @@
           "number": "8.6.8"
         },
         {
-          "name": "excel_143_nombre_de_la_estancia_si_aplica_pesca",
-          "label": "Nombre de la estancia (sí aplica) \"Pesca\"",
+          "name": "excel_143_nombre_de_la_estancia_pesca",
+          "label": "Nombre de la estancia - pesca",
           "type": "text",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4272,8 +4272,8 @@
           "number": "8.6.9"
         },
         {
-          "name": "excel_144_zona_de_actividad_ejemplo_zona_noroeste_pesc",
-          "label": "Zona de actividad (ejemplo zona noroeste) \"Pesca\"",
+          "name": "excel_144_zona_de_actividad_pesca",
+          "label": "Zona de actividad - pesca",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4296,8 +4296,8 @@
           "number": "8.6.11"
         },
         {
-          "name": "excel_146_observaciones_y_detalles_sobre_la_actividad_",
-          "label": "Observaciones y detalles sobre la actividad de pesca",
+          "name": "excel_146_observaciones_de_pesca",
+          "label": "Observaciones de pesca",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4309,7 +4309,7 @@
         },
         {
           "name": "excel_148_consume_caza",
-          "label": "Consume \"Caza\"",
+          "label": "Consume caza",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4321,8 +4321,8 @@
           "number": "8.6.13"
         },
         {
-          "name": "excel_149_cantidad_kg_l_caza",
-          "label": "Cantidad (kg/l) \"Caza\"",
+          "name": "excel_149_cantidad_de_caza_kg_l",
+          "label": "Cantidad de caza (kg/l)",
           "type": "number",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4347,7 +4347,7 @@
         },
         {
           "name": "excel_151_vende_caza",
-          "label": "Vende \"Caza\"",
+          "label": "Vende caza",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4359,8 +4359,8 @@
           "number": "8.6.16"
         },
         {
-          "name": "excel_152_distancia_a_la_redonda_zona_de_recorrido_caz",
-          "label": "Distancia a la redonda, zona de recorrido. \"Caza\"",
+          "name": "excel_152_distancia_a_la_redonda_de_caza",
+          "label": "Distancia a la redonda de caza",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4372,8 +4372,8 @@
           "number": "8.6.17"
         },
         {
-          "name": "excel_153_frecuencia_caza",
-          "label": "Frecuencia \"Caza\"",
+          "name": "excel_153_frecuencia_de_caza",
+          "label": "Frecuencia de caza",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4385,8 +4385,8 @@
           "number": "8.6.18"
         },
         {
-          "name": "excel_154_tiempo_que_dedica_en_cada_ocasion_a_la_caza",
-          "label": "Tiempo que dedica en cada ocasión a la caza",
+          "name": "excel_154_tiempo_dedicado_a_caza",
+          "label": "Tiempo dedicado a caza",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4398,8 +4398,8 @@
           "number": "8.6.19"
         },
         {
-          "name": "excel_155_lugar_de_recorrido_caza",
-          "label": "Lugar de recorrido\"Caza\"",
+          "name": "excel_155_lugar_de_recorrido_de_caza",
+          "label": "Lugar de recorrido de caza",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4411,8 +4411,8 @@
           "number": "8.6.20"
         },
         {
-          "name": "excel_156_nombre_de_la_estancia_si_aplica_caza",
-          "label": "Nombre de la estancia (sí aplica)\"Caza\"",
+          "name": "excel_156_nombre_de_la_estancia_caza",
+          "label": "Nombre de la estancia - caza",
           "type": "text",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4423,8 +4423,8 @@
           "number": "8.6.21"
         },
         {
-          "name": "excel_157_zona_de_actividad_ejemplo_zona_noroeste_caza",
-          "label": "Zona de actividad (ejemplo zona noroeste)\"Caza\"",
+          "name": "excel_157_zona_de_actividad_caza",
+          "label": "Zona de actividad - caza",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4447,8 +4447,8 @@
           "number": "8.6.23"
         },
         {
-          "name": "excel_159_observaciones_y_detalles_sobre_la_actividad_",
-          "label": "Observaciones y detalles sobre la actividad de Caza",
+          "name": "excel_159_observaciones_de_caza",
+          "label": "Observaciones de Caza",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4460,7 +4460,7 @@
         },
         {
           "name": "excel_161_consume_recoleccion_de_alimentos",
-          "label": "Consume \"Recolección de alimentos\"",
+          "label": "Consume recolección de alimentos",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4472,8 +4472,8 @@
           "number": "8.6.25"
         },
         {
-          "name": "excel_162_cantidad_kg_l_recoleccion_de_alimentos",
-          "label": "Cantidad (kg/l) \"Recolección de alimentos\"",
+          "name": "excel_162_cantidad_de_recoleccion_de_alimentos_kg_l",
+          "label": "Cantidad de recolección de alimentos (kg/l)",
           "type": "number",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4498,7 +4498,7 @@
         },
         {
           "name": "excel_164_vende_recoleccion_de_alimentos",
-          "label": "Vende \"Recolección de alimentos\"",
+          "label": "Vende recolección de alimentos",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4510,8 +4510,8 @@
           "number": "8.6.28"
         },
         {
-          "name": "excel_165_frecuencia_recoleccion_de_alimentos",
-          "label": "Frecuencia \"Recolección de alimentos\"",
+          "name": "excel_165_frecuencia_de_recoleccion_de_alimentos",
+          "label": "Frecuencia de recolección de alimentos",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4523,8 +4523,8 @@
           "number": "8.6.29"
         },
         {
-          "name": "excel_166_distancia_a_la_redonda_zona_de_recorrido_rec",
-          "label": "Distancia a la redonda, zona de recorrido. \"Recolección de alimentos\"",
+          "name": "excel_166_distancia_a_la_redonda_de_recoleccion_de_ali",
+          "label": "Distancia a la redonda de recolección de alimentos",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4536,8 +4536,8 @@
           "number": "8.6.30"
         },
         {
-          "name": "excel_167_tiempo_que_dedica_en_cada_ocasion_a_la_recol",
-          "label": "Tiempo que dedica en cada ocasión a la Recolección de alimentos",
+          "name": "excel_167_tiempo_dedicado_a_recoleccion_de_alimentos",
+          "label": "Tiempo dedicado a Recolección de alimentos",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4549,8 +4549,8 @@
           "number": "8.6.31"
         },
         {
-          "name": "excel_168_lugar_de_recorrido_recoleccion_de_alimentos",
-          "label": "Lugar de recorrido \"Recolección de alimentos\"",
+          "name": "excel_168_lugar_de_recorrido_de_recoleccion_de_aliment",
+          "label": "Lugar de recorrido de recolección de alimentos",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4562,8 +4562,8 @@
           "number": "8.6.32"
         },
         {
-          "name": "excel_169_nombre_de_la_estancia_si_aplica_recoleccion_",
-          "label": "Nombre de la estancia (sí aplica) \"Recolección de alimentos\"",
+          "name": "excel_169_nombre_de_la_estancia_recoleccion_de_aliment",
+          "label": "Nombre de la estancia - recolección de alimentos",
           "type": "text",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4574,8 +4574,8 @@
           "number": "8.6.33"
         },
         {
-          "name": "excel_170_zona_de_actividad_ejemplo_zona_noroeste_reco",
-          "label": "Zona de actividad (ejemplo zona noroeste) \"Recolección de alimentos\"",
+          "name": "excel_170_zona_de_actividad_recoleccion_de_alimentos",
+          "label": "Zona de actividad - recolección de alimentos",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4598,8 +4598,8 @@
           "number": "8.6.35"
         },
         {
-          "name": "excel_172_observaciones_y_detalles_sobre_la_actividad_",
-          "label": "Observaciones y detalles sobre la actividad de Recolección de alimentos",
+          "name": "excel_172_observaciones_de_recoleccion_de_alimentos",
+          "label": "Observaciones de Recolección de alimentos",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4611,7 +4611,7 @@
         },
         {
           "name": "excel_174_consume_artesania",
-          "label": "Consume \"Artesania\"",
+          "label": "Consume artesanía",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4623,8 +4623,8 @@
           "number": "8.6.37"
         },
         {
-          "name": "excel_175_cantidad_kg_l_artesania",
-          "label": "Cantidad (kg/l) \"Artesania\"",
+          "name": "excel_175_cantidad_de_artesania_kg_l",
+          "label": "Cantidad de artesanía (kg/l)",
           "type": "number",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4636,7 +4636,7 @@
         },
         {
           "name": "excel_176_vende_artesania",
-          "label": "Vende \"Artesania\"",
+          "label": "Vende artesanía",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4648,8 +4648,8 @@
           "number": "8.6.39"
         },
         {
-          "name": "excel_177_frecuencia_artesania",
-          "label": "Frecuencia \"Artesania\"",
+          "name": "excel_177_frecuencia_de_artesania",
+          "label": "Frecuencia de artesanía",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4661,8 +4661,8 @@
           "number": "8.6.40"
         },
         {
-          "name": "excel_178_distancia_a_la_redonda_zona_de_recorrido_art",
-          "label": "Distancia a la redonda, zona de recorrido. \"Artesania\"",
+          "name": "excel_178_distancia_a_la_redonda_de_artesania",
+          "label": "Distancia a la redonda de artesanía",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4674,8 +4674,8 @@
           "number": "8.6.41"
         },
         {
-          "name": "excel_179_cuanto_tiempo_dedica_en_cada_ocasion_artesan",
-          "label": "Cuánto tiempo dedica en cada ocasión \"Artesania\"",
+          "name": "excel_179_tiempo_dedicado_a_artesania",
+          "label": "Tiempo dedicado a artesanía",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4687,8 +4687,8 @@
           "number": "8.6.42"
         },
         {
-          "name": "excel_180_lugar_de_recorrido_artesania",
-          "label": "Lugar de recorrido \"Artesania\"",
+          "name": "excel_180_lugar_de_recorrido_de_artesania",
+          "label": "Lugar de recorrido de artesanía",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4700,8 +4700,8 @@
           "number": "8.6.43"
         },
         {
-          "name": "excel_181_nombre_de_la_estancia_si_aplica_artesania",
-          "label": "Nombre de la estancia (sí aplica) \"Artesania\"",
+          "name": "excel_181_nombre_de_la_estancia_artesania",
+          "label": "Nombre de la estancia - artesanía",
           "type": "text",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4712,8 +4712,8 @@
           "number": "8.6.44"
         },
         {
-          "name": "excel_182_zona_de_actividad_ejemplo_zona_noroeste_arte",
-          "label": "Zona de actividad (ejemplo zona noroeste) \"Artesania\"",
+          "name": "excel_182_zona_de_actividad_artesania",
+          "label": "Zona de actividad - artesanía",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4725,7 +4725,7 @@
         },
         {
           "name": "excel_183_cantidad_de_dias_que_le_lleva_realizar_la_ac",
-          "label": "Cantidad de días que le lleva realizar la actividad de Recolección de Artesania",
+          "label": "Cantidad de días que le lleva realizar la actividad de Artesanía",
           "type": "number",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4736,8 +4736,8 @@
           "number": "8.6.46"
         },
         {
-          "name": "excel_184_observaciones_y_detalles_sobre_la_actividad_",
-          "label": "Observaciones y detalles sobre la actividad de Artesania",
+          "name": "excel_184_observaciones_de_artesania",
+          "label": "Observaciones de Artesanía",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4749,7 +4749,7 @@
         },
         {
           "name": "excel_186_consume_recoleccion_de_miel",
-          "label": "Consume \"Recolección de miel\"",
+          "label": "Consume recolección de miel",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4761,8 +4761,8 @@
           "number": "8.6.48"
         },
         {
-          "name": "excel_187_cantidad_kg_l_recoleccion_de_miel",
-          "label": "Cantidad (kg/l) \"Recolección de miel\"",
+          "name": "excel_187_cantidad_de_recoleccion_de_miel_kg_l",
+          "label": "Cantidad de recolección de miel (kg/l)",
           "type": "number",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4787,7 +4787,7 @@
         },
         {
           "name": "excel_189_vende_recoleccion_de_miel",
-          "label": "Vende \"Recolección de miel\"",
+          "label": "Vende recolección de miel",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4799,8 +4799,8 @@
           "number": "8.6.51"
         },
         {
-          "name": "excel_190_frecuencia_recoleccion_de_miel",
-          "label": "Frecuencia \"Recolección de miel\"",
+          "name": "excel_190_frecuencia_de_recoleccion_de_miel",
+          "label": "Frecuencia de recolección de miel",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4812,8 +4812,8 @@
           "number": "8.6.52"
         },
         {
-          "name": "excel_191_distancia_a_la_redonda_zona_de_recorrido_rec",
-          "label": "Distancia a la redonda, zona de recorrido. \"Recolección de miel\"",
+          "name": "excel_191_distancia_a_la_redonda_de_recoleccion_de_mie",
+          "label": "Distancia a la redonda de recolección de miel",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4825,8 +4825,8 @@
           "number": "8.6.53"
         },
         {
-          "name": "excel_192_cuanto_tiempo_dedica_en_cada_ocasion_recolec",
-          "label": "Cuánto tiempo dedica en cada ocasión \"Recolección de miel\"",
+          "name": "excel_192_tiempo_dedicado_a_recoleccion_de_miel",
+          "label": "Tiempo dedicado a recolección de miel",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4838,8 +4838,8 @@
           "number": "8.6.54"
         },
         {
-          "name": "excel_193_lugar_de_recorrido_recoleccion_de_miel",
-          "label": "Lugar de recorrido \"Recolección de miel\"",
+          "name": "excel_193_lugar_de_recorrido_de_recoleccion_de_miel",
+          "label": "Lugar de recorrido de recolección de miel",
           "type": "radio",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4851,8 +4851,8 @@
           "number": "8.6.55"
         },
         {
-          "name": "excel_194_nombre_de_la_estancia_si_aplica_recoleccion_",
-          "label": "Nombre de la estancia (sí aplica) \"Recolección de miel\"",
+          "name": "excel_194_nombre_de_la_estancia_recoleccion_de_miel",
+          "label": "Nombre de la estancia - recolección de miel",
           "type": "text",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4863,8 +4863,8 @@
           "number": "8.6.56"
         },
         {
-          "name": "excel_195_zona_de_actividad_ejemplo_zona_noroeste_reco",
-          "label": "Zona de actividad (ejemplo zona noroeste) \"Recolección de miel\"",
+          "name": "excel_195_zona_de_actividad_recoleccion_de_miel",
+          "label": "Zona de actividad - recolección de miel",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -4887,8 +4887,8 @@
           "number": "8.6.58"
         },
         {
-          "name": "excel_197_observaciones_y_detalles_sobre_la_actividad_",
-          "label": "Observaciones y detalles sobre la actividad de Recolección de miel",
+          "name": "excel_197_observaciones_de_recoleccion_de_miel",
+          "label": "Observaciones de Recolección de miel",
           "type": "textarea",
           "required": false,
           "subsection": "8.1 Actividades de aprovechamiento",
@@ -5160,7 +5160,7 @@
         },
         {
           "name": "excel_216_artesania_especies",
-          "label": "artesania_especies",
+          "label": "Artesanía - especies",
           "type": "textarea",
           "required": false,
           "subsection": "9.1 Género y visitas",
@@ -5522,7 +5522,7 @@
         },
         {
           "name": "excel_246_produccion_obtenida",
-          "label": "Produccion obtenida",
+          "label": "Producción obtenida",
           "type": "number",
           "required": false,
           "subsection": "11.1 Agricultura y asistencia",
@@ -6561,7 +6561,7 @@
           "source_columns": [
             338
           ],
-          "help": "Cantidad de miembros que recibieron fuente de credito",
+          "help": "Cantidad de miembros que recibieron fuente de crédito",
           "number": "13.4.3"
         },
         {
@@ -6573,7 +6573,7 @@
           "source_columns": [
             339
           ],
-          "help": "Cantidad de miembros que recibieron fuente de credito",
+          "help": "Cantidad de miembros que recibieron fuente de crédito",
           "number": "13.4.4"
         },
         {
@@ -6585,7 +6585,7 @@
           "source_columns": [
             340
           ],
-          "help": "Cantidad de miembros que recibieron fuente de credito",
+          "help": "Cantidad de miembros que recibieron fuente de crédito",
           "number": "13.4.5"
         },
         {
@@ -6597,7 +6597,7 @@
           "source_columns": [
             341
           ],
-          "help": "Cantidad de miembros que recibieron fuente de credito",
+          "help": "Cantidad de miembros que recibieron fuente de crédito",
           "number": "13.4.6"
         },
         {
@@ -6609,7 +6609,7 @@
           "source_columns": [
             342
           ],
-          "help": "Cantidad de miembros que recibieron fuente de credito",
+          "help": "Cantidad de miembros que recibieron fuente de crédito",
           "number": "13.4.7"
         },
         {
@@ -6621,7 +6621,7 @@
           "source_columns": [
             343
           ],
-          "help": "Cantidad de miembros que recibieron fuente de credito",
+          "help": "Cantidad de miembros que recibieron fuente de crédito",
           "number": "13.4.8"
         },
         {
@@ -6633,7 +6633,7 @@
           "source_columns": [
             344
           ],
-          "help": "Cantidad de miembros que recibieron fuente de credito",
+          "help": "Cantidad de miembros que recibieron fuente de crédito",
           "number": "13.4.9"
         },
         {

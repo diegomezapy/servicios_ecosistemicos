@@ -137,3 +137,19 @@ Exceeded maximum execution time
 - Validaciones: sintaxis GAS OK, consistencia `SE_SHEETS`/`SE_HEADERS` OK, `git diff --check` OK.
 - Deployment: `npx clasp push -f`, version GAS `16`, deployment estable `@16`.
 - Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`.
+
+## Prompt de microdatos e incoherencias recibido
+
+El usuario indico que el cuestionario estaba mucho mejor pero todavia tenia incoherencias; tambien pidio cargar los datos completos de la version 2025, agregar un visor de microdatos anteriores y ampliar el tablero para comparar mas de un campo o variable entre ambas versiones.
+
+### Correccion aplicada
+
+- App version `0.3.1`, cache-busting `20260617c`.
+- Se corrigio el generador para limpiar etiquetas heredadas del Excel: comillas de actividades, `Lugar de recorrido de de de...`, `Artesania`, `Antiguedad`, `Esribir`, `Adoble`, `Parentezco`, ayudas de credito y variantes.
+- Se regeneraron `instrument-schema.js`, `gas/InstrumentGenerated.gs` y la cobertura del instrumento.
+- Se agrego la accion backend `listReferenceMicrodata`.
+- La app lee `ENCUESTA_GENERAL_2025_RAW` desde GAS con sesion valida; no publica microdatos como asset estatico.
+- `Registros` agrega visor de microdatos 2025 completos con buscador, columnas clave y detalle completo por ficha.
+- El dashboard compara una matriz ampliada de variables entre 2025 y 2026.
+- Validaciones: instrumento 392 campos / 430 columnas / 0 faltantes / 0 select / 0 labels auditados con incoherencias, `npm run check` OK, sintaxis GAS OK.
+- Deployment: version GAS `18`, deployment estable `@18`, `/exec` responde `appVersion 0.3.1`, `instrumentVersion 2026-03`, `status online`.

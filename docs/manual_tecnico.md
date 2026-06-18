@@ -93,9 +93,11 @@ Los campos `fuente_alimentos` y `lugar_obtencion_alimentos` son `ranked_multisel
 
 `map-data.js` no reemplaza a los datos GIS originales. Publica solo tres puntos de referencia para la vista `Mapa`: `Takuarita`, `Vy'a Renda` y `Takuarendyju`, derivados de `Comunidades_Indigenas_Paracel.shp` y del Excel historico.
 
-La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard toma `REGISTROS` como edicion 2026 y `RESUMEN_REFERENCIA_2025`/`REFERENCIA_2025` como linea base para comparar resultados por comunidad.
+La referencia 2025 no se devuelve como filas vivas de `REGISTROS`. El dashboard toma `REGISTROS` como edicion 2026 y `ENCUESTA_GENERAL_2025_RAW` como fuente principal de microdatos comparables. `RESUMEN_REFERENCIA_2025`/`REFERENCIA_2025` quedan como respaldo y resumen historico.
 
-Desde la version `0.1.9`, `gas/Data.gs` tambien devuelve `dashboard.dimensions`. Esta matriz normaliza codigos historicos de `REFERENCIA_2025` y los compara con los campos nuevos de `payload_json` en `REGISTROS`. Las dimensiones iniciales son: fuentes de alimentos, recoleccion de alimentos, tipo de vivienda, fuente de agua del hogar, agua 24 horas, uso de fuentes naturales de agua, uso de madera, pesca, caza, recoleccion de miel y artesania.
+La accion API `listReferenceMicrodata` lee `ENCUESTA_GENERAL_2025_RAW` desde GAS, exige sesion valida y devuelve columnas, filas, paginacion y valores completos para el visor 2025. No se versionan microdatos 2025 en archivos publicos del frontend.
+
+Desde la version `0.3.1`, `gas/Data.gs` devuelve `dashboard.dimensions` usando microdatos raw 2025 cuando la hoja existe. Esta matriz normaliza codigos historicos y los compara con los campos nuevos de `payload_json` en `REGISTROS`, cubriendo alimentos, vivienda, agua, madera, recursos, actividades, genero y produccion.
 
 Desde la version `0.3.0`, la normalizacion de metricas elimina prefijos de codigo como `1:` y acentos antes de comparar distribuciones. Asi el instrumento puede mostrar opciones codificadas como `1: Si`, `1: Si/Realiza` o `1: Casa` sin duplicar categorias frente a la linea base 2025.
 
