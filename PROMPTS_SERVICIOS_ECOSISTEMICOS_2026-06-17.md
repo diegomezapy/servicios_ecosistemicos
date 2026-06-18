@@ -118,3 +118,22 @@ setupServiciosEcosistemicos @ Setup.gs:2
 - Validaciones: sintaxis GAS OK, consistencia `SE_SHEETS`/`SE_HEADERS` OK con 12/12, `git diff --check` OK.
 - Deployment: `npx clasp push -f`, version GAS `15`, deployment estable `@15`.
 - Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`.
+
+## Prompt de timeout setup recibido
+
+El usuario compartio un segundo registro de Apps Script:
+
+```text
+Exceeded maximum execution time
+```
+
+### Correccion aplicada
+
+- Causa: `setupServiciosEcosistemicos()` sembraba catalogos y el instrumento de 392 campos con operaciones individuales de Sheets, lo que podia superar 6 minutos.
+- Se agrego `seAppendObjects_()` para escritura por lote con `setValues`.
+- `seedSeCatalogs_()` ahora inserta pendientes por lote.
+- `seedSeInstrument_()` valida version completa; si hay filas parciales o duplicadas de `2026-03`, las elimina por bloques y reescribe el instrumento completo por lote.
+- El setup ahora devuelve conteos: `catalogos_agregados`, `instrumento_campos_agregados`, `instrumento_campos_esperados`.
+- Validaciones: sintaxis GAS OK, consistencia `SE_SHEETS`/`SE_HEADERS` OK, `git diff --check` OK.
+- Deployment: `npx clasp push -f`, version GAS `16`, deployment estable `@16`.
+- Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`.

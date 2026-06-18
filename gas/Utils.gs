@@ -94,6 +94,31 @@ function seAppendObject_(sheetName, obj, preferredHeaders) {
   return sh.getLastRow();
 }
 
+function seAppendObjects_(sheetName, objects, preferredHeaders) {
+  if (!objects || !objects.length) return 0;
+  var sh = seEnsureHeader_(sheetName, preferredHeaders || []);
+  var map = seHeaderMap_(sh);
+  var missingHeaders = [];
+  objects.forEach(function(obj) {
+    Object.keys(obj).forEach(function(k) {
+      if (!map[k] && missingHeaders.indexOf(k) === -1) missingHeaders.push(k);
+    });
+  });
+  if (missingHeaders.length) {
+    sh.getRange(1, sh.getLastColumn() + 1, 1, missingHeaders.length).setValues([missingHeaders]);
+    map = seHeaderMap_(sh);
+  }
+  var rows = objects.map(function(obj) {
+    var row = new Array(sh.getLastColumn()).fill('');
+    Object.keys(obj).forEach(function(k) {
+      if (map[k]) row[map[k] - 1] = obj[k];
+    });
+    return row;
+  });
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, sh.getLastColumn()).setValues(rows);
+  return rows.length;
+}
+
 function seRows_(sheetName) {
   var sh = seSheet_(sheetName);
   if (sh.getLastRow() < 2) return [];

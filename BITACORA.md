@@ -613,3 +613,34 @@ setupServiciosEcosistemicos @ Setup.gs:2
 - `npx clasp version "Servicios Ecosistemicos fix setup headers 2026-03"`: version GAS `15`.
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 15`: deployment estable actualizado a `@15`.
 - Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T20:48:13-03:00`.
+
+## 2026-06-17 - Fix timeout setup por siembra individual
+
+### Problema reportado
+
+Al volver a ejecutar `setupServiciosEcosistemicos()` desde Apps Script, el proceso llego al limite de 6 minutos:
+
+```text
+Exceeded maximum execution time
+```
+
+### Causa
+
+El setup escribia catalogos y, sobre todo, los 392 campos del instrumento `2026-03` fila por fila con `appendRow`/operaciones unitarias de Sheets. Si el timeout ocurria durante esa etapa, tambien podia quedar una version `2026-03` parcialmente cargada en `INSTRUMENTO`.
+
+### Correccion
+
+- Se agrego `seAppendObjects_()` en `gas/Utils.gs` para escribir multiples objetos en una sola llamada `setValues`.
+- `seedSeCatalogs_()` ahora inserta catalogos faltantes por lote.
+- `seedSeInstrument_()` ahora valida que la version tenga todos los campos esperados; si encuentra una carga parcial o duplicada de `2026-03`, borra esas filas por bloques y reescribe el instrumento completo por lote.
+- `setupServiciosEcosistemicos()` devuelve `catalogos_agregados`, `instrumento_campos_agregados` e `instrumento_campos_esperados`.
+
+### Validaciones y deployment
+
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- Validacion Node de consistencia `SE_SHEETS` vs `SE_HEADERS`: 12 hojas, 12 headers, faltantes `[]`.
+- `git diff --check`: OK.
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos setup batch 2026-03"`: version GAS `16`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 16`: deployment estable actualizado a `@16`.
+- Healthcheck `/exec`: `appVersion 0.3.0`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-06-17T21:16:17-03:00`.

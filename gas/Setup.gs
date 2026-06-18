@@ -3,8 +3,8 @@ function setupServiciosEcosistemicos() {
   seedSeConfig_();
   var tempPassword = Utilities.getUuid().slice(0, 8);
   var userSeed = seedSeUsers_(tempPassword);
-  seedSeCatalogs_();
-  seedSeInstrument_();
+  var catalogSeed = seedSeCatalogs_();
+  var instrumentSeed = seedSeInstrument_();
   seAppendObject_(SE_SHEETS.VERSIONES, {
     fecha_hora: seIso_(),
     version: SE_CONFIG.APP_VERSION,
@@ -15,6 +15,9 @@ function setupServiciosEcosistemicos() {
   return seOk_({
     message: 'Estructura creada/actualizada',
     version: SE_CONFIG.APP_VERSION,
+    catalogos_agregados: catalogSeed.added,
+    instrumento_campos_agregados: instrumentSeed.added,
+    instrumento_campos_esperados: instrumentSeed.expected,
     usuarios_creados: userSeed.created,
     password_temporal_si_creo_usuarios: userSeed.created.length ? tempPassword : ''
   });
@@ -144,16 +147,15 @@ function seedSeCatalogs_() {
   ['Pozo común', 'Pozo en el terreno propio', 'Arroyo', 'Río', 'Captación de lluvia', 'Naciente', 'Tajamar', 'Otros'].forEach(function(v, i) { add('fuente_agua_natural', v, v, i + 1); });
   ['Beber', 'Cocinar', 'Higiene personal', 'Lavado de ropa', 'Animales', 'Riego o chacra', 'Construcción', 'Otros'].forEach(function(v, i) { add('uso_agua_natural', v, v, i + 1); });
   ['Fogón', 'Leña al ras del suelo', 'Leña con trípode', 'Carbón', 'Gas', 'Electricidad', 'Otros'].forEach(function(v, i) { add('metodo_coccion', v, v, i + 1); });
+  var pending = [];
   items.forEach(function(item) {
     var key = [item.catalogo, item.valor].join('|');
-    if (!existing[key]) seAppendObject_(SE_SHEETS.CATALOGOS, item, SE_HEADERS.CATALOGOS);
+    if (!existing[key]) pending.push(item);
   });
+  return { added: seAppendObjects_(SE_SHEETS.CATALOGOS, pending, SE_HEADERS.CATALOGOS) };
 }
 
 function seedSeInstrument_() {
-  var rows = seRows_(SE_SHEETS.INSTRUMENTO);
-  var hasVersion = rows.some(function(r) { return String(r.version) === SE_CONFIG.INSTRUMENT_VERSION; });
-  if (hasVersion) return;
   var fields = (typeof SE_GENERATED_INSTRUMENT_FIELDS !== 'undefined' && SE_GENERATED_INSTRUMENT_VERSION === SE_CONFIG.INSTRUMENT_VERSION) ? SE_GENERATED_INSTRUMENT_FIELDS : [
     ['Identificacion', 'fecha_relevamiento', 'Fecha del relevamiento', 'date', 'SI', '', 1],
     ['Identificacion', 'encuestador', 'Persona encuestadora', 'text', 'SI', '', 2],
@@ -189,8 +191,17 @@ function seedSeInstrument_() {
     ['Miel y artesania', 'recolecta_miel', 'Recolecta miel', 'radio', 'NO', 'si_no', 32],
     ['Cierre', 'observaciones_generales', 'Observaciones generales', 'textarea', 'NO', '', 33]
   ];
-  fields.forEach(function(f) {
-    seAppendObject_(SE_SHEETS.INSTRUMENTO, {
+  var rows = seRows_(SE_SHEETS.INSTRUMENTO);
+  var versionRows = rows.filter(function(r) { return String(r.version) === SE_CONFIG.INSTRUMENT_VERSION; });
+  var existingFields = {};
+  versionRows.forEach(function(r) { existingFields[String(r.campo || '')] = true; });
+  var complete = versionRows.length === fields.length && fields.every(function(f) { return existingFields[String(f[1])]; });
+  if (complete) return { added: 0, expected: fields.length };
+  if (versionRows.length) {
+    seDeleteRowsByNumbers_(SE_SHEETS.INSTRUMENTO, versionRows.map(function(r) { return r._row; }));
+  }
+  var objects = fields.map(function(f) {
+    return {
       version: SE_CONFIG.INSTRUMENT_VERSION,
       seccion: f[0],
       campo: f[1],
@@ -200,6 +211,25 @@ function seedSeInstrument_() {
       catalogo: f[5],
       orden: f[6],
       activo: 'SI'
-    }, SE_HEADERS.INSTRUMENTO);
+    };
   });
+  return { added: seAppendObjects_(SE_SHEETS.INSTRUMENTO, objects, SE_HEADERS.INSTRUMENTO), expected: fields.length };
+}
+
+function seDeleteRowsByNumbers_(sheetName, rowNumbers) {
+  if (!rowNumbers || !rowNumbers.length) return;
+  var sh = seSheet_(sheetName);
+  var rows = rowNumbers.slice().sort(function(a, b) { return b - a; });
+  var start = rows[0];
+  var count = 1;
+  for (var i = 1; i < rows.length; i++) {
+    if (rows[i] === start - count) {
+      count++;
+    } else {
+      sh.deleteRows(start - count + 1, count);
+      start = rows[i];
+      count = 1;
+    }
+  }
+  sh.deleteRows(start - count + 1, count);
 }
