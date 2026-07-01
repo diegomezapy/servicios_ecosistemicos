@@ -762,4 +762,8 @@ El usuario solicito dos correcciones visibles en `https://monitorimpactosocial.g
 
 ### Pendiente operativo
 
-- Hacer commit/push y verificar GitHub Pages con `?appv=20260701a`.
+- Commit local funcional creado: `ede857fb5af1fcb1d8ab21044ac09e130470b7da` (`Agregar control ON OFF de preguntas`).
+- Push a GitHub bloqueado por credenciales HTTPS: `fatal: could not read Username for 'https://github.com': terminal prompts disabled`.
+- SSH no disponible: solo existe `known_hosts` y `git@github.com` devuelve `Permission denied (publickey)`.
+- El conector GitHub no tiene acceso al repo `monitorimpactosocial/servicios_ecosistemicos` (`404`), por lo que no pudo publicar el commit por API.
+- Verificar GitHub Pages con `?appv=20260701a` despues de autorizar credenciales GitHub y ejecutar `git push origin main`.

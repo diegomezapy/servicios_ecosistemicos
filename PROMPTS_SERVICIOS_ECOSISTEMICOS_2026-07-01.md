@@ -39,4 +39,7 @@ AGREGAR BOTON ON/OFF A CADA PREGUNTA DEL CUESTIONARIO, DE MODO QUE SI UNO ESTA E
 
 ## Pendiente de esta secuencia
 
-- Commit/push y verificacion publica final en GitHub Pages con `?appv=20260701a`.
+- Commit local funcional: `ede857fb5af1fcb1d8ab21044ac09e130470b7da` (`Agregar control ON OFF de preguntas`).
+- Push a GitHub bloqueado por credenciales HTTPS no interactivas: Git no pudo leer usuario para `https://github.com`.
+- SSH no disponible para este repo y el conector GitHub devolvio `404` sobre `monitorimpactosocial/servicios_ecosistemicos`.
+- Verificacion publica final en GitHub Pages queda pendiente hasta autorizar credenciales y empujar `main`.
