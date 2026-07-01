@@ -14,6 +14,7 @@
     referenceRecords: 'se_reference_records_v1',
     referenceMicrodata: 'se_reference_microdata_v1',
     dashboard: 'se_dashboard_v1',
+    fieldStatus: 'se_field_status_v1',
     lastSync: 'se_last_sync_v1'
   };
 
@@ -47,6 +48,7 @@
     referenceMicrodataSearch: '',
     selectedReferenceRow: null,
     dashboard: loadJson(STORE.dashboard, null),
+    fieldStatus: loadJson(STORE.fieldStatus, {}),
     pending: loadJson(STORE.pending, []),
     photos: {},
     photoTasks: {},
@@ -107,7 +109,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260618a.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260701a.js').catch(function () {});
     }
   }
 
@@ -189,6 +191,11 @@
     try {
       var data = await api({ action: 'getBootstrap', token: state.token });
       if (data.catalogs) state.catalogs = mergeCatalogs(INSTRUMENT.catalogs || {}, data.catalogs);
+      if (data.fieldStatus) {
+        state.fieldStatus = normalizeFieldStatus(data.fieldStatus);
+        localStorage.setItem(STORE.fieldStatus, JSON.stringify(state.fieldStatus));
+        state.formRendered = false;
+      }
       if (data.recent) {
         state.records = data.recent;
         localStorage.setItem(STORE.records, JSON.stringify(state.records));
@@ -362,11 +369,12 @@
     });
 
     form.innerHTML = INSTRUMENT.sections.map(function (section, idx) {
+      var fields = fieldsForSection(section);
       return '<details class="form-section section-tone-' + (idx % 6) + '" id="section-' + esc(section.id) + '" ' + (idx === 0 ? 'open' : '') + '>' +
-        '<summary><div class="section-summary"><span class="section-icon">' + icon(sectionIcon(section.id)) + '</span><div><h3>' + esc(section.title) + '</h3><p class="muted">' + esc(section.description || '') + '</p></div></div><span class="field-count">' + section.fields.length + ' campos</span></summary>' +
-        '<div class="section-body"><div class="field-grid">' +
+        '<summary><div class="section-summary"><span class="section-icon">' + icon(sectionIcon(section.id)) + '</span><div><h3>' + esc(section.title) + '</h3><p class="muted">' + esc(section.description || '') + '</p></div></div><span class="field-count">' + fields.length + ' campos</span></summary>' +
+        '<div class="section-body">' + sectionExtraHtml(section) + '<div class="field-grid">' +
           renderSectionFields(section) +
-        '</div>' + sectionExtraHtml(section) + '</div>' +
+        '</div></div>' +
       '</details>';
     }).join('') +
     '<div class="form-actions">' +
@@ -400,6 +408,11 @@
       autosaveDraft();
     });
     form.addEventListener('click', function (ev) {
+      var toggle = ev.target.closest('[data-field-toggle]');
+      if (toggle) {
+        toggleFieldStatus(toggle.getAttribute('data-field-toggle'), toggle.getAttribute('aria-pressed') !== 'true');
+        return;
+      }
       var clear = ev.target.closest('[data-photo-clear]');
       if (!clear) return;
       clearPhotoField(clear.getAttribute('data-photo-clear'));
@@ -422,7 +435,11 @@
 
   function renderSectionFields(section) {
     var currentSubsection = '';
-    return (section.fields || []).map(function (field) {
+    var fields = fieldsForSection(section);
+    if (!fields.length) {
+      return '<div class="empty-section-message">No hay preguntas activas en esta seccion.</div>';
+    }
+    return fields.map(function (field) {
       var heading = '';
       if (field.subsection && field.subsection !== currentSubsection) {
         currentSubsection = field.subsection;
@@ -438,60 +455,73 @@
   }
 
   function renderField(field) {
+    var inactive = !fieldIsActive(field);
     var visibleAttrs = '';
     var rules = fieldVisibilityRules(field);
     if (rules.length) {
       visibleAttrs = ' data-show-rules="' + esc(JSON.stringify(rules)) + '"';
     }
     var full = field.type === 'textarea' || field.type === 'multiselect' || field.type === 'ranked_multiselect' || field.type === 'radio' || field.type === 'photo';
-    return '<div class="field ' + (full ? 'full' : '') + '" data-field-wrap="' + esc(field.name) + '"' + visibleAttrs + '>' +
-      '<label class="' + (field.required ? 'required' : '') + '" for="field-' + esc(field.name) + '">' +
-        (field.number ? '<span class="question-number">' + esc(field.number) + '</span>' : '') +
-        '<span>' + esc(field.label) + '</span>' + fieldInfoHtml(field) +
-      '</label>' +
-      fieldControl(field) +
+    return '<div class="field ' + (full ? 'full ' : '') + (inactive ? 'inactive-field' : '') + '" data-field-wrap="' + esc(field.name) + '"' + visibleAttrs + '>' +
+      '<div class="field-head">' +
+        '<label class="' + (field.required && !inactive ? 'required' : '') + '" for="field-' + esc(field.name) + '">' +
+          (field.number ? '<span class="question-number">' + esc(field.number) + '</span>' : '') +
+          '<span>' + esc(field.label) + '</span>' + fieldInfoHtml(field) +
+        '</label>' +
+        fieldToggleHtml(field, !inactive) +
+      '</div>' +
+      (inactive ? '<p class="field-off-note">Pregunta desactivada. Solo administracion puede verla y activarla.</p>' : '') +
+      fieldControl(field, inactive) +
       (field.help ? '<small>' + esc(field.help) + '</small>' : '') +
       '<span class="field-error">Campo obligatorio.</span>' +
     '</div>';
   }
 
-  function fieldControl(field) {
+  function fieldToggleHtml(field, active) {
+    if (currentRole() !== 'admin') return '';
+    return '<button type="button" class="field-toggle ' + (active ? 'is-on' : 'is-off') + '" data-field-toggle="' + esc(field.name) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+      '<span>' + (active ? 'ON' : 'OFF') + '</span>' +
+    '</button>';
+  }
+
+  function fieldControl(field, disabled) {
     var id = 'field-' + field.name;
+    var disabledAttr = disabled ? ' disabled' : '';
     if (field.type === 'textarea') {
-      return '<textarea id="' + esc(id) + '" data-field="' + esc(field.name) + '" placeholder="' + esc(field.placeholder || '') + '"></textarea>';
+      return '<textarea id="' + esc(id) + '" data-field="' + esc(field.name) + '" placeholder="' + esc(field.placeholder || '') + '"' + disabledAttr + '></textarea>';
     }
     if (field.type === 'select') {
       return '<div class="choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
-        return '<label class="choice"><input type="radio" data-field="' + esc(field.name) + '" name="' + esc(field.name) + '" value="' + esc(opt.value) + '"><span>' + esc(opt.label) + '</span></label>';
+        return '<label class="choice"><input type="radio" data-field="' + esc(field.name) + '" name="' + esc(field.name) + '" value="' + esc(opt.value) + '"' + disabledAttr + '><span>' + esc(opt.label) + '</span></label>';
       }).join('') + '</div>';
     }
     if (field.type === 'radio') {
       return '<div class="choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
-        return '<label class="choice"><input type="radio" data-field="' + esc(field.name) + '" name="' + esc(field.name) + '" value="' + esc(opt.value) + '"><span>' + esc(opt.label) + '</span></label>';
+        return '<label class="choice"><input type="radio" data-field="' + esc(field.name) + '" name="' + esc(field.name) + '" value="' + esc(opt.value) + '"' + disabledAttr + '><span>' + esc(opt.label) + '</span></label>';
       }).join('') + '</div>';
     }
     if (field.type === 'multiselect') {
       return '<div class="choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
-        return '<label class="choice"><input type="checkbox" data-field="' + esc(field.name) + '" value="' + esc(opt.value) + '"><span>' + esc(opt.label) + '</span></label>';
+        return '<label class="choice"><input type="checkbox" data-field="' + esc(field.name) + '" value="' + esc(opt.value) + '"' + disabledAttr + '><span>' + esc(opt.label) + '</span></label>';
       }).join('') + '</div>';
     }
     if (field.type === 'ranked_multiselect') {
       return '<div class="choice-grid ranked-choice-grid" id="' + esc(id) + '">' + optionsFor(field.catalog).map(function (opt) {
-        return '<label class="choice ranked-choice"><input type="checkbox" data-field="' + esc(field.name) + '" value="' + esc(opt.value) + '"><span class="choice-rank" data-rank-badge="' + esc(field.name + '|' + opt.value) + '"></span><span>' + esc(opt.label) + '</span></label>';
+        return '<label class="choice ranked-choice"><input type="checkbox" data-field="' + esc(field.name) + '" value="' + esc(opt.value) + '"' + disabledAttr + '><span class="choice-rank" data-rank-badge="' + esc(field.name + '|' + opt.value) + '"></span><span>' + esc(opt.label) + '</span></label>';
       }).join('') + '</div>';
     }
     if (field.type === 'photo') {
       return '<div class="photo-control" data-photo-control="' + esc(field.name) + '">' +
-        '<input id="' + esc(id) + '" data-field="' + esc(field.name) + '" type="file" accept="image/*" capture="environment">' +
+        '<input id="' + esc(id) + '" data-field="' + esc(field.name) + '" type="file" accept="image/*" capture="environment"' + disabledAttr + '>' +
         '<div class="photo-preview empty" data-photo-preview="' + esc(field.name) + '">Sin foto adjunta</div>' +
-        '<button type="button" class="ghost photo-clear" data-photo-clear="' + esc(field.name) + '">Quitar foto</button>' +
+        '<button type="button" class="ghost photo-clear" data-photo-clear="' + esc(field.name) + '"' + disabledAttr + '>Quitar foto</button>' +
       '</div>';
     }
     var attrs = '';
     if (field.min !== undefined) attrs += ' min="' + esc(field.min) + '"';
     if (field.max !== undefined) attrs += ' max="' + esc(field.max) + '"';
     if (field.step !== undefined) attrs += ' step="' + esc(field.step) + '"';
-    return '<input id="' + esc(id) + '" data-field="' + esc(field.name) + '" type="' + esc(field.type || 'text') + '"' + attrs + ' placeholder="' + esc(field.placeholder || '') + '">';
+    return '<input id="' + esc(id) + '" data-field="' + esc(field.name) + '" type="' + esc(field.type || 'text') + '"' + attrs + ' placeholder="' + esc(field.placeholder || '') + '"' + disabledAttr + '>';
   }
 
   function optionsHtml(catalog) {
@@ -512,7 +542,9 @@
 
   function collectForm() {
     var data = {};
-    allFields().forEach(function (field) {
+    submittableFields().forEach(function (field) {
+      var wrap = document.querySelector('[data-field-wrap="' + cssEscape(field.name) + '"]');
+      if (!wrap || wrap.classList.contains('hidden')) return;
       data[field.name] = getFieldValue(field);
     });
     return data;
@@ -579,6 +611,68 @@
     }, []);
   }
 
+  function fieldsForSection(section) {
+    var fields = (section.fields || []).map(function (field) {
+      return Object.assign({ sectionId: section.id, sectionTitle: section.title }, field);
+    });
+    if (currentRole() === 'admin') return fields;
+    return fields.filter(fieldIsActive);
+  }
+
+  function submittableFields() {
+    return allFields().filter(fieldIsActive);
+  }
+
+  function fieldIsActive(field) {
+    if (!field || !field.name) return true;
+    return String(state.fieldStatus[field.name] || 'SI').toUpperCase() !== 'NO';
+  }
+
+  function normalizeFieldStatus(map) {
+    var source = map || {};
+    var normalized = {};
+    allFields().forEach(function (field) {
+      normalized[field.name] = String(source[field.name] || 'SI').toUpperCase() === 'NO' ? 'NO' : 'SI';
+    });
+    return normalized;
+  }
+
+  function setLocalFieldStatus(name, active) {
+    var next = Object.assign({}, state.fieldStatus);
+    next[name] = active ? 'SI' : 'NO';
+    state.fieldStatus = normalizeFieldStatus(next);
+    localStorage.setItem(STORE.fieldStatus, JSON.stringify(state.fieldStatus));
+    state.formRendered = false;
+  }
+
+  async function toggleFieldStatus(name, active) {
+    if (currentRole() !== 'admin') return;
+    var field = fieldByName(name);
+    if (!field) return;
+    if (isLocalSession()) {
+      toast('warn', 'La activacion de preguntas requiere backend activo.');
+      return;
+    }
+    if (state.view === 'instrumento') autosaveDraft();
+    var previous = fieldIsActive(field);
+    setLocalFieldStatus(name, active);
+    render();
+    try {
+      var data = await api({ action: 'setInstrumentFieldStatus', token: state.token, field: name, active: active ? 'SI' : 'NO' });
+      if (data.fieldStatus) {
+        state.fieldStatus = normalizeFieldStatus(data.fieldStatus);
+        localStorage.setItem(STORE.fieldStatus, JSON.stringify(state.fieldStatus));
+        state.formRendered = false;
+        render();
+      }
+      toast('success', 'Pregunta ' + (active ? 'activada.' : 'desactivada.'));
+    } catch (err) {
+      setLocalFieldStatus(name, previous);
+      render();
+      toast('warn', friendlyError(err));
+    }
+  }
+
   function fieldByName(name) {
     if (!name) return null;
     return allFields().filter(function (field) { return field.name === name; })[0] || null;
@@ -586,7 +680,7 @@
 
   function validateForm() {
     var firstInvalid = null;
-    allFields().forEach(function (field) {
+    submittableFields().forEach(function (field) {
       var wrap = document.querySelector('[data-field-wrap="' + cssEscape(field.name) + '"]');
       if (!wrap || wrap.classList.contains('hidden')) return;
       var value = getFieldValue(field);
@@ -1763,7 +1857,36 @@
       '<p><a href="' + esc(CFG.GAS_PROJECT_URL) + '" target="_blank" rel="noopener">Abrir Apps Script</a></p>' +
       '<p><a href="' + esc(CFG.DRIVE_FOLDER_URL) + '" target="_blank" rel="noopener">Abrir carpeta Drive</a></p>' +
       '<p class="message-inline warn">Ejecutar setupServiciosEcosistemicos() solo en el backend standalone. El script antiguo asociado a la planilla puede pedir permisos innecesarios de usuario.</p>' +
-      '<p class="muted">Los usuarios se administran en la hoja USUARIOS o mediante el setup GAS.</p></div>';
+      '<p class="muted">Los usuarios se administran en la hoja USUARIOS o mediante el setup GAS.</p></div>' +
+      renderQuestionStatusAdmin();
+    bindQuestionStatusAdmin(el);
+  }
+
+  function renderQuestionStatusAdmin() {
+    return '<div class="card admin-question-card">' +
+      '<div class="card-title">' + icon('settings') + '<h3>Preguntas activas del cuestionario</h3></div>' +
+      '<p class="muted">OFF oculta la pregunta para encuestadores y bloquea su carga. Los administradores la siguen viendo y pueden activarla nuevamente.</p>' +
+      '<div class="admin-question-list">' +
+        INSTRUMENT.sections.map(function (section) {
+          var rows = (section.fields || []).map(function (field) {
+            var active = fieldIsActive(field);
+            return '<div class="admin-question-row ' + (active ? '' : 'inactive-field') + '">' +
+              '<div><span class="dimension-section">' + esc(section.title) + '</span><strong>' + esc((field.number ? field.number + ' ' : '') + field.label) + '</strong><small>' + esc(field.name) + '</small></div>' +
+              fieldToggleHtml(field, active) +
+            '</div>';
+          }).join('');
+          return '<section class="admin-question-section"><h4>' + esc(section.title) + '</h4>' + rows + '</section>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  function bindQuestionStatusAdmin(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-field-toggle]'), function (btn) {
+      btn.onclick = function () {
+        toggleFieldStatus(btn.getAttribute('data-field-toggle'), btn.getAttribute('aria-pressed') !== 'true');
+      };
+    });
   }
 
   function renderHelp() {
@@ -1798,9 +1921,9 @@
   }
 
   function downloadInstrumentCsv() {
-    var rows = [['version', 'seccion', 'subseccion', 'numero', 'campo', 'etiqueta', 'tipo', 'obligatorio', 'catalogo', 'columnas_excel']];
+    var rows = [['version', 'seccion', 'subseccion', 'numero', 'campo', 'etiqueta', 'tipo', 'obligatorio', 'activo', 'catalogo', 'columnas_excel']];
     INSTRUMENT.sections.forEach(function (section) {
-      section.fields.forEach(function (field) {
+      fieldsForSection(section).forEach(function (field) {
         rows.push([
           CFG.INSTRUMENT_VERSION || INSTRUMENT.version || '',
           section.title,
@@ -1810,6 +1933,7 @@
           field.label,
           field.type || 'text',
           field.required ? 'SI' : 'NO',
+          fieldIsActive(field) ? 'SI' : 'NO',
           field.catalog || '',
           Array.isArray(field.source_columns) ? field.source_columns.join('|') : ''
         ]);

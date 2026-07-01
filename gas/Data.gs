@@ -3,6 +3,7 @@ function getBootstrapSe_(payload) {
   return seOk_({
     user: session,
     catalogs: seCatalogs_(),
+    fieldStatus: seInstrumentStatusMap_(),
     recent: seRecentRecords_(session, 50),
     referenceRecords: seReferenceRecords_(120),
     dashboard: seDashboard_(session)
@@ -14,6 +15,7 @@ function saveSurveySe_(payload) {
   if (!seCan_(session, ['admin', 'supervisor', 'cargador'])) throw new Error('No tiene permiso para cargar fichas.');
   var record = payload.record || {};
   var form = record.form || {};
+  form = seFilterActiveForm_(form);
   validateSurvey_(form);
 
   var localId = String(record.local_id || '');
@@ -94,7 +96,7 @@ function validateSurvey_(form) {
     ['nombre_representante', 'Nombre del representante de la familia']
   ];
   required.forEach(function(item) {
-    if (!form[item[0]]) throw new Error('Falta campo obligatorio: ' + item[1]);
+    if (seIsInstrumentFieldActive_(item[0]) && !form[item[0]]) throw new Error('Falta campo obligatorio: ' + item[1]);
   });
 }
 

@@ -848,10 +848,61 @@ textarea:focus {
   grid-column: 1 / -1;
 }
 
+.field-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 .field label {
   display: flex;
   align-items: center;
   gap: 0.42rem;
+}
+
+.field-toggle {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  min-height: 2rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid #c9d8d2;
+  background: #eef3f1;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
+.field-toggle.is-on {
+  border-color: #0f766e;
+  background: #dff7ee;
+  color: var(--forest-dark);
+}
+
+.field-toggle.is-off {
+  border-color: #e6b6ad;
+  background: #fff0ec;
+  color: var(--danger);
+}
+
+.inactive-field {
+  border-style: dashed;
+  background: #f7f9f8;
+  opacity: 0.82;
+}
+
+.inactive-field input,
+.inactive-field textarea,
+.inactive-field .choice {
+  cursor: not-allowed;
+}
+
+.field-off-note {
+  margin: -0.2rem 0 0.15rem;
+  color: var(--danger);
+  font-size: 0.86rem;
+  font-weight: 850;
 }
 
 .question-number {
@@ -1010,6 +1061,16 @@ textarea:focus {
   font-weight: 850;
 }
 
+.empty-section-message {
+  grid-column: 1 / -1;
+  padding: 0.85rem;
+  border: 1px dashed #c9d8d2;
+  border-radius: 8px;
+  background: #f7fbfa;
+  color: var(--muted);
+  font-weight: 800;
+}
+
 .form-actions {
   position: sticky;
   bottom: 0;
@@ -1037,6 +1098,47 @@ textarea:focus {
 .microdata-card {
   display: grid;
   gap: 0.85rem;
+}
+
+.admin-question-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.admin-question-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.admin-question-section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.admin-question-section h4 {
+  margin: 0;
+  color: var(--forest-dark);
+}
+
+.admin-question-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.admin-question-row strong,
+.admin-question-row small {
+  display: block;
+}
+
+.admin-question-row small {
+  color: var(--muted);
+  font-weight: 750;
 }
 
 .microdata-toolbar {

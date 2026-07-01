@@ -47,6 +47,20 @@
 | `etiqueta` | Etiqueta legible. |
 | `valor` | Valor guardado; multiseleccion separada por barra vertical. En campos `ranked_multiselect`, el orden refleja prioridad de marcacion. |
 
+## INSTRUMENTO
+
+| Campo | Descripcion |
+| --- | --- |
+| `version` | Version del instrumento. |
+| `seccion` | Seccion o subseccion operativa. |
+| `campo` | Nombre tecnico usado por frontend y backend. |
+| `etiqueta` | Texto visible de la pregunta. |
+| `tipo` | Tipo de control (`text`, `radio`, `multiselect`, `ranked_multiselect`, `photo`, etc.). |
+| `obligatorio` | `SI` o `NO` segun definicion del instrumento. |
+| `catalogo` | Catalogo usado por botones de opcion, si aplica. |
+| `orden` | Orden operativo del campo. |
+| `activo` | `SI` muestra y permite guardar la pregunta; `NO` la oculta para encuestadores y la bloquea para carga. |
+
 ## map-data.js
 
 Resumen territorial estatico usado por la vista `Mapa`. No contiene fichas individuales.

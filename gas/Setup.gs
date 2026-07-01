@@ -194,7 +194,9 @@ function seedSeInstrument_() {
   var rows = seRows_(SE_SHEETS.INSTRUMENTO);
   var versionRows = rows.filter(function(r) { return String(r.version) === SE_CONFIG.INSTRUMENT_VERSION; });
   var existingFields = {};
+  var existingActive = {};
   versionRows.forEach(function(r) { existingFields[String(r.campo || '')] = r; });
+  versionRows.forEach(function(r) { existingActive[String(r.campo || '')] = seActiveFlag_(r.activo); });
   var complete = versionRows.length === fields.length && fields.every(function(f) {
     var row = existingFields[String(f[1])];
     return row &&
@@ -219,7 +221,7 @@ function seedSeInstrument_() {
       obligatorio: f[4],
       catalogo: f[5],
       orden: f[6],
-      activo: 'SI'
+      activo: existingActive[String(f[1])] || 'SI'
     };
   });
   return { added: seAppendObjects_(SE_SHEETS.INSTRUMENTO, objects, SE_HEADERS.INSTRUMENTO), expected: fields.length };

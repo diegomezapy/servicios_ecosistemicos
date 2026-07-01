@@ -17,17 +17,17 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.2`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.3`.
 
 ## Modulos
 
 - Inicio: estado general, pendientes offline y accesos rapidos.
-- Instrumento: formulario por secciones numeradas para nueva ficha. Desde `2026-03` cubre todas las columnas operativas del Excel (`4-433`) salvo campos eliminados explicitamente; usa botones, multiseleccion y ranking por orden de marcacion, foto de finca, mapa con pin editable y opciones codificadas visibles.
+- Instrumento: formulario por secciones numeradas para nueva ficha. Desde `2026-03` cubre todas las columnas operativas del Excel (`4-433`) salvo campos eliminados explicitamente; usa botones, multiseleccion y ranking por orden de marcacion, foto de finca, mapa con pin editable antes de los campos de registro y opciones codificadas visibles.
 - Registros: revision separada de `Edicion 2026`, `Linea base 2025` y visor autenticado de microdatos completos desde `ENCUESTA_GENERAL_2025_RAW`.
 - Dashboard: comparacion entre linea base 2025 y registros nuevos 2026; incluye cobertura por comunidad y matriz ampliada de variables comparables. `REGISTROS` sigue siendo la fuente viva de la nueva edicion.
 - Mapa: vista real con Leaflet/OpenStreetMap del relevamiento anterior, centroides GIS, conteos por comunidad y fuente de datos.
 - Sincronizacion: envio de fichas pendientes.
-- Administracion: enlaces a Sheet, GAS y Drive para rol admin.
+- Administracion: enlaces a Sheet, GAS y Drive para rol admin, mas control ON/OFF de preguntas activas del cuestionario.
 - Ayuda: flujo operativo de uso.
 
 ## Relevamiento anterior mapeado
@@ -53,6 +53,7 @@ Desde `0.3.1`, el visor de `Registros` permite cargar los microdatos 2025 comple
 - Generacion reproducible: `scripts/generate_instrument_from_excel.py` emite `instrument-schema.js`, `docs/cobertura_instrumento_excel_2026-06-17.md` y `gas/InstrumentGenerated.gs`.
 - No se usan listas desplegables. Todas las categorias se presentan como botones de opcion unica, opcion multiple o prioridad por orden de marcacion.
 - Cada seccion, subseccion y pregunta tiene numeracion visible para facilitar la identificacion en campo.
+- Cada pregunta puede quedar `ON` u `OFF` desde rol admin. `OFF` oculta la pregunta para encuestadores, la bloquea para carga y evita que el backend guarde ese campo aunque llegue desde una cola local antigua. El estado vive en la hoja `INSTRUMENTO.activo`.
 
 - `Distrito`, `Lider/lideresa de referencia`, consentimiento, precision GPS visible, referencia de ubicacion y observaciones de alimentos ya no se muestran en el formulario.
 - `Otra comunidad que frecuenta` es multiseleccion.

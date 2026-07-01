@@ -23,6 +23,7 @@ function doPost(e) {
     else if (action === 'getDashboard') result = getDashboardSe_(payload);
     else if (action === 'listUsers') result = listUsersSe_(payload);
     else if (action === 'saveUser') result = saveUserSe_(payload);
+    else if (action === 'setInstrumentFieldStatus') result = setInstrumentFieldStatusSe_(payload);
     else throw new Error('Accion no reconocida: ' + action);
     return seJson_(result);
   } catch (err) {

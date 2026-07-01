@@ -720,3 +720,46 @@ El usuario indico que en la pregunta `1.2.3 Foto de la ficha` la palabra visible
 ### Pendiente operativo
 
 - Si se desea actualizar la hoja backend `INSTRUMENTO` con la etiqueta corregida, ejecutar `setupServiciosEcosistemicos()` desde el editor Apps Script standalone. El frontend publico ya usa `instrument-schema.js` y muestra la etiqueta corregida sin depender de esa siembra.
+
+## 2026-07-01 - Mapa antes de campos y ON/OFF por pregunta
+
+### Problema reportado
+
+El usuario solicito dos correcciones visibles en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`:
+
+- Colocar el mapa antes que los cuadros de registro del cuestionario.
+- Agregar un boton `ON/OFF` a cada pregunta, para que las preguntas en `OFF` no se puedan completar, queden ocultas para encuestadores y solo sean visibles/reactivables por administradores.
+
+### Cambios funcionales
+
+- App version `0.3.3`.
+- Cache-busting actualizado a `20260701a`.
+- El mapa de ubicacion de la ficha se renderiza antes de la grilla de campos de la seccion.
+- El frontend carga `fieldStatus` desde `getBootstrap` y guarda cache local en `se_field_status_v1`.
+- Los administradores ven un boton `ON/OFF` en cada pregunta del cuestionario y un panel completo en `Administracion`.
+- Las preguntas `OFF` se muestran bloqueadas para admin, desaparecen para roles no admin, no validan obligatoriedad y no se incluyen en `collectForm`.
+- El backend agrega la accion `setInstrumentFieldStatus`, persiste `SI/NO` en `INSTRUMENTO.activo`, devuelve el mapa actualizado y filtra campos `OFF` antes de guardar una ficha.
+- `seedSeInstrument_()` preserva el valor existente de `activo` al resembrar la version del instrumento.
+- Se agrego `service-worker-20260701a.js`.
+- Se actualizaron `README.md`, `docs/manual_usuario.md`, `docs/manual_tecnico.md` y `docs/diccionario_datos.md`.
+
+### Validaciones
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `git diff --check`: OK, solo avisos CRLF de Git.
+- Smoke local: `curl.exe -I "http://localhost:8765/?appv=local-20260701"` respondio `HTTP/1.0 200 OK`.
+- Verificacion dirigida con `rg`: `app.js` contiene `fieldStatus`, `setInstrumentFieldStatus`, `fieldToggleHtml`, `submittableFields` y registra `service-worker-20260701a.js`; `config.js` y `gas/Config.gs` sirven `APP_VERSION 0.3.3`; el nuevo service worker sirve cache `servicios-ecosistemicos-v0.3.3-20260701a`.
+- No se pudo hacer verificacion visual con navegador local: no habia Playwright/Puppeteer/Chrome por terminal y el navegador integrado no expuso `node_repl js`.
+
+### Deployment y publicacion
+
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos mapa antes campos y preguntas ON OFF 0.3.3"`: version GAS `20`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 20`: deployment estable actualizado a `@20`.
+- `npx clasp deployments`: deployment estable `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @20`.
+- Healthcheck `/exec`: `appVersion 0.3.3`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-07-01T14:51:42-03:00`.
+
+### Pendiente operativo
+
+- Hacer commit/push y verificar GitHub Pages con `?appv=20260701a`.

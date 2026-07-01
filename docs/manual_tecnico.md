@@ -21,6 +21,7 @@
 - `gas/Setup.gs`: creacion de hojas, usuarios, catalogos e instrumento.
 - `gas/Data.gs`: guardado de fichas, tabla larga y dashboard.
 - `gas/Auth.gs`: login, sesiones y roles.
+- `gas/Admin.gs`: usuarios y activacion ON/OFF de preguntas desde `INSTRUMENTO.activo`.
 
 ## Deploy GAS
 
@@ -86,6 +87,10 @@ Desde la version `0.3.0` / instrumento `2026-03`, el formulario se genera desde 
 El formulario visible no pide distrito, lider/lideresa, consentimiento, precision GPS manual ni referencia textual de ubicacion. Esos encabezados pueden permanecer en `REGISTROS` por compatibilidad historica, pero no son obligatorios.
 
 El instrumento `2026-03` no usa listas desplegables: las categorias se renderizan como botones `radio`, `multiselect` o `ranked_multiselect`. La hoja `INSTRUMENTO` del backend se alimenta desde `gas/InstrumentGenerated.gs` cuando la version coincide con `SE_CONFIG.INSTRUMENT_VERSION`.
+
+Desde `0.3.3`, `INSTRUMENTO.activo` controla que preguntas estan habilitadas. `getBootstrap` devuelve `fieldStatus`, el frontend oculta los campos `NO` para roles no admin y `saveSurvey` filtra esos campos antes de validar y guardar. La accion admin `setInstrumentFieldStatus` actualiza el valor `SI/NO` y devuelve el mapa actualizado.
+
+`seedSeInstrument_()` preserva el valor existente de `activo` si debe resembrar la misma version del instrumento, para no borrar decisiones operativas del administrador.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.
 
