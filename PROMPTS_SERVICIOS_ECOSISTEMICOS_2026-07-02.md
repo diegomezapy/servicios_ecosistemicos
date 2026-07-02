@@ -240,3 +240,37 @@ Version 0.3.9 · Backend Apps Script + Google Sheets
 - No se guardo la contrasena temporal en archivos versionados.
 - Login backend con `admin`: `success:true`, `rol: admin`, `permissions.canManageQuestions:true`.
 - Se cerro la sesion de prueba con `logout`.
+
+## 2026-07-02 - Error de cuota localStorage al guardar sesion admin
+
+### Prompt del usuario
+
+```
+cargue la contrasena dada y trengo
+
+Servicios Ecosistemicos
+Instrumento digital para repetir el relevamiento comunitario y guardar una nueva version auditable.
+
+Usuario
+admin
+Contrasena
+******************
+Ingresar
+Limpiar sesion local
+Actualizar version
+Failed to execute 'setItem' on 'Storage': Setting the value of 'se_session_v1' exceeded the quota.
+```
+
+### Diagnostico
+
+- El login admin ya estaba siendo aceptado por backend.
+- El error ocurria despues del login, cuando el frontend intentaba persistir `se_session_v1` en `localStorage`.
+- La cuota podia estar ocupada por caches reconstruibles (`records`, `referenceRecords`, dashboard, microdatos 2025, estado de preguntas, ultima sync) o por datos que no conviene borrar automaticamente (`se_pending_v1`, `se_draft_v1`).
+
+### Implementacion
+
+- Version preparada `0.3.10`, cache `20260702g`.
+- `saveSession()` usa guardado tolerante a cuota.
+- Si `localStorage` falla por cuota, se limpian solo caches reconstruibles y se reintenta.
+- Si aun falla porque pendientes o borradores ocupan la cuota, la sesion se guarda en `sessionStorage` para permitir el ingreso admin sin borrar datos de campo.
+- Los microdatos completos 2025 ya no se persisten en `localStorage`; se cargan bajo demanda y quedan solo en memoria de la sesion.

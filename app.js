@@ -70,7 +70,7 @@
     bindConnectivity();
     registerServiceWorker();
 
-    var session = loadJson(STORE.session, null);
+    var session = loadSession();
     if (shouldResetSessionFromUrl()) {
       clearLocalSession();
       showLogin();
@@ -135,7 +135,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702f.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702g.js').catch(function () {});
     }
   }
 
@@ -175,7 +175,7 @@
       rol: role,
       localOnly: true
     };
-    localStorage.setItem(STORE.session, JSON.stringify({ token: state.token, user: state.user }));
+    saveSession();
   }
 
   function logout() {
@@ -222,20 +222,20 @@
       if (data.catalogs) state.catalogs = mergeCatalogs(INSTRUMENT.catalogs || {}, data.catalogs);
       if (data.fieldStatus) {
         state.fieldStatus = normalizeFieldStatus(data.fieldStatus);
-        localStorage.setItem(STORE.fieldStatus, JSON.stringify(state.fieldStatus));
+        safeSetJson(STORE.fieldStatus, state.fieldStatus);
         state.formRendered = false;
       }
       if (data.recent) {
         state.records = data.recent;
-        localStorage.setItem(STORE.records, JSON.stringify(state.records));
+        safeSetJson(STORE.records, state.records);
       }
       if (data.referenceRecords) {
         state.referenceRecords = data.referenceRecords;
-        localStorage.setItem(STORE.referenceRecords, JSON.stringify(state.referenceRecords));
+        safeSetJson(STORE.referenceRecords, state.referenceRecords);
       }
       if (data.dashboard) {
         state.dashboard = data.dashboard;
-        localStorage.setItem(STORE.dashboard, JSON.stringify(state.dashboard));
+        safeSetJson(STORE.dashboard, state.dashboard);
       }
       setLastSync();
       render();
@@ -340,11 +340,64 @@
 
   function saveSession() {
     if (!state.token || !state.user) return;
-    localStorage.setItem(STORE.session, JSON.stringify({
+    var payload = {
       token: state.token,
       user: state.user,
       permissions: state.permissions || {}
-    }));
+    };
+    if (safeSetJson(STORE.session, payload)) {
+      clearSessionFallback();
+      return;
+    }
+    saveSessionFallback(payload);
+  }
+
+  function recoverableStoreKeys() {
+    return [
+      STORE.referenceMicrodata,
+      STORE.dashboard,
+      STORE.referenceRecords,
+      STORE.records,
+      STORE.fieldStatus,
+      STORE.lastSync
+    ];
+  }
+
+  function isStorageQuotaError(err) {
+    var text = String((err && err.name) || '') + ' ' + String((err && err.message) || err || '');
+    return /QuotaExceeded|NS_ERROR_DOM_QUOTA_REACHED|quota|exceeded/i.test(text);
+  }
+
+  function clearRecoverableLocalStore() {
+    recoverableStoreKeys().forEach(function (key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (err) {}
+    });
+  }
+
+  function safeSetJson(key, value, required) {
+    return safeSetItem(key, JSON.stringify(value), required);
+  }
+
+  function safeSetItem(key, value, required) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      if (!isStorageQuotaError(err)) {
+        if (required) throw err;
+        return false;
+      }
+      clearRecoverableLocalStore();
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (retryErr) {
+        if (required) throw retryErr;
+        return false;
+      }
+    }
   }
 
   function apiErrorMessage(data) {
@@ -361,6 +414,7 @@
     state.user = null;
     state.permissions = {};
     localStorage.removeItem(STORE.session);
+    clearSessionFallback();
   }
 
   function resetLocalBrowserSession() {
@@ -373,6 +427,7 @@
   }
 
   function clearAppShellAndReload() {
+    clearRecoverableLocalStore();
     var cleanup = Promise.resolve();
     if ('caches' in window) {
       cleanup = cleanup.then(function () {
@@ -820,7 +875,7 @@
     var next = Object.assign({}, state.fieldStatus);
     next[name] = active ? 'SI' : 'NO';
     state.fieldStatus = normalizeFieldStatus(next);
-    localStorage.setItem(STORE.fieldStatus, JSON.stringify(state.fieldStatus));
+    safeSetJson(STORE.fieldStatus, state.fieldStatus);
     state.formRendered = false;
   }
 
@@ -840,7 +895,7 @@
       var data = await api({ action: 'setInstrumentFieldStatus', token: state.token, field: name, active: active ? 'SI' : 'NO' });
       if (data.fieldStatus) {
         state.fieldStatus = normalizeFieldStatus(data.fieldStatus);
-        localStorage.setItem(STORE.fieldStatus, JSON.stringify(state.fieldStatus));
+        safeSetJson(STORE.fieldStatus, state.fieldStatus);
         state.formRendered = false;
         render();
       }
@@ -902,7 +957,7 @@
       applySaveResponseToRecord(record, data);
       state.records.unshift(record);
       state.records = state.records.slice(0, 100);
-      localStorage.setItem(STORE.records, JSON.stringify(state.records));
+      safeSetJson(STORE.records, state.records);
       clearDraftOnly();
       clearFormControls();
       toast('success', 'Ficha guardada en la planilla.');
@@ -955,7 +1010,9 @@
   }
 
   function savePending() {
-    localStorage.setItem(STORE.pending, JSON.stringify(state.pending));
+    if (!safeSetJson(STORE.pending, state.pending)) {
+      toast('error', 'No hay espacio local para guardar pendientes. Use Actualizar version y reintente.');
+    }
     updateBadges();
   }
 
@@ -994,7 +1051,7 @@
     }
     state.pending = remaining.concat(state.pending.slice(sent + remaining.length));
     state.records = state.records.slice(0, 100);
-    localStorage.setItem(STORE.records, JSON.stringify(state.records));
+    safeSetJson(STORE.records, state.records);
     savePending();
     if (sent) setLastSync();
     toast(sent ? 'success' : 'warn', sent + ' ficha(s) sincronizada(s).');
@@ -1002,12 +1059,15 @@
   }
 
   function saveDraft() {
-    localStorage.setItem(STORE.draft, JSON.stringify({ saved_at: new Date().toISOString(), form: collectForm() }));
-    toast('success', 'Borrador guardado en este dispositivo.');
+    if (safeSetJson(STORE.draft, { saved_at: new Date().toISOString(), form: collectForm() })) {
+      toast('success', 'Borrador guardado en este dispositivo.');
+    } else {
+      toast('error', 'No hay espacio local para guardar el borrador. Use Actualizar version y reintente.');
+    }
   }
 
   function autosaveDraft() {
-    localStorage.setItem(STORE.draft, JSON.stringify({ saved_at: new Date().toISOString(), form: collectForm(), auto: true }));
+    safeSetJson(STORE.draft, { saved_at: new Date().toISOString(), form: collectForm(), auto: true });
   }
 
   function restoreDraft() {
@@ -1527,7 +1587,9 @@
       var data = await api({ action: 'listReferenceMicrodata', token: state.token, limit: 300, search: state.referenceMicrodataSearch || '' });
       state.referenceMicrodata = data.referenceMicrodata || null;
       state.selectedReferenceRow = null;
-      localStorage.setItem(STORE.referenceMicrodata, JSON.stringify(state.referenceMicrodata));
+      try {
+        localStorage.removeItem(STORE.referenceMicrodata);
+      } catch (err) {}
       setLastSync();
       renderRecords();
       toast('success', 'Microdatos 2025 cargados.');
@@ -1615,8 +1677,8 @@
       var data = await api({ action: 'listSurveys', token: state.token, limit: 200, referenceLimit: 200 });
       state.records = data.records || [];
       if (data.referenceRecords) state.referenceRecords = data.referenceRecords;
-      localStorage.setItem(STORE.records, JSON.stringify(state.records));
-      localStorage.setItem(STORE.referenceRecords, JSON.stringify(state.referenceRecords));
+      safeSetJson(STORE.records, state.records);
+      safeSetJson(STORE.referenceRecords, state.referenceRecords);
       setLastSync();
       renderRecords();
       toast('success', 'Registros actualizados.');
@@ -1675,8 +1737,8 @@
         var data = await api({ action: 'getDashboard', token: state.token });
         state.dashboard = data.dashboard;
         if (data.recent) state.records = data.recent;
-        localStorage.setItem(STORE.dashboard, JSON.stringify(state.dashboard));
-        localStorage.setItem(STORE.records, JSON.stringify(state.records));
+        safeSetJson(STORE.dashboard, state.dashboard);
+        safeSetJson(STORE.records, state.records);
         setLastSync();
         renderDashboard();
       } catch (err) {
@@ -2567,7 +2629,7 @@
 
   function setLastSync() {
     var value = new Date().toISOString();
-    localStorage.setItem(STORE.lastSync, value);
+    safeSetItem(STORE.lastSync, value);
     var label = document.getElementById('last-sync-label');
     if (label) label.textContent = 'Ultima sync: ' + new Date(value).toLocaleString();
   }
@@ -2643,6 +2705,34 @@
     } catch (err) {
       return fallback;
     }
+  }
+
+  function loadSession() {
+    return loadJson(STORE.session, null) || loadSessionFallback();
+  }
+
+  function loadSessionFallback() {
+    try {
+      var raw = sessionStorage.getItem(STORE.session);
+      return raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveSessionFallback(payload) {
+    try {
+      sessionStorage.setItem(STORE.session, JSON.stringify(payload));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function clearSessionFallback() {
+    try {
+      sessionStorage.removeItem(STORE.session);
+    } catch (err) {}
   }
 
   function friendlyError(err) {
