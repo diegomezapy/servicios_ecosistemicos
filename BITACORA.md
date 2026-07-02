@@ -1092,6 +1092,7 @@ El usuario volvio a ver en login admin:
 - App/backend `0.3.12`, cache `20260702i`.
 - `saveSession()` ahora usa `sessionPayload()`, `compactUser()` y `compactPermissions()` para guardar solo `token`, usuario basico y `permissions.canManageQuestions`.
 - Se agrego `service-worker-20260702i.js` y se actualizo el registro del service worker.
+- Se agrego `.nojekyll` para que GitHub Pages publique la app como sitio estatico directo, sin build Jekyll.
 - Se actualizaron `index.html`, `config.js`, `gas/Config.gs`, `package.json`, `README.md`, `docs/manual_tecnico.md`, `docs/manual_usuario.md` y la secuencia de prompts.
 
 ### Validaciones
@@ -1109,4 +1110,4 @@ El usuario volvio a ver en login admin:
 
 ### Pendiente de publicacion
 
-- Publicar `main` y `gh-pages`, y verificar que Pages deje de servir `0.3.9` para entregar `index.html` con `20260702i`, `config.js` con `APP_VERSION 0.3.12` y `service-worker-20260702i.js`.
+- Verificar que Pages deje de servir `0.3.9` para entregar `index.html` con `20260702i`, `config.js` con `APP_VERSION 0.3.12` y `service-worker-20260702i.js`.
