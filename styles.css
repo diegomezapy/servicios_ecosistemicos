@@ -304,11 +304,17 @@ textarea:focus {
 .topbar-actions,
 .action-row,
 .kpi-grid,
+.login-tools,
 .quick-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
+}
+
+.login-tools {
+  margin-top: 0.8rem;
+  justify-content: center;
 }
 
 .topbar-actions {
@@ -321,6 +327,12 @@ textarea:focus {
   color: #fff;
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.3);
+}
+
+.topbar-actions .secondary {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .status-pill,

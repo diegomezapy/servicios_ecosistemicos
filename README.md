@@ -17,7 +17,7 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.7`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.8`.
 
 ## Modulos
 
@@ -109,6 +109,8 @@ Desde `0.3.5`, los administradores oficiales definidos en `SE_ADMIN_USERS` conse
 Desde `0.3.6`, `getBootstrap` devuelve `permissions.canManageQuestions` y el frontend refresca `state.user` desde esa respuesta. La visibilidad de ON/OFF ya no depende solo del rol almacenado en `localStorage`; depende del permiso real que resuelve el backend.
 
 Desde `0.3.7`, la pantalla de login incluye `Limpiar sesion local`. Esa accion borra la sesion `LOCAL-`, limpia caches propios de la PWA, desregistra el service worker y recarga con `reset_session=1`, sin borrar fichas pendientes ni borradores.
+
+Desde `0.3.8`, se conserva el login para que solo rol `admin` vea los botones `ON/OFF`, pero el frontend agrega un puente Apps Script por iframe/formulario como fallback cuando GitHub Pages no puede leer el `fetch` normal por CORS/redireccion. La pantalla de login y la barra superior incluyen `Actualizar version`, que limpia caches/service workers y vuelve a abrir la URL publica limpia `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
 
 ## Seguridad
 

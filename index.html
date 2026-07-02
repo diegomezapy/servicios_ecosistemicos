@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#063320">
   <title>Servicios Ecosistemicos PARACEL</title>
-  <link rel="manifest" href="manifest.json?v=20260702d">
+  <link rel="manifest" href="manifest.json?v=20260702e">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20260702d">
-  <script src="config.js?v=20260702d"></script>
-  <script src="instrument-schema.js?v=20260702d"></script>
-  <script src="map-data.js?v=20260702d"></script>
+  <link rel="stylesheet" href="styles.css?v=20260702e">
+  <script src="config.js?v=20260702e"></script>
+  <script src="instrument-schema.js?v=20260702e"></script>
+  <script src="map-data.js?v=20260702e"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js?v=20260702d" defer></script>
+  <script src="app.js?v=20260702e" defer></script>
 </head>
 <body>
   <noscript>Esta app necesita JavaScript habilitado.</noscript>
@@ -35,7 +35,10 @@
         </label>
         <button class="primary" type="submit">Ingresar</button>
       </form>
-      <button id="reset-session-btn" class="ghost" type="button">Limpiar sesion local</button>
+      <div class="login-tools">
+        <button id="reset-session-btn" class="ghost" type="button">Limpiar sesion local</button>
+        <button id="refresh-login-btn" class="secondary" type="button">Actualizar version</button>
+      </div>
       <div id="login-message" class="message" role="status"></div>
       <p class="small">Version <span data-version></span> · Backend Apps Script + Google Sheets</p>
     </div>
@@ -53,6 +56,7 @@
       <div class="topbar-actions">
         <span id="online-badge" class="status-pill">Verificando</span>
         <span id="user-badge" class="user-pill"></span>
+        <button id="refresh-version-btn" class="secondary" type="button">Actualizar version</button>
         <button id="logout-btn" class="ghost" type="button">Salir</button>
       </div>
     </header>

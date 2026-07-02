@@ -173,6 +173,7 @@ function seError_(usuario, modulo, accion, mensaje, err, payload) {
 
 function seSafeLogReplacer_(key, value) {
   if (key === 'data_url') return '[imagen omitida]';
+  if (/password|contrasena/i.test(String(key || ''))) return '[secreto omitido]';
   return value;
 }
 

@@ -4,6 +4,7 @@
   var CFG = window.SE_CONFIG || {};
   var INSTRUMENT = window.SE_INSTRUMENT || { catalogs: {}, sections: [] };
   var HISTORICAL_MAP = window.SE_HISTORICAL_MAP || { featureCollection: { features: [] }, totalRecords: 0 };
+  var BRIDGE_SOURCE = 'servicios-ecosistemicos-gas';
   var leafletMaps = {};
   var locationMarker = null;
   var STORE = {
@@ -111,6 +112,8 @@
     });
     var reset = document.getElementById('reset-session-btn');
     if (reset) reset.onclick = resetLocalBrowserSession;
+    var refresh = document.getElementById('refresh-login-btn');
+    if (refresh) refresh.onclick = refreshAppVersion;
   }
 
   function setLoginMessage(message) {
@@ -132,7 +135,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702d.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702e.js').catch(function () {});
     }
   }
 
@@ -156,14 +159,6 @@
       showApp();
       await bootstrap();
     } catch (err) {
-      if (isBackendAccessError(err)) {
-        startLocalSession(usuario);
-        msg.textContent = '';
-        toast('warn', 'Backend GAS no disponible. Entraste en modo captura local; las fichas quedaran pendientes.');
-        showApp();
-        render();
-        return;
-      }
       msg.textContent = friendlyError(err);
     }
   }
@@ -203,7 +198,10 @@
   function showApp() {
     document.getElementById('login-screen').classList.add('hidden');
     document.getElementById('app-shell').classList.remove('hidden');
-    document.getElementById('logout-btn').onclick = logout;
+    var logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) logoutBtn.onclick = logout;
+    var refreshBtn = document.getElementById('refresh-version-btn');
+    if (refreshBtn) refreshBtn.onclick = refreshAppVersion;
     renderNav();
     updateBadges();
     render();
@@ -249,6 +247,15 @@
 
   async function api(payload) {
     if (!isApiConfigured()) throw new Error('Falta configurar la URL /exec de Apps Script en config.js.');
+    try {
+      return await fetchApi(payload);
+    } catch (err) {
+      if (isBackendAccessError(err)) return bridgeApi(payload);
+      throw err;
+    }
+  }
+
+  async function fetchApi(payload) {
     var response = await fetch(CFG.API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -264,6 +271,71 @@
     }
     if (!data.success) throw new Error(data.message || data.detail || 'Operacion rechazada por backend.');
     return data;
+  }
+
+  function bridgeApi(payload) {
+    return new Promise(function (resolve, reject) {
+      var id = 'se-bridge-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      var bridgePayload = Object.assign({}, payload || {}, { _bridge_id: id });
+      var iframe = document.createElement('iframe');
+      var form = document.createElement('form');
+      var mode = document.createElement('input');
+      var body = document.createElement('textarea');
+      var timeoutMs = bridgePayload.action === 'saveSurvey' ? 120000 : 45000;
+      var timer;
+
+      iframe.name = id;
+      iframe.title = 'Backend Apps Script';
+      iframe.style.display = 'none';
+      form.method = 'POST';
+      form.action = CFG.API_URL;
+      form.target = id;
+      form.enctype = 'application/x-www-form-urlencoded';
+      form.style.display = 'none';
+      mode.type = 'hidden';
+      mode.name = 'bridge';
+      mode.value = '1';
+      body.name = 'payload';
+      body.value = JSON.stringify(bridgePayload);
+      form.appendChild(mode);
+      form.appendChild(body);
+
+      function cleanup() {
+        clearTimeout(timer);
+        window.removeEventListener('message', onMessage);
+        if (form.parentNode) form.parentNode.removeChild(form);
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+      }
+
+      function onMessage(ev) {
+        var msg = ev.data || {};
+        if (typeof msg === 'string') {
+          try {
+            msg = JSON.parse(msg);
+          } catch (err) {
+            msg = {};
+          }
+        }
+        if (!msg || msg.source !== BRIDGE_SOURCE || msg.id !== id) return;
+        cleanup();
+        var data = msg.payload || {};
+        if (!data.success) {
+          reject(new Error(data.message || data.detail || 'Operacion rechazada por backend.'));
+          return;
+        }
+        resolve(data);
+      }
+
+      timer = setTimeout(function () {
+        cleanup();
+        reject(new Error('Backend Apps Script sin respuesta. Use Actualizar version y vuelva a intentar.'));
+      }, timeoutMs);
+
+      window.addEventListener('message', onMessage);
+      document.body.appendChild(iframe);
+      document.body.appendChild(form);
+      form.submit();
+    });
   }
 
   function saveSession() {
@@ -288,6 +360,14 @@
 
   function resetLocalBrowserSession() {
     clearLocalSession();
+    clearAppShellAndReload();
+  }
+
+  function refreshAppVersion() {
+    clearAppShellAndReload();
+  }
+
+  function clearAppShellAndReload() {
     var cleanup = Promise.resolve();
     if ('caches' in window) {
       cleanup = cleanup.then(function () {
@@ -306,8 +386,15 @@
       });
     }
     cleanup.finally(function () {
-      window.location.href = window.location.pathname + '?appv=20260702d&reset_session=1';
+      window.location.replace(cleanPublicUrl());
     });
+  }
+
+  function cleanPublicUrl() {
+    if (CFG.PUBLIC_URL) return CFG.PUBLIC_URL;
+    var path = window.location.pathname || '/';
+    if (!/\/$/.test(path)) path = path.replace(/[^\/]+$/, '');
+    return window.location.origin + path;
   }
 
   function isApiConfigured() {

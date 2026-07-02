@@ -2,7 +2,7 @@
   window.SE_CONFIG = {
     APP_NAME: 'Servicios Ecosistemicos',
     APP_SUBTITLE: 'Instrumento de relevamiento comunitario',
-    APP_VERSION: '0.3.7',
+    APP_VERSION: '0.3.8',
     BUILD_DATE: '2026-07-02',
     INSTRUMENT_VERSION: '2026-03',
     API_URL: 'https://script.google.com/macros/s/AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX/exec',
