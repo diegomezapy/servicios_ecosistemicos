@@ -130,4 +130,5 @@ Version 0.3.6 · Backend Apps Script + Google Sheets
 - Deployment estable: `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @24`.
 - Healthcheck `/exec`: `appVersion 0.3.7`, `instrumentVersion 2026-03`, `status online`.
 - POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
-- Pendiente: commit/push y verificacion publica con `?appv=20260702d`.
+- Commit funcional publicado: `cd7e25b671283d293a348c21a26d729535d24164` (`Agregar limpieza de sesion local`).
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702d`: `index.html` referencia `20260702d` y contiene el boton `reset-session-btn`; `config.js` sirve `APP_VERSION 0.3.7`; `app.js` contiene `resetLocalBrowserSession`, `reset_session=1`, `saveSession` y registra `service-worker-20260702d.js`; `service-worker-20260702d.js` responde con cache `servicios-ecosistemicos-v0.3.7-20260702d`.
