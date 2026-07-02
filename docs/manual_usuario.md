@@ -43,6 +43,8 @@ Desde `0.3.7`, si la pantalla muestra avisos de sesion local, use `Limpiar sesio
 
 Desde `0.3.8`, si el navegador queda con una version anterior o no aparecen los botones de administracion, use `Actualizar version`. La app limpia la cache propia y vuelve a abrir la URL publica normal, sin parametros. El login se conserva: los encuestadores no ven botones `ON/OFF`; solo los administradores los ven despues de ingresar.
 
+Desde `0.3.9`, tambien se puede ingresar con el usuario operativo `admin`, siempre que use la contrasena administrativa vigente guardada en la hoja `USUARIOS`. Si la contrasena no coincide, la app mostrara `Contrasena incorrecta`.
+
 ## Trabajo sin conexion
 
 Si no hay conexion, la ficha queda guardada en `Sincronizacion` como pendiente local. No se borra hasta que el backend confirma guardado.

@@ -940,3 +940,34 @@ El backend `/exec` estaba activo, pero desde GitHub Pages el `fetch` del login p
 ### Pendientes
 
 - Probar con credenciales reales de administrador en el navegador del usuario y confirmar que los botones `ON/OFF` aparecen en el cuestionario y en `Administracion`.
+
+## 2026-07-02 - Alias admin creado y errores de login visibles
+
+### Problema reportado
+
+El usuario intento ingresar con `Usuario admin` y la app mostro `No se pudo completar la operacion. Verifique conexion, permisos o sesion.`
+
+### Diagnostico
+
+La app publica y el backend estaban en `0.3.8`, pero la hoja `USUARIOS` no tenia una fila `admin`. El backend respondia `detail: "Usuario no encontrado."`, pero el frontend priorizaba el mensaje generico `message` y ocultaba el detalle operativo.
+
+### Cambios realizados
+
+- App/backend `0.3.9`, cache `20260702f`.
+- Se agrego `admin` a `SE_ADMIN_USERS`.
+- `seedSeUsers_()` ahora incluye el alias `admin`.
+- Se agrego manualmente la fila `admin` en `USUARIOS`, activa, rol `admin`, con el mismo `password_hash` administrativo vigente de los otros administradores. No se versiono ni expuso una contrasena nueva.
+- `app.js` ahora muestra `data.detail` antes que `data.message` para errores backend.
+- `index.html` referencia assets `20260702f`.
+- Se agrego `service-worker-20260702f.js`.
+
+### Validaciones
+
+- `npm run check`: OK.
+- `Get-Content -Raw gas\Config.gs | node --check -`, `gas\Setup.gs` y `app.js`: OK.
+- `git diff --check`: OK.
+- `npx clasp push -f`: OK.
+- `npx clasp version "Servicios Ecosistemicos alias admin 0.3.9"`: version GAS `28`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 28`: deployment estable `@28`.
+- Healthcheck `/exec`: `appVersion 0.3.9`, `status online`.
+- Login de prueba con `usuario=admin` y contrasena falsa: responde `detail: "Contrasena incorrecta."`, confirmando que `admin` existe.

@@ -100,6 +100,8 @@ Desde `0.3.7`, `resetLocalBrowserSession()` elimina solo `se_session_v1`, borra 
 
 Desde `0.3.8`, el login se conserva como barrera de rol, pero `api()` usa `fetchApi()` y cae a `bridgeApi()` si el navegador no puede leer el Web App por CORS/redireccion. `bridgeApi()` envia un formulario POST oculto al mismo `/exec` con `bridge=1`; `doPost()` responde con `HtmlService` y `top.postMessage()`/`parent.postMessage()` para devolver el JSON al frontend. Esto permite que `loginSe_()` entregue `permissions.canManageQuestions` sin exponer los botones `ON/OFF` a encuestadores. `Actualizar version` ejecuta `clearAppShellAndReload()`, limpia caches/service workers y recarga `CFG.PUBLIC_URL`. `service-worker-20260702d.js` y `service-worker-20260702e.js` usan red primero para assets propios, reduciendo versiones pegadas en la URL limpia.
 
+Desde `0.3.9`, `SE_ADMIN_USERS` incluye `admin` y `seedSeUsers_()` puede sembrar esa fila en `USUARIOS`. La UI usa `data.detail` antes que `data.message` para no ocultar errores de autenticacion detras del mensaje generico de Apps Script.
+
 `seedSeInstrument_()` preserva el valor existente de `activo` si debe resembrar la misma version del instrumento, para no borrar decisiones operativas del administrador.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.
@@ -129,6 +131,7 @@ El service worker cachea assets propios, pero no intercepta recursos externos. E
 
 Solo estos usuarios pueden quedar con rol efectivo admin:
 
+- `admin`
 - `diego.meza`
 - `osvaldo.gonzalez`
 - `latiffi.chelala`

@@ -47,6 +47,7 @@ function seedSeUsers_(tempPassword) {
   var created = [];
   rows.forEach(function(r) { existing[seNormalize_(r.usuario)] = r; });
   [
+    ['admin', 'Administrador', SE_CONFIG.ADMIN_EMAIL, 'admin', 'Administrador operativo. Cambiar contrasena temporal en produccion.'],
     ['diego.meza', 'Diego Meza', SE_CONFIG.ADMIN_EMAIL, 'admin', 'Administrador principal. Cambiar contrasena temporal en produccion.'],
     ['osvaldo.gonzalez', 'Osvaldo Gonzalez', '', 'admin', 'Administrador autorizado. Cambiar contrasena temporal en produccion.'],
     ['latiffi.chelala', 'Latiffi Chelala', '', 'admin', 'Administrador autorizado. Cambiar contrasena temporal en produccion.'],

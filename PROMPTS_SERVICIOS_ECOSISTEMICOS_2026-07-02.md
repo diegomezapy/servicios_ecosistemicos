@@ -182,3 +182,36 @@ mejor conservar el login para que solo el edmin pueda ver los botones de activar
 - Prueba puente con usuario falso: el HTML contiene `servicios-ecosistemicos-gas`, `top.postMessage`, `parent.postMessage`, `Usuario no encontrado` y `0.3.8`.
 - Commit funcional publicado: `5efb9dadb57de3efdb2f9badd683c075fe1aa3fd`.
 - GitHub Pages verificado en URL limpia: `index.html` sirve `20260702e`, `config.js` sirve `APP_VERSION 0.3.8`, `app.js` contiene `bridgeApi` y ya no contiene `Backend GAS no disponible`, `service-worker-20260702e.js` sirve cache `servicios-ecosistemicos-v0.3.8-20260702e`.
+
+## 2026-07-02 - Alias admin y detalle de error login 0.3.9
+
+### Prompt del usuario
+
+```
+Servicios Ecosistemicos
+Instrumento digital para repetir el relevamiento comunitario y guardar una nueva version auditable.
+
+Usuario
+admin
+Contraseña
+••••••
+Ingresar
+Limpiar sesion local
+Actualizar version
+No se pudo completar la operacion. Verifique conexion, permisos o sesion.
+```
+
+### Diagnostico
+
+- Prueba directa al backend con `usuario=admin` devolvio `detail: "Usuario no encontrado."`.
+- La hoja `USUARIOS` tenia administradores nominales, pero no tenia fila `admin`.
+- El frontend estaba mostrando `message` generico antes que `detail`, por eso el usuario no veia la causa real.
+
+### Implementacion y validacion
+
+- Version preparada `0.3.9`, cache `20260702f`.
+- Se agrego `admin` a `SE_ADMIN_USERS` y al seed de `USUARIOS`.
+- Se agrego la fila `admin` en Google Sheets con rol `admin`, activo `SI` y el `password_hash` administrativo vigente.
+- `app.js` prioriza `data.detail` para mostrar errores reales de backend.
+- Backend estable `@28`; `/exec` responde `appVersion 0.3.9`.
+- Login de prueba `admin` con contrasena falsa devuelve `Contrasena incorrecta`, confirmando que el alias existe.

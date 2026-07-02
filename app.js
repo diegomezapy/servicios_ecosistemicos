@@ -135,7 +135,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702e.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702f.js').catch(function () {});
     }
   }
 
@@ -269,7 +269,7 @@
       if (/<html/i.test(text)) throw new Error('El backend devolvio HTML. Revise permisos o deployment de Apps Script.');
       throw new Error('Respuesta no JSON del backend.');
     }
-    if (!data.success) throw new Error(data.message || data.detail || 'Operacion rechazada por backend.');
+    if (!data.success) throw new Error(apiErrorMessage(data));
     return data;
   }
 
@@ -320,7 +320,7 @@
         cleanup();
         var data = msg.payload || {};
         if (!data.success) {
-          reject(new Error(data.message || data.detail || 'Operacion rechazada por backend.'));
+          reject(new Error(apiErrorMessage(data)));
           return;
         }
         resolve(data);
@@ -345,6 +345,11 @@
       user: state.user,
       permissions: state.permissions || {}
     }));
+  }
+
+  function apiErrorMessage(data) {
+    data = data || {};
+    return data.detail || data.message || 'Operacion rechazada por backend.';
   }
 
   function shouldResetSessionFromUrl() {
