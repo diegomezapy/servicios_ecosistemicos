@@ -992,3 +992,48 @@ La fila `admin` ya existia y el backend la reconocia, pero el `password_hash` no
 
 - Login backend con `usuario=admin` y la contrasena temporal reseteada: `success:true`, `rol: admin`, `permissions.canManageQuestions:true`.
 - Logout de la sesion de prueba: `success:true`, `message: Sesion cerrada`.
+
+## 2026-07-02 - Hotfix cuota localStorage al guardar sesion admin
+
+### Problema reportado
+
+El usuario ingreso con `admin` y la contrasena temporal reseteada. El backend acepto el login, pero la UI mostro: `Failed to execute 'setItem' on 'Storage': Setting the value of 'se_session_v1' exceeded the quota.`
+
+### Diagnostico
+
+El bloqueo ya no estaba en la contrasena ni en Apps Script. Ocurria en el navegador al intentar guardar `se_session_v1` en `localStorage`, probablemente por caches pesadas del tablero/microdatos 2025 o por pendientes/borradores locales. Si el dato que ocupa cuota es una ficha pendiente o borrador, no se debe borrar automaticamente.
+
+### Cambios realizados
+
+- App/backend `0.3.10`, cache `20260702g`.
+- `saveSession()` usa guardado tolerante a cuota.
+- Ante `QuotaExceededError`, la app limpia solo caches reconstruibles: `se_reference_microdata_v1`, `se_dashboard_v1`, `se_reference_records_v1`, `se_records_v1`, `se_field_status_v1` y `se_last_sync_v1`.
+- No borra automaticamente `se_pending_v1` ni `se_draft_v1`.
+- Si `localStorage` sigue lleno, la sesion admin se guarda en `sessionStorage` para permitir ingresar sin perder pendientes.
+- Los microdatos completos 2025 ya no se persisten en `localStorage`; se cargan bajo demanda y quedan en memoria de la sesion abierta.
+- Se agrego `service-worker-20260702g.js`.
+
+### Validaciones
+
+- `npm run check`: OK.
+- `git diff --check`: OK, solo avisos CRLF esperados de Windows.
+- Prueba Node simulando `QuotaExceededError` en `se_session_v1`: OK; sesion en `sessionStorage`, `se_pending_v1` preservado, `se_draft_v1` preservado, caches reconstruibles eliminadas.
+- `npx clasp push -f`: OK.
+- `npx clasp version "Servicios Ecosistemicos storage quota 0.3.10"`: version GAS `29`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 29`: deployment estable actualizado a `@29`.
+- Healthcheck `/exec`: `success:true`, `appVersion 0.3.10`, `status online`, timestamp `2026-07-02T12:18:08-03:00`.
+- Commit local creado: `e84f2ebe868a834d838b5be5edfba00453812677` (`Corregir cuota localStorage en login admin`).
+
+### Bloqueo de publicacion GitHub Pages
+
+- `git push origin main` quedo bloqueado por el helper local de credenciales GitHub y termino con codigo `1` sin salida; `main` local quedo `ahead 1`.
+- `git ls-remote origin refs/heads/main` tambien quedo colgado con `credential.helper=manager`.
+- Con `GIT_TERMINAL_PROMPT=0` y helper desactivado, Git confirma falta de credencial: `could not read Username for 'https://github.com': terminal prompts disabled`.
+- `gh` no esta instalado.
+- El conector GitHub no tiene acceso al repo privado `monitorimpactosocial/servicios_ecosistemicos` (`404`).
+- No hay clave SSH disponible en `%USERPROFILE%\.ssh`.
+
+### Pendiente operativo
+
+- Publicar el frontend cuando la credencial GitHub local este disponible: `git push origin main`.
+- Luego verificar `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702g`, confirmar que `config.js` sirva `APP_VERSION 0.3.10`, que `app.js` registre `service-worker-20260702g.js` y que el login admin ya no muestre error de cuota.
