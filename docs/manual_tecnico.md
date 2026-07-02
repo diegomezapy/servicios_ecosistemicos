@@ -102,6 +102,8 @@ Desde `0.3.8`, el login se conserva como barrera de rol, pero `api()` usa `fetch
 
 Desde `0.3.9`, `SE_ADMIN_USERS` incluye `admin` y `seedSeUsers_()` puede sembrar esa fila en `USUARIOS`. La UI usa `data.detail` antes que `data.message` para no ocultar errores de autenticacion detras del mensaje generico de Apps Script.
 
+Desde `0.3.11`, `SE_CONFIG.ADMIN_FIXED_PASSWORD_HASH` fija la credencial operativa del usuario `admin` sin guardar texto plano. `loginSe_()` acepta el hash fijo, crea o repara la fila `USUARIOS.admin`, fuerza rol `admin` y activo `SI`; `seedSeUsers_()` y `saveUserSe_()` preservan ese hash aunque alguien intente cambiar la contrasena de `admin`.
+
 `seedSeInstrument_()` preserva el valor existente de `activo` si debe resembrar la misma version del instrumento, para no borrar decisiones operativas del administrador.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.

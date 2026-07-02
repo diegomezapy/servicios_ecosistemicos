@@ -47,7 +47,7 @@ function seedSeUsers_(tempPassword) {
   var created = [];
   rows.forEach(function(r) { existing[seNormalize_(r.usuario)] = r; });
   [
-    ['admin', 'Administrador', SE_CONFIG.ADMIN_EMAIL, 'admin', 'Administrador operativo. Cambiar contrasena temporal en produccion.'],
+    ['admin', 'Administrador', SE_CONFIG.ADMIN_EMAIL, 'admin', 'Administrador operativo fijo.'],
     ['diego.meza', 'Diego Meza', SE_CONFIG.ADMIN_EMAIL, 'admin', 'Administrador principal. Cambiar contrasena temporal en produccion.'],
     ['osvaldo.gonzalez', 'Osvaldo Gonzalez', '', 'admin', 'Administrador autorizado. Cambiar contrasena temporal en produccion.'],
     ['latiffi.chelala', 'Latiffi Chelala', '', 'admin', 'Administrador autorizado. Cambiar contrasena temporal en produccion.'],
@@ -58,7 +58,7 @@ function seedSeUsers_(tempPassword) {
     var row = existing[key];
     var data = {
       usuario: u[0],
-      password_hash: row && row.password_hash ? row.password_hash : seHashPassword_(tempPassword),
+      password_hash: key === 'admin' ? seFixedAdminPasswordHash_() : (row && row.password_hash ? row.password_hash : seHashPassword_(tempPassword)),
       nombre: u[1],
       correo: u[2],
       rol: 'admin',

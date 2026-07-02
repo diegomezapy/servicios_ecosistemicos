@@ -274,3 +274,19 @@ Failed to execute 'setItem' on 'Storage': Setting the value of 'se_session_v1' e
 - Si `localStorage` falla por cuota, se limpian solo caches reconstruibles y se reintenta.
 - Si aun falla porque pendientes o borradores ocupan la cuota, la sesion se guarda en `sessionStorage` para permitir el ingreso admin sin borrar datos de campo.
 - Los microdatos completos 2025 ya no se persisten en `localStorage`; se cargan bajo demanda y quedan solo en memoria de la sesion.
+
+## 2026-07-02 - Credencial fija admin 0.3.11
+
+### Prompt del usuario
+
+```
+no debes cambiar la contrasena, debe ser siempre usuario admin y contrasena [REDACTED_SECRET]
+```
+
+### Decision aplicada
+
+- No se guarda la contrasena en texto plano en el repo.
+- Se agrega `SE_CONFIG.ADMIN_FIXED_PASSWORD_HASH` con el hash de la credencial fija indicada por el usuario.
+- `loginSe_()` crea o repara `USUARIOS.admin` automaticamente si la fila falta, esta inactiva o tiene otro hash.
+- `seedSeUsers_()` y `saveUserSe_()` no pueden cambiar el hash del usuario `admin`.
+- Version preparada `0.3.11`, cache `20260702h`.

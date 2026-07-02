@@ -1,11 +1,12 @@
 var SE_CONFIG = {
   APP_NAME: 'Servicios Ecosistemicos',
-  APP_VERSION: '0.3.10',
+  APP_VERSION: '0.3.11',
   INSTRUMENT_VERSION: '2026-03',
   SHEET_ID: '1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4',
   DRIVE_FOLDER_ID: '1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow',
   SESSION_TTL_HOURS: 12,
-  ADMIN_EMAIL: 'monitorimpactosocial@gmail.com'
+  ADMIN_EMAIL: 'monitorimpactosocial@gmail.com',
+  ADMIN_FIXED_PASSWORD_HASH: '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92'
 };
 
 var SE_ADMIN_USERS = [

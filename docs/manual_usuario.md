@@ -45,6 +45,8 @@ Desde `0.3.8`, si el navegador queda con una version anterior o no aparecen los 
 
 Desde `0.3.9`, tambien se puede ingresar con el usuario operativo `admin`, siempre que use la contrasena administrativa vigente guardada en la hoja `USUARIOS`. Si la contrasena no coincide, la app mostrara `Contrasena incorrecta`.
 
+Desde `0.3.11`, el usuario operativo `admin` mantiene la credencial fija indicada por el responsable del proyecto. Si esa fila fue alterada en `USUARIOS`, el backend la repara al iniciar sesion correctamente.
+
 ## Trabajo sin conexion
 
 Si no hay conexion, la ficha queda guardada en `Sincronizacion` como pendiente local. No se borra hasta que el backend confirma guardado.

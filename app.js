@@ -135,7 +135,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702g.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702h.js').catch(function () {});
     }
   }
 

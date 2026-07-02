@@ -1037,3 +1037,22 @@ El bloqueo ya no estaba en la contrasena ni en Apps Script. Ocurria en el navega
 
 - Publicar el frontend cuando la credencial GitHub local este disponible: `git push origin main`.
 - Luego verificar `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702g`, confirmar que `config.js` sirva `APP_VERSION 0.3.10`, que `app.js` registre `service-worker-20260702g.js` y que el login admin ya no muestre error de cuota.
+
+## 2026-07-02 - Credencial fija del usuario admin
+
+### Problema reportado
+
+El usuario indico que no debe cambiarse la credencial del usuario operativo `admin`; debe mantenerse siempre la credencial fija indicada por el responsable del proyecto.
+
+### Cambios realizados
+
+- App/backend `0.3.11`, cache `20260702h`.
+- `SE_CONFIG.ADMIN_FIXED_PASSWORD_HASH` guarda solo el hash de la credencial fija solicitada, no texto plano.
+- `loginSe_()` reconoce `admin` como usuario fijo: valida contra el hash fijo y crea/repara la fila `USUARIOS.admin` si falta, esta inactiva o tiene otro hash.
+- `seedSeUsers_()` siempre preserva el hash fijo para `admin`, aunque el setup se ejecute de nuevo.
+- `saveUserSe_()` ignora intentos de cambiar la contrasena de `admin` desde administracion y fuerza rol `admin`, activo `SI`.
+- Se agrego `service-worker-20260702h.js` y se actualizaron cache-busting de `index.html`, `config.js`, `app.js` y `package.json`.
+
+### Pendiente operativo
+
+- Desplegar Apps Script, publicar GitHub Pages y verificar login real con `admin` y la credencial indicada por el usuario, sin registrar la contrasena en archivos versionados.

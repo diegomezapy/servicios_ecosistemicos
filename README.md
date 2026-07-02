@@ -17,7 +17,7 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.10`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.11`.
 
 ## Modulos
 
@@ -76,7 +76,7 @@ Desde `0.3.1`, el visor de `Registros` permite cargar los microdatos 2025 comple
    setupServiciosEcosistemicos()
    ```
 4. No ejecutar el setup en el Apps Script asociado a la planilla vieja: esa copia puede conservar llamadas antiguas a `Session.getActiveUser()` y pedir el scope innecesario `userinfo.email`.
-5. Copiar la contrasena temporal devuelta si se crearon usuarios nuevos y cambiarla en la hoja `USUARIOS`.
+5. Copiar la contrasena temporal devuelta si se crearon usuarios nuevos y cambiarla en la hoja `USUARIOS`, excepto el usuario operativo `admin`, que usa la credencial fija indicada por el responsable del proyecto.
 6. Publicar el Apps Script como Web App:
    - Execute as: Me / USER_DEPLOYING.
    - Access: Anyone / ANYONE_ANONYMOUS, segun politica institucional.
@@ -116,9 +116,11 @@ Desde `0.3.9`, el alias operativo `admin` queda en `SE_ADMIN_USERS` y en el seed
 
 Desde `0.3.10`, si el navegador tiene llena la cuota de `localStorage`, la app limpia automaticamente solo caches reconstruibles (`records`, `referenceRecords`, dashboard, microdatos 2025, estado de preguntas y ultima sync) antes de guardar sesion, borrador o pendientes. No borra `se_pending_v1` ni `se_draft_v1`. Si aun asi no puede persistir la sesion porque los pendientes/borradores ocupan la cuota, usa `sessionStorage` como respaldo temporal para permitir el ingreso admin. Los microdatos 2025 completos ya no se guardan en `localStorage`; se cargan bajo demanda y quedan solo en memoria de la sesion abierta.
 
+Desde `0.3.11`, el usuario operativo `admin` usa un hash fijo acordado por el responsable del proyecto. `loginSe_()` repara automaticamente la fila `USUARIOS.admin` si falta, esta inactiva o tiene otro hash; `seedSeUsers_()` y `saveUserSe_()` no permiten cambiar esa credencial desde setup ni administracion. No se guarda la contrasena en texto plano en el repositorio.
+
 ## Seguridad
 
-El repositorio no versiona el PDF ni el Excel fuente porque contienen datos personales. El setup no deja una contrasena fija publicada: genera una contrasena temporal en tiempo de ejecucion solo si crea usuarios nuevos. Debe cambiarse antes de produccion.
+El repositorio no versiona el PDF ni el Excel fuente porque contienen datos personales. Las contrasenas no se guardan en texto plano; para `admin` se usa el hash fijo solicitado por el responsable del proyecto y para otros usuarios el setup genera una contrasena temporal solo si crea usuarios nuevos.
 
 Admins iniciales permitidos:
 

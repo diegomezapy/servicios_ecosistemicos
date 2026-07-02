@@ -34,6 +34,12 @@ function saveUserSe_(payload) {
     observacion: user.observacion || ''
   };
   if (user.password) data.password_hash = seHashPassword_(user.password);
+  if (usuario === 'admin') {
+    data.password_hash = seFixedAdminPasswordHash_();
+    data.rol = 'admin';
+    data.activo = 'SI';
+    data.observacion = data.observacion || 'Administrador operativo fijo.';
+  }
   if (found) {
     seUpdateRowObject_(SE_SHEETS.USUARIOS, found._row, data);
   } else {

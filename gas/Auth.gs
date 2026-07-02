@@ -9,9 +9,14 @@ function loginSe_(payload) {
   users.forEach(function(row) {
     if (seNormalize_(row.usuario) === usuario) user = row;
   });
+  var passwordHash = seHashPassword_(password);
+  if (seIsFixedAdminUsuario_(usuario)) {
+    if (passwordHash !== seFixedAdminPasswordHash_()) throw new Error('Contrasena incorrecta.');
+    user = seEnsureFixedAdminUser_(user);
+  }
   if (!user) throw new Error('Usuario no encontrado.');
   if (seNormalize_(user.activo) !== 'si') throw new Error('Usuario inactivo.');
-  if (String(user.password_hash || '') !== seHashPassword_(password)) throw new Error('Contrasena incorrecta.');
+  if (!seIsFixedAdminUsuario_(usuario) && String(user.password_hash || '') !== passwordHash) throw new Error('Contrasena incorrecta.');
 
   var role = seEffectiveRole_(user.usuario, user.rol, user.correo);
   var token = Utilities.getUuid() + '-' + Utilities.getUuid();
@@ -84,6 +89,34 @@ function seUserRowByUsuario_(usuario) {
     if (seNormalize_(row.usuario) === normalized) found = row;
   });
   return found;
+}
+
+function seIsFixedAdminUsuario_(usuario) {
+  return seNormalize_(usuario) === 'admin';
+}
+
+function seFixedAdminPasswordHash_() {
+  return String(SE_CONFIG.ADMIN_FIXED_PASSWORD_HASH || '');
+}
+
+function seEnsureFixedAdminUser_(row) {
+  var data = {
+    usuario: 'admin',
+    password_hash: seFixedAdminPasswordHash_(),
+    nombre: 'Administrador',
+    correo: SE_CONFIG.ADMIN_EMAIL || '',
+    rol: 'admin',
+    activo: 'SI',
+    observacion: 'Administrador operativo fijo.'
+  };
+  if (row) {
+    seUpdateRowObject_(SE_SHEETS.USUARIOS, row._row, data);
+    return Object.assign({}, row, data);
+  }
+  data.fecha_creacion = seIso_();
+  data.ultimo_acceso = '';
+  var rowNumber = seAppendObject_(SE_SHEETS.USUARIOS, data, SE_HEADERS.USUARIOS);
+  return Object.assign({ _row: rowNumber }, data);
 }
 
 function seIsOfficialAdmin_(usuario) {
