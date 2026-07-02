@@ -215,3 +215,28 @@ No se pudo completar la operacion. Verifique conexion, permisos o sesion.
 - `app.js` prioriza `data.detail` para mostrar errores reales de backend.
 - Backend estable `@28`; `/exec` responde `appVersion 0.3.9`.
 - Login de prueba `admin` con contrasena falsa devuelve `Contrasena incorrecta`, confirmando que el alias existe.
+
+## 2026-07-02 - Reset password admin
+
+### Prompt del usuario
+
+```
+ahora dice contraseña incorrecta
+...
+Usuario
+admin
+...
+Contrasena incorrecta.
+Version 0.3.9 · Backend Apps Script + Google Sheets
+```
+
+### Diagnostico
+
+- El error `Contrasena incorrecta` confirma que `admin` existe y que el bloqueo restante era el hash de contrasena.
+
+### Accion y validacion
+
+- Se reseteo el `password_hash` de la fila `admin` en `USUARIOS`.
+- No se guardo la contrasena temporal en archivos versionados.
+- Login backend con `admin`: `success:true`, `rol: admin`, `permissions.canManageQuestions:true`.
+- Se cerro la sesion de prueba con `logout`.

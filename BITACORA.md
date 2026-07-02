@@ -971,3 +971,24 @@ La app publica y el backend estaban en `0.3.8`, pero la hoja `USUARIOS` no tenia
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 28`: deployment estable `@28`.
 - Healthcheck `/exec`: `appVersion 0.3.9`, `status online`.
 - Login de prueba con `usuario=admin` y contrasena falsa: responde `detail: "Contrasena incorrecta."`, confirmando que `admin` existe.
+
+## 2026-07-02 - Reset de contrasena temporal para usuario admin
+
+### Problema reportado
+
+El usuario confirmo que la app ya mostraba `Contrasena incorrecta.` al intentar ingresar con `admin`.
+
+### Diagnostico
+
+La fila `admin` ya existia y el backend la reconocia, pero el `password_hash` no correspondia a la contrasena ingresada por el usuario.
+
+### Accion aplicada
+
+- Se reseteo solo el `password_hash` de la fila `admin` en `USUARIOS`.
+- No se versiono ni registro en archivos la contrasena temporal.
+- Se actualizo la observacion de la fila `admin` indicando reset por Codex el `2026-07-02`.
+
+### Validacion
+
+- Login backend con `usuario=admin` y la contrasena temporal reseteada: `success:true`, `rol: admin`, `permissions.canManageQuestions:true`.
+- Logout de la sesion de prueba: `success:true`, `message: Sesion cerrada`.
