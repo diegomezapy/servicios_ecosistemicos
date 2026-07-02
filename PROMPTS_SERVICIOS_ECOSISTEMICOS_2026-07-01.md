@@ -37,9 +37,10 @@ AGREGAR BOTON ON/OFF A CADA PREGUNTA DEL CUESTIONARIO, DE MODO QUE SI UNO ESTA E
 - Deployment estable: `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @20`.
 - Healthcheck `/exec`: `appVersion 0.3.3`, `instrumentVersion 2026-03`, `status online`.
 
-## Pendiente de esta secuencia
+## Publicacion final
 
-- Commit local funcional: `ede857fb5af1fcb1d8ab21044ac09e130470b7da` (`Agregar control ON OFF de preguntas`).
-- Push a GitHub bloqueado por credenciales HTTPS no interactivas: Git no pudo leer usuario para `https://github.com`.
-- SSH no disponible para este repo y el conector GitHub devolvio `404` sobre `monitorimpactosocial/servicios_ecosistemicos`.
-- Verificacion publica final en GitHub Pages queda pendiente hasta autorizar credenciales y empujar `main`.
+- Push a GitHub resuelto el 2026-07-02 con Git Credential Manager.
+- Commit publicado en `main`: `a589e98543eb478c08d8d8245e9347e7243afa12` (incluye el commit funcional `ede857fb5af1fcb1d8ab21044ac09e130470b7da`).
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260701a`.
+- Evidencia publica: `index.html` referencia `20260701a`; `config.js` sirve `APP_VERSION 0.3.3`; `app.js` contiene `setInstrumentFieldStatus`, `fieldToggleHtml`, `submittableFields` y registra `service-worker-20260701a.js`; `service-worker-20260701a.js` responde con cache `servicios-ecosistemicos-v0.3.3-20260701a`.
+- Si un navegador sigue viendo la version anterior, corresponde recarga forzada o limpieza del service worker local.
