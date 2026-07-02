@@ -17,7 +17,7 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.6`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.7`.
 
 ## Modulos
 
@@ -107,6 +107,8 @@ Desde `0.3.4`, una sesion local `LOCAL-` guardada no se reutiliza cuando el back
 Desde `0.3.5`, los administradores oficiales definidos en `SE_ADMIN_USERS` conservan la vista ON/OFF aunque el rol de una sesion o el formato de usuario/correo llegue degradado. El backend vuelve a resolver el rol efectivo antes de permitir acciones administrativas.
 
 Desde `0.3.6`, `getBootstrap` devuelve `permissions.canManageQuestions` y el frontend refresca `state.user` desde esa respuesta. La visibilidad de ON/OFF ya no depende solo del rol almacenado en `localStorage`; depende del permiso real que resuelve el backend.
+
+Desde `0.3.7`, la pantalla de login incluye `Limpiar sesion local`. Esa accion borra la sesion `LOCAL-`, limpia caches propios de la PWA, desregistra el service worker y recarga con `reset_session=1`, sin borrar fichas pendientes ni borradores.
 
 ## Seguridad
 

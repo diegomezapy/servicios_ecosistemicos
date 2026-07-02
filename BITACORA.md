@@ -869,3 +869,36 @@ Aunque `0.3.5` reforzo el reconocimiento de administradores oficiales, el fronte
 - POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
 - Commit funcional publicado: `aa232810a6bfcef35d01dde389a60b28cc3049be` (`Mostrar ON OFF con permiso backend`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702c`: `index.html` referencia `20260702c`; `config.js` sirve `APP_VERSION 0.3.6`; `app.js` contiene `permissions`, `state.permissions`, `canManageQuestions` y registra `service-worker-20260702c.js`; `service-worker-20260702c.js` responde con cache `servicios-ecosistemicos-v0.3.6-20260702c`.
+
+## 2026-07-02 - Limpieza explicita de sesion local en login
+
+### Problema reportado
+
+El usuario indico que seguia sin funcionar y que la pantalla mostraba: `El backend ya esta activo. Ingrese nuevamente para habilitar administracion y activar preguntas.`
+
+### Causa
+
+La deteccion de una sesion local `LOCAL-` era demasiado bloqueante: borraba `se_session_v1`, pero dejaba al usuario en la pantalla de login con un mensaje que parecia error permanente y sin una accion visible para limpiar caches/service worker.
+
+### Cambios funcionales
+
+- App version `0.3.7`.
+- Cache-busting actualizado a `20260702d`.
+- Se reemplazo el mensaje bloqueante por `Sesion local anterior limpiada. Ingrese usuario y contrasena del backend.`
+- Se agrego el boton `Limpiar sesion local` en login.
+- `resetLocalBrowserSession()` borra `se_session_v1`, limpia caches PWA con prefijo `servicios-ecosistemicos-`, desregistra service workers y recarga con `?appv=20260702d&reset_session=1`.
+- La sesion backend real guarda tambien `permissions` en `localStorage`.
+- Se agrego `service-worker-20260702d.js`.
+
+### Validaciones y deployment
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `git diff --check`: OK, solo avisos CRLF de Git.
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos limpieza sesion local 0.3.7"`: version GAS `24`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 24`: deployment estable actualizado a `@24`.
+- `npx clasp deployments`: deployment estable `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @24`.
+- Healthcheck `/exec`: `appVersion 0.3.7`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-07-02T09:28:24-03:00`.
+- POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
+- Pendiente de esta entrada: commit/push y verificacion publica GitHub Pages con `?appv=20260702d`.

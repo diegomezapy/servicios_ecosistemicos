@@ -39,6 +39,8 @@ Si un administrador oficial ingresa y no ve botones `ON/OFF`, debe recargar la v
 
 Desde `0.3.6`, al iniciar sesion la app actualiza automaticamente el permiso de administracion desde el backend. Si aun no aparecen los botones, cierre sesion, abra la URL con `?appv=20260702c` y vuelva a ingresar.
 
+Desde `0.3.7`, si la pantalla muestra avisos de sesion local, use `Limpiar sesion local` en el login y luego ingrese nuevamente. Esa limpieza no borra fichas pendientes.
+
 ## Trabajo sin conexion
 
 Si no hay conexion, la ficha queda guardada en `Sincronizacion` como pendiente local. No se borra hasta que el backend confirma guardado.

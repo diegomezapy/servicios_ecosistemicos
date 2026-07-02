@@ -96,3 +96,38 @@ los botones on/off no aparecen, siguen sin poder verse
 - POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
 - Commit funcional publicado: `aa232810a6bfcef35d01dde389a60b28cc3049be` (`Mostrar ON OFF con permiso backend`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702c`: `index.html` referencia `20260702c`; `config.js` sirve `APP_VERSION 0.3.6`; `app.js` contiene `permissions`, `state.permissions`, `canManageQuestions` y registra `service-worker-20260702c.js`; `service-worker-20260702c.js` responde con cache `servicios-ecosistemicos-v0.3.6-20260702c`.
+
+## Prompt recibido
+
+```text
+sigue sin fiuncionar
+
+El backend ya esta activo. Ingrese nuevamente para habilitar administracion y activar preguntas.
+Version 0.3.6 · Backend Apps Script + Google Sheets
+```
+
+## Diagnostico
+
+- El mensaje venia de la deteccion de una sesion local `LOCAL-` en `init()`.
+- La app borraba `se_session_v1`, pero no ofrecia una accion visible para limpiar caches/service worker.
+- La frase parecia un error persistente aunque la accion requerida era limpiar la sesion local y entrar con credenciales backend.
+
+## Correccion aplicada
+
+- Version publica preparada: app `0.3.7`, cache `20260702d`, `service-worker-20260702d.js`.
+- Se reemplazo el texto bloqueante por un mensaje de limpieza de sesion.
+- Se agrego `Limpiar sesion local` en login.
+- La limpieza elimina `se_session_v1`, caches PWA y service workers, sin borrar fichas pendientes ni borradores.
+- La sesion backend real guarda tambien `permissions`.
+
+## Validaciones y deployment
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS con `node --check`: OK.
+- `git diff --check`: OK, solo avisos CRLF.
+- `npx clasp push -f`: OK.
+- GAS version: `24`.
+- Deployment estable: `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @24`.
+- Healthcheck `/exec`: `appVersion 0.3.7`, `instrumentVersion 2026-03`, `status online`.
+- POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
+- Pendiente: commit/push y verificacion publica con `?appv=20260702d`.

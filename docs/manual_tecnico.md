@@ -96,6 +96,8 @@ Desde `0.3.5`, `currentRole()` devuelve `admin` tambien cuando el usuario o corr
 
 Desde `0.3.6`, `loginSe_()` y `getBootstrapSe_()` devuelven `permissions.canManageQuestions`. `bootstrap()` actualiza `state.user` y `state.permissions` antes de renderizar, y los botones `ON/OFF` se muestran por `canManageQuestions()` en vez de depender solo de `currentRole()`. `seRequireSession_()` vuelve a leer la fila actual de `USUARIOS` para resolver rol/correo y corregir sesiones antiguas degradadas.
 
+Desde `0.3.7`, `resetLocalBrowserSession()` elimina solo `se_session_v1`, borra caches PWA con prefijo `servicios-ecosistemicos-`, desregistra service workers y recarga con `?appv=20260702d&reset_session=1`. No elimina `se_pending_v1` ni `se_draft_v1`.
+
 `seedSeInstrument_()` preserva el valor existente de `activo` si debe resembrar la misma version del instrumento, para no borrar decisiones operativas del administrador.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.

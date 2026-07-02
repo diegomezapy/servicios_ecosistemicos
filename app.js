@@ -70,15 +70,22 @@
     registerServiceWorker();
 
     var session = loadJson(STORE.session, null);
-    if (sessionIsLocal(session) && isApiConfigured()) {
-      localStorage.removeItem(STORE.session);
+    if (shouldResetSessionFromUrl()) {
+      clearLocalSession();
       showLogin();
-      setLoginMessage('El backend ya esta activo. Ingrese nuevamente para habilitar administracion y activar preguntas.');
+      setLoginMessage('Sesion local limpiada. Ingrese nuevamente.');
+      return;
+    }
+    if (sessionIsLocal(session) && isApiConfigured()) {
+      clearLocalSession();
+      showLogin();
+      setLoginMessage('Sesion local anterior limpiada. Ingrese usuario y contrasena del backend.');
       return;
     }
     if (session && session.token && session.user) {
       state.token = session.token;
       state.user = session.user;
+      state.permissions = session.permissions || {};
       showApp();
       bootstrap();
     } else {
@@ -102,6 +109,8 @@
       ev.preventDefault();
       login();
     });
+    var reset = document.getElementById('reset-session-btn');
+    if (reset) reset.onclick = resetLocalBrowserSession;
   }
 
   function setLoginMessage(message) {
@@ -123,7 +132,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702c.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702d.js').catch(function () {});
     }
   }
 
@@ -143,7 +152,7 @@
       state.token = data.token;
       state.user = data.user;
       state.permissions = data.permissions || {};
-      localStorage.setItem(STORE.session, JSON.stringify({ token: state.token, user: state.user }));
+      saveSession();
       showApp();
       await bootstrap();
     } catch (err) {
@@ -209,9 +218,9 @@
       var data = await api({ action: 'getBootstrap', token: state.token });
       if (data.user) {
         state.user = Object.assign({}, state.user || {}, data.user);
-        localStorage.setItem(STORE.session, JSON.stringify({ token: state.token, user: state.user }));
       }
       state.permissions = data.permissions || {};
+      saveSession();
       if (data.catalogs) state.catalogs = mergeCatalogs(INSTRUMENT.catalogs || {}, data.catalogs);
       if (data.fieldStatus) {
         state.fieldStatus = normalizeFieldStatus(data.fieldStatus);
@@ -257,6 +266,50 @@
     return data;
   }
 
+  function saveSession() {
+    if (!state.token || !state.user) return;
+    localStorage.setItem(STORE.session, JSON.stringify({
+      token: state.token,
+      user: state.user,
+      permissions: state.permissions || {}
+    }));
+  }
+
+  function shouldResetSessionFromUrl() {
+    return /(?:[?&])reset_session=1(?:&|$)/.test(window.location.search || '');
+  }
+
+  function clearLocalSession() {
+    state.token = '';
+    state.user = null;
+    state.permissions = {};
+    localStorage.removeItem(STORE.session);
+  }
+
+  function resetLocalBrowserSession() {
+    clearLocalSession();
+    var cleanup = Promise.resolve();
+    if ('caches' in window) {
+      cleanup = cleanup.then(function () {
+        return caches.keys().then(function (keys) {
+          return Promise.all(keys.filter(function (key) {
+            return /^servicios-ecosistemicos-/.test(key);
+          }).map(function (key) { return caches.delete(key); }));
+        });
+      });
+    }
+    if ('serviceWorker' in navigator) {
+      cleanup = cleanup.then(function () {
+        return navigator.serviceWorker.getRegistrations().then(function (registrations) {
+          return Promise.all(registrations.map(function (registration) { return registration.unregister(); }));
+        });
+      });
+    }
+    cleanup.finally(function () {
+      window.location.href = window.location.pathname + '?appv=20260702d&reset_session=1';
+    });
+  }
+
   function isApiConfigured() {
     return CFG.API_URL && CFG.API_URL.indexOf('PASTE_APPS_SCRIPT') === -1;
   }
@@ -271,9 +324,7 @@
 
   function requireBackendSession(message) {
     if (!isLocalSession()) return true;
-    localStorage.removeItem(STORE.session);
-    state.token = '';
-    state.user = null;
+    clearLocalSession();
     showLogin();
     setLoginMessage(message || 'Esta accion requiere ingresar nuevamente con el backend activo.');
     return false;
