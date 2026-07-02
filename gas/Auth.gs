@@ -29,7 +29,8 @@ function loginSe_(payload) {
   }, SE_HEADERS.SESIONES);
   seUpdateRowObject_(SE_SHEETS.USUARIOS, user._row, { ultimo_acceso: seIso_(now), rol: role });
   seLog_('login', user.usuario, role, '', 'auth', 'Inicio de sesion');
-  return seOk_({ token: token, user: publicUserSe_(user, role) });
+  var publicUser = publicUserSe_(user, role);
+  return seOk_({ token: token, user: publicUser, permissions: sePermissions_({ rol: publicUser.rol }) });
 }
 
 function logoutSe_(payload) {
@@ -55,15 +56,34 @@ function seRequireSession_(token) {
     seUpdateRowObject_(SE_SHEETS.SESIONES, found._row, { activo: 'NO' });
     throw new Error('Sesion vencida. Ingrese nuevamente.');
   }
+  var user = seUserRowByUsuario_(found.usuario);
+  var correo = found.correo || (user && user.correo) || '';
+  var role = seEffectiveRole_(found.usuario, user ? user.rol : found.rol, correo);
   return {
     usuario: found.usuario,
-    nombre: found.nombre || found.usuario,
-    rol: seEffectiveRole_(found.usuario, found.rol, found.correo)
+    nombre: (user && user.nombre) || found.nombre || found.usuario,
+    correo: correo,
+    rol: role
   };
 }
 
 function seCan_(session, roles) {
   return roles.indexOf(session.rol) !== -1;
+}
+
+function sePermissions_(session) {
+  return {
+    canManageQuestions: seCan_(session, ['admin'])
+  };
+}
+
+function seUserRowByUsuario_(usuario) {
+  var normalized = seNormalize_(usuario);
+  var found = null;
+  seRows_(SE_SHEETS.USUARIOS).forEach(function(row) {
+    if (seNormalize_(row.usuario) === normalized) found = row;
+  });
+  return found;
 }
 
 function seIsOfficialAdmin_(usuario) {
@@ -79,7 +99,7 @@ function seAdminUserKey_(value) {
 function seEffectiveRole_(usuario, rol, correo) {
   var normalizedRole = seNormalize_(rol || 'cargador');
   if (seIsOfficialAdmin_(usuario) || seIsOfficialAdmin_(correo)) return 'admin';
-  if (normalizedRole === 'admin') return 'cargador';
+  if (normalizedRole === 'admin') return 'admin';
   if (['supervisor', 'viewer', 'cargador'].indexOf(normalizedRole) !== -1) return normalizedRole;
   return 'cargador';
 }

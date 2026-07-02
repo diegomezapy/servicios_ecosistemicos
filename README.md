@@ -17,7 +17,7 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.5`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.6`.
 
 ## Modulos
 
@@ -105,6 +105,8 @@ Si Google bloquea temporalmente el Web App y el navegador muestra `Failed to fet
 Desde `0.3.4`, una sesion local `LOCAL-` guardada no se reutiliza cuando el backend ya esta configurado: la app pide ingresar nuevamente con usuario y contrasena reales. La administracion ON/OFF de preguntas solo funciona con sesion backend activa porque debe escribir en `INSTRUMENTO.activo`.
 
 Desde `0.3.5`, los administradores oficiales definidos en `SE_ADMIN_USERS` conservan la vista ON/OFF aunque el rol de una sesion o el formato de usuario/correo llegue degradado. El backend vuelve a resolver el rol efectivo antes de permitir acciones administrativas.
+
+Desde `0.3.6`, `getBootstrap` devuelve `permissions.canManageQuestions` y el frontend refresca `state.user` desde esa respuesta. La visibilidad de ON/OFF ya no depende solo del rol almacenado en `localStorage`; depende del permiso real que resuelve el backend.
 
 ## Seguridad
 

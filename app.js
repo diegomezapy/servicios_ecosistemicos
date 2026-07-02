@@ -31,6 +31,8 @@
 
   var OFFICIAL_ADMINS = [
     'diego.meza',
+    'monitorimpactosocial',
+    'monitorimpactosocial@gmail.com',
     'osvaldo.gonzalez',
     'latiffi.chelala',
     'noelia.mendoza',
@@ -55,7 +57,8 @@
     rankOrder: {},
     locationPrecision: '',
     formRendered: false,
-    saving: false
+    saving: false,
+    permissions: {}
   };
 
   document.addEventListener('DOMContentLoaded', init);
@@ -120,7 +123,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702b.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702c.js').catch(function () {});
     }
   }
 
@@ -139,6 +142,7 @@
       var data = await api({ action: 'login', usuario: usuario, password: password });
       state.token = data.token;
       state.user = data.user;
+      state.permissions = data.permissions || {};
       localStorage.setItem(STORE.session, JSON.stringify({ token: state.token, user: state.user }));
       showApp();
       await bootstrap();
@@ -159,6 +163,7 @@
     var normalized = String(usuario || '').trim().toLowerCase();
     var role = isOfficialAdminUser(normalized) ? 'admin' : 'cargador';
     state.token = 'LOCAL-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    state.permissions = { canManageQuestions: role === 'admin' };
     state.user = {
       usuario: normalized,
       nombre: normalized,
@@ -173,6 +178,7 @@
     var oldToken = state.token;
     state.token = '';
     state.user = null;
+    state.permissions = {};
     localStorage.removeItem(STORE.session);
     if (oldToken && oldToken.indexOf('LOCAL-') !== 0 && isApiConfigured()) {
       api({ action: 'logout', token: oldToken }).catch(function () {});
@@ -201,6 +207,11 @@
     }
     try {
       var data = await api({ action: 'getBootstrap', token: state.token });
+      if (data.user) {
+        state.user = Object.assign({}, state.user || {}, data.user);
+        localStorage.setItem(STORE.session, JSON.stringify({ token: state.token, user: state.user }));
+      }
+      state.permissions = data.permissions || {};
       if (data.catalogs) state.catalogs = mergeCatalogs(INSTRUMENT.catalogs || {}, data.catalogs);
       if (data.fieldStatus) {
         state.fieldStatus = normalizeFieldStatus(data.fieldStatus);
@@ -503,7 +514,7 @@
   }
 
   function fieldToggleHtml(field, active) {
-    if (currentRole() !== 'admin') return '';
+    if (!canManageQuestions()) return '';
     return '<button type="button" class="field-toggle ' + (active ? 'is-on' : 'is-off') + '" data-field-toggle="' + esc(field.name) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
       '<span>' + (active ? 'ON' : 'OFF') + '</span>' +
     '</button>';
@@ -640,7 +651,7 @@
     var fields = (section.fields || []).map(function (field) {
       return Object.assign({ sectionId: section.id, sectionTitle: section.title }, field);
     });
-    if (currentRole() === 'admin') return fields;
+    if (canManageQuestions()) return fields;
     return fields.filter(fieldIsActive);
   }
 
@@ -671,7 +682,7 @@
   }
 
   async function toggleFieldStatus(name, active) {
-    if (currentRole() !== 'admin') return;
+    if (!canManageQuestions()) return;
     var field = fieldByName(name);
     if (!field) return;
     if (!requireBackendSession('La activacion de preguntas requiere ingresar nuevamente con usuario y contrasena del backend activo.')) {
@@ -2442,6 +2453,10 @@
     if (role === 'admin') return 'admin';
     if (state.user && (isOfficialAdminUser(state.user.usuario) || isOfficialAdminUser(state.user.correo))) return 'admin';
     return role;
+  }
+
+  function canManageQuestions() {
+    return !!(state.permissions && state.permissions.canManageQuestions) || currentRole() === 'admin';
   }
 
   function adminUserKey(value) {

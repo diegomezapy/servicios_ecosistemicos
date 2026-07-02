@@ -94,6 +94,8 @@ Desde `0.3.4`, las sesiones locales `LOCAL-` no se reanudan si `config.js` tiene
 
 Desde `0.3.5`, `currentRole()` devuelve `admin` tambien cuando el usuario o correo pertenece a `OFFICIAL_ADMINS`. En Apps Script, `seEffectiveRole_()` reconoce administradores oficiales por usuario o correo, acepta nombres tipo email comparando la parte anterior a `@` y evita que sesiones heredadas oculten `setInstrumentFieldStatus` a administradores autorizados.
 
+Desde `0.3.6`, `loginSe_()` y `getBootstrapSe_()` devuelven `permissions.canManageQuestions`. `bootstrap()` actualiza `state.user` y `state.permissions` antes de renderizar, y los botones `ON/OFF` se muestran por `canManageQuestions()` en vez de depender solo de `currentRole()`. `seRequireSession_()` vuelve a leer la fila actual de `USUARIOS` para resolver rol/correo y corregir sesiones antiguas degradadas.
+
 `seedSeInstrument_()` preserva el valor existente de `activo` si debe resembrar la misma version del instrumento, para no borrar decisiones operativas del administrador.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.

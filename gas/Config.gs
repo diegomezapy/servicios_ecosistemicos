@@ -1,6 +1,6 @@
 var SE_CONFIG = {
   APP_NAME: 'Servicios Ecosistemicos',
-  APP_VERSION: '0.3.5',
+  APP_VERSION: '0.3.6',
   INSTRUMENT_VERSION: '2026-03',
   SHEET_ID: '1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4',
   DRIVE_FOLDER_ID: '1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow',
@@ -10,6 +10,8 @@ var SE_CONFIG = {
 
 var SE_ADMIN_USERS = [
   'diego.meza',
+  'monitorimpactosocial',
+  'monitorimpactosocial@gmail.com',
   'osvaldo.gonzalez',
   'latiffi.chelala',
   'noelia.mendoza',

@@ -2,6 +2,7 @@ function getBootstrapSe_(payload) {
   var session = seRequireSession_(payload.token);
   return seOk_({
     user: session,
+    permissions: sePermissions_(session),
     catalogs: seCatalogs_(),
     fieldStatus: seInstrumentStatusMap_(),
     recent: seRecentRecords_(session, 50),

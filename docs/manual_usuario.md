@@ -37,6 +37,8 @@ Si aparece un mensaje indicando que la activacion requiere backend activo, cierr
 
 Si un administrador oficial ingresa y no ve botones `ON/OFF`, debe recargar la version publica actual. Desde `0.3.5`, la app reconoce tambien el usuario o correo oficial para mantener visible la administracion de preguntas.
 
+Desde `0.3.6`, al iniciar sesion la app actualiza automaticamente el permiso de administracion desde el backend. Si aun no aparecen los botones, cierre sesion, abra la URL con `?appv=20260702c` y vuelva a ingresar.
+
 ## Trabajo sin conexion
 
 Si no hay conexion, la ficha queda guardada en `Sincronizacion` como pendiente local. No se borra hasta que el backend confirma guardado.

@@ -62,3 +62,36 @@ los botonesa on off desparecieron
 - POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
 - Commit funcional publicado: `1aca2b456feb6b79168d59f89e915ac177ad5a72` (`Restaurar botones ON OFF para admins`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702b`: `index.html` referencia `20260702b`; `config.js` sirve `APP_VERSION 0.3.5`; `app.js` contiene `isOfficialAdminUser`, `adminUserKey` y registra `service-worker-20260702b.js`; `service-worker-20260702b.js` responde con cache `servicios-ecosistemicos-v0.3.5-20260702b`.
+
+## Prompt recibido
+
+```text
+los botones on/off no aparecen, siguen sin poder verse
+```
+
+## Diagnostico
+
+- El frontend podia conservar `state.user` desde `localStorage` y no aplicaba la respuesta `user` de `getBootstrap`.
+- Los botones seguian dependiendo de una inferencia de rol local.
+- El backend no devolvia una bandera explicita para indicar si la sesion puede administrar preguntas.
+
+## Correccion aplicada
+
+- Version publica preparada: app `0.3.6`, cache `20260702c`, `service-worker-20260702c.js`.
+- `loginSe_()` y `getBootstrapSe_()` devuelven `permissions.canManageQuestions`.
+- `bootstrap()` refresca `state.user` y `state.permissions`.
+- La UI muestra ON/OFF usando `canManageQuestions()`.
+- Apps Script vuelve a leer `USUARIOS` al validar sesion para corregir sesiones degradadas.
+- Se suma `monitorimpactosocial` como administrador oficial.
+
+## Validaciones y deployment
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS con `node --check`: OK.
+- `git diff --check`: OK, solo avisos CRLF.
+- `npx clasp push -f`: OK.
+- GAS version: `23`.
+- Deployment estable: `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @23`.
+- Healthcheck `/exec`: `appVersion 0.3.6`, `instrumentVersion 2026-03`, `status online`.
+- POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
+- Pendiente: commit/push y verificacion publica con `?appv=20260702c`.
