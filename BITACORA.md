@@ -831,4 +831,5 @@ La visibilidad de los botones dependia estrictamente de `currentRole() === 'admi
 - `npx clasp deployments`: deployment estable `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @22`.
 - Healthcheck `/exec`: `appVersion 0.3.5`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-07-02T08:51:19-03:00`.
 - POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
-- Pendiente de esta entrada: commit/push y verificacion publica GitHub Pages con `?appv=20260702b`.
+- Commit funcional publicado: `1aca2b456feb6b79168d59f89e915ac177ad5a72` (`Restaurar botones ON OFF para admins`).
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702b`: `index.html` referencia `20260702b`; `config.js` sirve `APP_VERSION 0.3.5`; `app.js` contiene `isOfficialAdminUser`, `adminUserKey` y registra `service-worker-20260702b.js`; `service-worker-20260702b.js` responde con cache `servicios-ecosistemicos-v0.3.5-20260702b`.
