@@ -94,4 +94,5 @@ los botones on/off no aparecen, siguen sin poder verse
 - Deployment estable: `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @23`.
 - Healthcheck `/exec`: `appVersion 0.3.6`, `instrumentVersion 2026-03`, `status online`.
 - POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
-- Pendiente: commit/push y verificacion publica con `?appv=20260702c`.
+- Commit funcional publicado: `aa232810a6bfcef35d01dde389a60b28cc3049be` (`Mostrar ON OFF con permiso backend`).
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702c`: `index.html` referencia `20260702c`; `config.js` sirve `APP_VERSION 0.3.6`; `app.js` contiene `permissions`, `state.permissions`, `canManageQuestions` y registra `service-worker-20260702c.js`; `service-worker-20260702c.js` responde con cache `servicios-ecosistemicos-v0.3.6-20260702c`.
