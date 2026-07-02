@@ -1053,6 +1053,21 @@ El usuario indico que no debe cambiarse la credencial del usuario operativo `adm
 - `saveUserSe_()` ignora intentos de cambiar la contrasena de `admin` desde administracion y fuerza rol `admin`, activo `SI`.
 - Se agrego `service-worker-20260702h.js` y se actualizaron cache-busting de `index.html`, `config.js`, `app.js` y `package.json`.
 
-### Pendiente operativo
+### Validaciones
 
-- Desplegar Apps Script, publicar GitHub Pages y verificar login real con `admin` y la credencial indicada por el usuario, sin registrar la contrasena en archivos versionados.
+- `npm run check`: OK.
+- Chequeo GAS con `node --check` sobre `Auth.gs`, `Setup.gs`, `Admin.gs` y `Config.gs`: OK.
+- Busqueda `rg` confirmo que la contrasena fija no queda en texto plano en archivos versionados.
+- `git diff --check`: OK, solo avisos CRLF esperados de Windows.
+- `npx clasp push -f`: OK.
+- `npx clasp version "Servicios Ecosistemicos admin fijo 0.3.11"`: version GAS `30`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 30`: deployment estable actualizado a `@30`.
+- Healthcheck `/exec`: `success:true`, `appVersion 0.3.11`, `status online`.
+- Login backend con `usuario=admin` y la credencial indicada por el usuario: `success:true`, `rol: admin`, `permissions.canManageQuestions:true`; sesion de prueba cerrada con `logout`.
+- Commit funcional publicado en `main`: `72e5ff58de79eb4b0b29279b598ce22907783250` (`Fijar credencial admin operativa`).
+
+### Estado Pages
+
+- GitHub Pages seguia sirviendo el frontend anterior `0.3.10` al momento de la verificacion, incluso despues del commit vacio `e837587` para forzar rebuild.
+- Esto no bloquea el acceso con la credencial fija porque el frontend `0.3.10` consume el mismo backend `/exec`, ya actualizado a `0.3.11`.
+- Queda pendiente verificar que Pages sirva `config.js` con `APP_VERSION 0.3.11`, `index.html` con `20260702h` y `service-worker-20260702h.js` cuando GitHub Pages reconstruya.

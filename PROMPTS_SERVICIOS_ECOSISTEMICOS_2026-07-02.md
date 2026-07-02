@@ -290,3 +290,13 @@ no debes cambiar la contrasena, debe ser siempre usuario admin y contrasena [RED
 - `loginSe_()` crea o repara `USUARIOS.admin` automaticamente si la fila falta, esta inactiva o tiene otro hash.
 - `seedSeUsers_()` y `saveUserSe_()` no pueden cambiar el hash del usuario `admin`.
 - Version preparada `0.3.11`, cache `20260702h`.
+
+### Validacion
+
+- `npm run check`: OK.
+- Sintaxis GAS sobre `Auth.gs`, `Setup.gs`, `Admin.gs` y `Config.gs`: OK.
+- Busqueda en repo: no aparece la contrasena fija en texto plano.
+- Backend Apps Script estable `@30`, `/exec` responde `appVersion 0.3.11`.
+- Login backend con `admin` y credencial indicada: `success:true`, `rol: admin`, `canManageQuestions:true`; logout OK.
+- Commit publicado: `72e5ff58de79eb4b0b29279b598ce22907783250`.
+- Pages seguia sirviendo frontend `0.3.10` tras la espera y el commit vacio `e837587`, pero la funcionalidad de acceso ya depende del backend `0.3.11`.
