@@ -931,8 +931,7 @@ El backend `/exec` estaba activo, pero desde GitHub Pages el `fetch` del login p
 - `Get-Content -Raw gas\Code.gs | node --check -`: OK.
 - `git diff --check`: OK, solo advertencias CRLF esperadas.
 - `npx clasp push -f`: OK.
-- `npx clasp version "Servicios Ecosistemicos puente top postMessage 0.3.8"`: version GAS `26`.
-- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 26`: deployment estable `@26`.
+- `npx clasp deployments`: deployment estable `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @27`.
 - Healthcheck `/exec`: `appVersion 0.3.8`, `instrumentVersion 2026-03`, `status online`.
 - Prueba puente con usuario falso: el HTML contiene `servicios-ecosistemicos-gas`, `top.postMessage`, `parent.postMessage`, `Usuario no encontrado` y `0.3.8`.
 - Commit funcional publicado: `5efb9dadb57de3efdb2f9badd683c075fe1aa3fd` (`Corregir login admin con puente Apps Script`).
