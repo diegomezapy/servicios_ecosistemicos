@@ -1107,7 +1107,12 @@ El usuario volvio a ver en login admin:
 - `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 31`: deployment estable actualizado a `@31`.
 - Healthcheck `/exec`: `success:true`, `appVersion 0.3.12`, `status online`.
 - Login backend con `usuario=admin` y credencial fija: `success:true`, `rol: admin`, `permissions.canManageQuestions:true`; logout OK.
+- Commit funcional en `main`: `9b3d64943bcae60d62404ae07e4cd0887ae1fae4` (`Corregir sesion liviana para cuota local`).
+- Commit de configuracion estatica en `main`: `7e3ba917982be62faea2ddd18800071d24abfed3` (`Publicar Pages como sitio estatico`).
+- Rama `gh-pages` reemplazada por frontend estatico limpio: `9b246649a562380c32ac65f773fa465a3762fcfc` (`Publicar frontend estatico 0.3.12`), solo con archivos publicos (`index`, JS/CSS, manifest, assets y service workers).
+- GitHub Pages reconfigurado por API a `source.branch=gh-pages`, `source.path=/`.
+- URL publica verificada: `index.html` sirve `20260702i`, `config.js` sirve `APP_VERSION 0.3.12` y `service-worker-20260702i.js` responde HTTP 200.
 
-### Pendiente de publicacion
+### Estado Pages
 
-- Verificar que Pages deje de servir `0.3.9` para entregar `index.html` con `20260702i`, `config.js` con `APP_VERSION 0.3.12` y `service-worker-20260702i.js`.
+- La API de build quedo reportando `building` al cierre de la verificacion, pero la URL publica ya entrega el contenido nuevo `0.3.12`.

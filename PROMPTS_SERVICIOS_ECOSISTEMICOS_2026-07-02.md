@@ -332,4 +332,6 @@ Failed to execute 'setItem' on 'Storage': Setting the value of 'se_session_v1' e
 - Version preparada `0.3.12`, cache `20260702i`.
 - `saveSession()` guarda un payload minimo de sesion mediante `sessionPayload()`, `compactUser()` y `compactPermissions()`.
 - Se agrego `service-worker-20260702i.js`.
-- Se publicara el mismo contenido en `main` y `gh-pages` para cubrir ambas configuraciones posibles de GitHub Pages.
+- Se publico `main` con commits `9b3d649` y `7e3ba91`.
+- GitHub Pages seguia fallando desde `main`, por lo que se genero una rama `gh-pages` limpia con solo frontend estatico (`9b24664`) y se cambio Pages por API a `gh-pages /`.
+- URL publica verificada: `index.html` contiene `20260702i`, `config.js` sirve `APP_VERSION 0.3.12` y `service-worker-20260702i.js` responde HTTP 200.
