@@ -797,4 +797,5 @@ El backend `/exec` estaba online, pero el navegador podia conservar una sesion l
 - `npx clasp deployments`: deployment estable `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @21`.
 - Healthcheck `/exec`: `appVersion 0.3.4`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-07-02T08:34:40-03:00`.
 - POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
-- Pendiente de esta entrada: commit/push y verificacion publica GitHub Pages con `?appv=20260702a`.
+- Commit funcional publicado: `8be8d3a37c8bae7dfbf2e19e7aa8371325833035` (`Corregir sesion local para activar preguntas`).
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702a`: `index.html` referencia `20260702a`; `config.js` sirve `APP_VERSION 0.3.4`; `app.js` contiene `sessionIsLocal`, `requireBackendSession` y registra `service-worker-20260702a.js`; `service-worker-20260702a.js` responde con cache `servicios-ecosistemicos-v0.3.4-20260702a`.
