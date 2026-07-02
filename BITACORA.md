@@ -1068,6 +1068,6 @@ El usuario indico que no debe cambiarse la credencial del usuario operativo `adm
 
 ### Estado Pages
 
-- GitHub Pages seguia sirviendo el frontend anterior `0.3.10` al momento de la verificacion, incluso despues del commit vacio `e837587` para forzar rebuild.
-- Esto no bloquea el acceso con la credencial fija porque el frontend `0.3.10` consume el mismo backend `/exec`, ya actualizado a `0.3.11`.
+- GitHub Pages seguia sirviendo el frontend anterior `0.3.9` al momento de la verificacion, incluso despues del commit vacio `e837587` para forzar rebuild y de empujar `main` a la rama `gh-pages`.
+- Esto no bloquea el acceso con la credencial fija porque el frontend `0.3.9` consume el mismo backend `/exec`, ya actualizado a `0.3.11`.
 - Queda pendiente verificar que Pages sirva `config.js` con `APP_VERSION 0.3.11`, `index.html` con `20260702h` y `service-worker-20260702h.js` cuando GitHub Pages reconstruya.

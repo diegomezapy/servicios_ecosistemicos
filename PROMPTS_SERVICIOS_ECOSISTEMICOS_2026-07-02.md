@@ -299,4 +299,4 @@ no debes cambiar la contrasena, debe ser siempre usuario admin y contrasena [RED
 - Backend Apps Script estable `@30`, `/exec` responde `appVersion 0.3.11`.
 - Login backend con `admin` y credencial indicada: `success:true`, `rol: admin`, `canManageQuestions:true`; logout OK.
 - Commit publicado: `72e5ff58de79eb4b0b29279b598ce22907783250`.
-- Pages seguia sirviendo frontend `0.3.10` tras la espera y el commit vacio `e837587`, pero la funcionalidad de acceso ya depende del backend `0.3.11`.
+- Pages seguia sirviendo frontend `0.3.9` tras la espera, el commit vacio `e837587` y el push de `main` a `gh-pages`, pero la funcionalidad de acceso ya depende del backend `0.3.11`.
