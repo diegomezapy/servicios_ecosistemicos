@@ -132,3 +132,54 @@ Version 0.3.6 · Backend Apps Script + Google Sheets
 - POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
 - Commit funcional publicado: `cd7e25b671283d293a348c21a26d729535d24164` (`Agregar limpieza de sesion local`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702d`: `index.html` referencia `20260702d` y contiene el boton `reset-session-btn`; `config.js` sirve `APP_VERSION 0.3.7`; `app.js` contiene `resetLocalBrowserSession`, `reset_session=1`, `saveSession` y registra `service-worker-20260702d.js`; `service-worker-20260702d.js` responde con cache `servicios-ecosistemicos-v0.3.7-20260702d`.
+
+## 2026-07-02 - Login admin conservado y puente Apps Script 0.3.8
+
+### Prompt del usuario
+
+```
+no aparecen los botones on off, y tengo este mensaje de error
+
+Backend GAS no disponible. Entraste en modo captura local; las fichas quedaran pendientes.
+```
+
+### Prompt posterior del usuario
+
+```
+y si eliminamos el logeo? ademas yo necedsito que la app tenga un boton para actualizar la version y que siempre se pueda acceder en la misma url https://monitorimpactosocial.github.io/servicios_ecosistemicos/
+```
+
+### Rectificacion del usuario
+
+```
+mejor conservar el login para que solo el edmin pueda ver los botones de activar y desactivar pregutnbas
+```
+
+### Diagnostico
+
+- El backend GAS estaba activo y respondia `0.3.8` despues del deploy, pero el frontend anterior podia caer a modo captura local si `fetch` no podia leer el Web App desde GitHub Pages.
+- Ese modo local impedia obtener `permissions.canManageQuestions` real y dejaba al admin sin botones `ON/OFF`.
+- Se conservo login por pedido del usuario para que encuestadores no vean la administracion.
+
+### Implementacion
+
+- Version publica preparada: app `0.3.8`, cache `20260702e`, `service-worker-20260702e.js`.
+- Se agrego `bridgeApi()` en `app.js` como fallback de `fetchApi()`.
+- Se agrego soporte `bridge=1` en `gas/Code.gs`; Apps Script responde con `HtmlService` y `top.postMessage()`/`parent.postMessage()`.
+- Se elimino el fallback automatico de login a modo local cuando hay error de backend.
+- Se agrego `Actualizar version` en login y cabecera, recargando siempre la URL limpia configurada en `CFG.PUBLIC_URL`.
+- Se actualizo `service-worker-20260702d.js` para sacar navegadores pegados a cache anterior y `service-worker-20260702e.js` con estrategia red-primero.
+- Se reforzo `seSafeLogReplacer_()` para omitir password/contrasena en logs de error.
+
+### Validacion y publicacion
+
+- `npm run check`: OK.
+- `Get-Content -Raw gas\Code.gs | node --check -`: OK.
+- `git diff --check`: OK.
+- `npx clasp push -f`: OK.
+- `npx clasp version "Servicios Ecosistemicos puente top postMessage 0.3.8"`: version GAS `26`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 26`: deployment estable `@26`.
+- Healthcheck `/exec`: `appVersion 0.3.8`, `status online`.
+- Prueba puente con usuario falso: el HTML contiene `servicios-ecosistemicos-gas`, `top.postMessage`, `parent.postMessage`, `Usuario no encontrado` y `0.3.8`.
+- Commit funcional publicado: `5efb9dadb57de3efdb2f9badd683c075fe1aa3fd`.
+- GitHub Pages verificado en URL limpia: `index.html` sirve `20260702e`, `config.js` sirve `APP_VERSION 0.3.8`, `app.js` contiene `bridgeApi` y ya no contiene `Backend GAS no disponible`, `service-worker-20260702e.js` sirve cache `servicios-ecosistemicos-v0.3.8-20260702e`.

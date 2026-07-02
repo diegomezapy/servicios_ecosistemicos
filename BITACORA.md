@@ -903,3 +903,41 @@ La deteccion de una sesion local `LOCAL-` era demasiado bloqueante: borraba `se_
 - POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
 - Commit funcional publicado: `cd7e25b671283d293a348c21a26d729535d24164` (`Agregar limpieza de sesion local`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702d`: `index.html` referencia `20260702d` y contiene el boton `reset-session-btn`; `config.js` sirve `APP_VERSION 0.3.7`; `app.js` contiene `resetLocalBrowserSession`, `reset_session=1`, `saveSession` y registra `service-worker-20260702d.js`; `service-worker-20260702d.js` responde con cache `servicios-ecosistemicos-v0.3.7-20260702d`.
+
+## 2026-07-02 - Login admin conservado y puente Apps Script para ON/OFF
+
+### Problema reportado
+
+El usuario indico que los botones `ON/OFF` seguian sin aparecer y que la app mostraba: `Backend GAS no disponible. Entraste en modo captura local; las fichas quedaran pendientes.` Luego aclaro que era mejor conservar login para que solo el admin pueda ver los botones de activar/desactivar preguntas.
+
+### Diagnostico
+
+El backend `/exec` estaba activo, pero desde GitHub Pages el `fetch` del login podia caer por redireccion/CORS o cache y el frontend entraba automaticamente a modo local. Ese modo ocultaba o degradaba el permiso real `permissions.canManageQuestions`, por lo que el admin no llegaba a ver los controles `ON/OFF`.
+
+### Cambios realizados
+
+- App version `0.3.8`.
+- Se conserva el login y la separacion de roles: solo `admin` ve `ON/OFF`.
+- `api()` usa `fetchApi()` y, si el navegador no puede leer el Web App, cae a `bridgeApi()`.
+- `bridgeApi()` envia un formulario POST oculto a Apps Script con `bridge=1`; `doPost()` responde con `HtmlService` y `top.postMessage()`/`parent.postMessage()` para devolver JSON a la app publica.
+- Se elimino el fallback automatico de login a `startLocalSession()`. Si falla el login, se muestra el error real y no se inventa una sesion local que oculte la administracion.
+- Se agrego `Actualizar version` en login y cabecera. Limpia caches PWA, desregistra service workers y vuelve a abrir la URL limpia `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
+- `service-worker-20260702d.js` se actualizo para sacar navegadores pegados a `0.3.7`; `service-worker-20260702e.js` queda como version nueva con estrategia red-primero para assets propios.
+- `seSafeLogReplacer_()` omite claves de password/contrasena en logs de error.
+
+### Validaciones
+
+- `npm run check`: OK.
+- `Get-Content -Raw gas\Code.gs | node --check -`: OK.
+- `git diff --check`: OK, solo advertencias CRLF esperadas.
+- `npx clasp push -f`: OK.
+- `npx clasp version "Servicios Ecosistemicos puente top postMessage 0.3.8"`: version GAS `26`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 26`: deployment estable `@26`.
+- Healthcheck `/exec`: `appVersion 0.3.8`, `instrumentVersion 2026-03`, `status online`.
+- Prueba puente con usuario falso: el HTML contiene `servicios-ecosistemicos-gas`, `top.postMessage`, `parent.postMessage`, `Usuario no encontrado` y `0.3.8`.
+- Commit funcional publicado: `5efb9dadb57de3efdb2f9badd683c075fe1aa3fd` (`Corregir login admin con puente Apps Script`).
+- GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`: `index.html` sirve cache-busting `20260702e`, botones `refresh-login-btn` y `refresh-version-btn`; `config.js` sirve `APP_VERSION 0.3.8`; `app.js` contiene `bridgeApi`, `servicios-ecosistemicos-gas` y registra `service-worker-20260702e.js`; el texto viejo `Backend GAS no disponible` ya no aparece; `service-worker-20260702e.js` responde con cache `servicios-ecosistemicos-v0.3.8-20260702e` y `fetch(request)`.
+
+### Pendientes
+
+- Probar con credenciales reales de administrador en el navegador del usuario y confirmar que los botones `ON/OFF` aparecen en el cuestionario y en `Administracion`.
