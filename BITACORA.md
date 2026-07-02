@@ -766,3 +766,35 @@ El usuario solicito dos correcciones visibles en `https://monitorimpactosocial.g
 - Commit publicado en `main`: `a589e98543eb478c08d8d8245e9347e7243afa12` (incluye el commit funcional `ede857fb5af1fcb1d8ab21044ac09e130470b7da`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260701a`: `index.html` referencia `20260701a`; `config.js` sirve `APP_VERSION 0.3.3`; `app.js` contiene `setInstrumentFieldStatus`, `fieldToggleHtml`, `submittableFields` y registra `service-worker-20260701a.js`; `service-worker-20260701a.js` responde con cache `servicios-ecosistemicos-v0.3.3-20260701a`.
 - Pendiente operativo menor: si un navegador habia abierto la version `0.3.2`, hacer recarga forzada o limpiar el service worker para evitar cache viejo.
+
+## 2026-07-02 - Hotfix sesion local para activacion ON/OFF
+
+### Problema reportado
+
+El usuario indico que no podia usar el boton de activacion de preguntas y que la app mostraba: `La activacion de preguntas requiere backend activo.`
+
+### Causa
+
+El backend `/exec` estaba online, pero el navegador podia conservar una sesion local `LOCAL-` generada durante un bloqueo anterior del Web App. Esa sesion permite captura local/offline, pero no tiene token real para ejecutar la accion admin `setInstrumentFieldStatus`.
+
+### Cambios funcionales
+
+- App version `0.3.4`.
+- Cache-busting actualizado a `20260702a`.
+- `init()` descarta sesiones locales guardadas cuando hay backend `/exec` configurado y muestra login con una instruccion para reingresar.
+- El intento de activar/desactivar preguntas desde una sesion local manda al login real y muestra un mensaje especifico.
+- Se agrego `service-worker-20260702a.js`.
+- Se actualizaron `README.md`, `docs/manual_usuario.md` y `docs/manual_tecnico.md`.
+
+### Validaciones y deployment
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `git diff --check`: OK, solo avisos CRLF de Git.
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos hotfix sesion local ON OFF 0.3.4"`: version GAS `21`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 21`: deployment estable actualizado a `@21`.
+- `npx clasp deployments`: deployment estable `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @21`.
+- Healthcheck `/exec`: `appVersion 0.3.4`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-07-02T08:34:40-03:00`.
+- POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
+- Pendiente de esta entrada: commit/push y verificacion publica GitHub Pages con `?appv=20260702a`.

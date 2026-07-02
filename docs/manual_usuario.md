@@ -33,6 +33,8 @@ Los usuarios con rol `admin` ven un boton `ON/OFF` en cada pregunta del cuestion
 
 El cambio se guarda en el backend y se refleja al reconstruir el formulario. Si un encuestador tenia una version anterior abierta, debe volver a cargar la app o iniciar una nueva sesion para recibir el estado actualizado.
 
+Si aparece un mensaje indicando que la activacion requiere backend activo, cierre sesion o recargue la app e ingrese nuevamente con usuario y contrasena. Ese aviso indica que el navegador estaba usando una sesion local de captura, no una sesion real del backend.
+
 ## Trabajo sin conexion
 
 Si no hay conexion, la ficha queda guardada en `Sincronizacion` como pendiente local. No se borra hasta que el backend confirma guardado.

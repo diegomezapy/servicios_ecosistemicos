@@ -90,6 +90,8 @@ El instrumento `2026-03` no usa listas desplegables: las categorias se renderiza
 
 Desde `0.3.3`, `INSTRUMENTO.activo` controla que preguntas estan habilitadas. `getBootstrap` devuelve `fieldStatus`, el frontend oculta los campos `NO` para roles no admin y `saveSurvey` filtra esos campos antes de validar y guardar. La accion admin `setInstrumentFieldStatus` actualiza el valor `SI/NO` y devuelve el mapa actualizado.
 
+Desde `0.3.4`, las sesiones locales `LOCAL-` no se reanudan si `config.js` tiene un backend `/exec` configurado. Al detectar esa combinacion, el frontend elimina `se_session_v1`, muestra login y pide reingresar para obtener un token backend real antes de permitir `setInstrumentFieldStatus`.
+
 `seedSeInstrument_()` preserva el valor existente de `activo` si debe resembrar la misma version del instrumento, para no borrar decisiones operativas del administrador.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.

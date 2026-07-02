@@ -67,6 +67,12 @@
     registerServiceWorker();
 
     var session = loadJson(STORE.session, null);
+    if (sessionIsLocal(session) && isApiConfigured()) {
+      localStorage.removeItem(STORE.session);
+      showLogin();
+      setLoginMessage('El backend ya esta activo. Ingrese nuevamente para habilitar administracion y activar preguntas.');
+      return;
+    }
     if (session && session.token && session.user) {
       state.token = session.token;
       state.user = session.user;
@@ -95,6 +101,11 @@
     });
   }
 
+  function setLoginMessage(message) {
+    var msg = document.getElementById('login-message');
+    if (msg) msg.textContent = message || '';
+  }
+
   function bindConnectivity() {
     window.addEventListener('online', function () {
       updateBadges();
@@ -109,7 +120,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260701a.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702a.js').catch(function () {});
     }
   }
 
@@ -240,7 +251,21 @@
   }
 
   function isLocalSession() {
-    return state.token && state.token.indexOf('LOCAL-') === 0;
+    return sessionIsLocal({ token: state.token });
+  }
+
+  function sessionIsLocal(session) {
+    return !!(session && session.token && String(session.token).indexOf('LOCAL-') === 0);
+  }
+
+  function requireBackendSession(message) {
+    if (!isLocalSession()) return true;
+    localStorage.removeItem(STORE.session);
+    state.token = '';
+    state.user = null;
+    showLogin();
+    setLoginMessage(message || 'Esta accion requiere ingresar nuevamente con el backend activo.');
+    return false;
   }
 
   function isBackendAccessError(err) {
@@ -649,8 +674,8 @@
     if (currentRole() !== 'admin') return;
     var field = fieldByName(name);
     if (!field) return;
-    if (isLocalSession()) {
-      toast('warn', 'La activacion de preguntas requiere backend activo.');
+    if (!requireBackendSession('La activacion de preguntas requiere ingresar nuevamente con usuario y contrasena del backend activo.')) {
+      toast('warn', 'Ingrese nuevamente para activar o desactivar preguntas.');
       return;
     }
     if (state.view === 'instrumento') autosaveDraft();
