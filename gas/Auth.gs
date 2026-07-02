@@ -13,7 +13,7 @@ function loginSe_(payload) {
   if (seNormalize_(user.activo) !== 'si') throw new Error('Usuario inactivo.');
   if (String(user.password_hash || '') !== seHashPassword_(password)) throw new Error('Contrasena incorrecta.');
 
-  var role = seEffectiveRole_(user.usuario, user.rol);
+  var role = seEffectiveRole_(user.usuario, user.rol, user.correo);
   var token = Utilities.getUuid() + '-' + Utilities.getUuid();
   var now = seNow_();
   var expires = new Date(now.getTime() + SE_CONFIG.SESSION_TTL_HOURS * 60 * 60 * 1000);
@@ -21,6 +21,7 @@ function loginSe_(payload) {
     token: token,
     usuario: user.usuario,
     nombre: user.nombre || user.usuario,
+    correo: user.correo || '',
     rol: role,
     fecha_login: seIso_(now),
     fecha_expira: seIso_(expires),
@@ -57,7 +58,7 @@ function seRequireSession_(token) {
   return {
     usuario: found.usuario,
     nombre: found.nombre || found.usuario,
-    rol: seEffectiveRole_(found.usuario, found.rol)
+    rol: seEffectiveRole_(found.usuario, found.rol, found.correo)
   };
 }
 
@@ -66,12 +67,19 @@ function seCan_(session, roles) {
 }
 
 function seIsOfficialAdmin_(usuario) {
-  return SE_ADMIN_USERS.indexOf(seNormalize_(usuario)) !== -1;
+  var key = seAdminUserKey_(usuario);
+  if (!key) return false;
+  return SE_ADMIN_USERS.map(seAdminUserKey_).indexOf(key) !== -1;
 }
 
-function seEffectiveRole_(usuario, rol) {
+function seAdminUserKey_(value) {
+  return seNormalize_(value).split('@')[0];
+}
+
+function seEffectiveRole_(usuario, rol, correo) {
   var normalizedRole = seNormalize_(rol || 'cargador');
-  if (normalizedRole === 'admin') return seIsOfficialAdmin_(usuario) ? 'admin' : 'cargador';
+  if (seIsOfficialAdmin_(usuario) || seIsOfficialAdmin_(correo)) return 'admin';
+  if (normalizedRole === 'admin') return 'cargador';
   if (['supervisor', 'viewer', 'cargador'].indexOf(normalizedRole) !== -1) return normalizedRole;
   return 'cargador';
 }
@@ -81,6 +89,6 @@ function publicUserSe_(user, role) {
     usuario: user.usuario,
     nombre: user.nombre || user.usuario,
     correo: user.correo || '',
-    rol: role || seEffectiveRole_(user.usuario, user.rol)
+    rol: role || seEffectiveRole_(user.usuario, user.rol, user.correo)
   };
 }

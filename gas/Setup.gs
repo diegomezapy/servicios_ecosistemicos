@@ -74,7 +74,7 @@ function seedSeUsers_(tempPassword) {
     }
   });
   rows.forEach(function(row) {
-    if (seNormalize_(row.rol) === 'admin' && !seIsOfficialAdmin_(row.usuario)) {
+    if (seNormalize_(row.rol) === 'admin' && !seIsOfficialAdmin_(row.usuario) && !seIsOfficialAdmin_(row.correo)) {
       seUpdateRowObject_(SE_SHEETS.USUARIOS, row._row, { rol: 'cargador', observacion: 'Rol ajustado: solo lista oficial puede ser admin.' });
     }
   });

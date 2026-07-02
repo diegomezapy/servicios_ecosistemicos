@@ -799,3 +799,36 @@ El backend `/exec` estaba online, pero el navegador podia conservar una sesion l
 - POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
 - Commit funcional publicado: `8be8d3a37c8bae7dfbf2e19e7aa8371325833035` (`Corregir sesion local para activar preguntas`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702a`: `index.html` referencia `20260702a`; `config.js` sirve `APP_VERSION 0.3.4`; `app.js` contiene `sessionIsLocal`, `requireBackendSession` y registra `service-worker-20260702a.js`; `service-worker-20260702a.js` responde con cache `servicios-ecosistemicos-v0.3.4-20260702a`.
+
+## 2026-07-02 - Hotfix reconocimiento admin para botones ON/OFF
+
+### Problema reportado
+
+El usuario indico que los botones `ON/OFF` desaparecieron.
+
+### Causa
+
+La visibilidad de los botones dependia estrictamente de `currentRole() === 'admin'`. Si la sesion backend o el formato de usuario/correo llegaba como rol degradado, los administradores oficiales podian quedar sin la vista ON/OFF aunque siguieran autorizados operativamente.
+
+### Cambios funcionales
+
+- App version `0.3.5`.
+- Cache-busting actualizado a `20260702b`.
+- El frontend reconoce administradores oficiales por `usuario` o `correo`, comparando tambien la parte anterior a `@`.
+- `currentRole()` devuelve `admin` para administradores oficiales y vuelve a mostrar los botones `ON/OFF` en el cuestionario y en `Administracion`.
+- Apps Script actualiza `seEffectiveRole_()` para preservar rol `admin` a usuarios oficiales aunque una sesion previa estuviera degradada.
+- La hoja `SESIONES` agrega columna `correo` para nuevas sesiones.
+- Se agrego `service-worker-20260702b.js`.
+
+### Validaciones y deployment
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS copiando `.gs` a `.js` y ejecutando `node --check`: OK.
+- `git diff --check`: OK, solo avisos CRLF de Git.
+- `npx clasp push -f`: OK, 9 archivos GAS.
+- `npx clasp version "Servicios Ecosistemicos restaurar botones ON OFF admin 0.3.5"`: version GAS `22`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 22`: deployment estable actualizado a `@22`.
+- `npx clasp deployments`: deployment estable `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @22`.
+- Healthcheck `/exec`: `appVersion 0.3.5`, `instrumentVersion 2026-03`, `status online`, timestamp `2026-07-02T08:51:19-03:00`.
+- POST real con JSON via `Invoke-RestMethod`: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, confirmando que no hay HTML de Google ni bloqueo de permisos.
+- Pendiente de esta entrada: commit/push y verificacion publica GitHub Pages con `?appv=20260702b`.

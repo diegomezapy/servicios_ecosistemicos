@@ -31,3 +31,33 @@ no puedo usar el boton de acgtivacion ,tengo este error "La activacion de pregun
 - POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
 - Commit funcional publicado: `8be8d3a37c8bae7dfbf2e19e7aa8371325833035` (`Corregir sesion local para activar preguntas`).
 - GitHub Pages verificado en `https://monitorimpactosocial.github.io/servicios_ecosistemicos/?appv=20260702a`: `index.html` referencia `20260702a`; `config.js` sirve `APP_VERSION 0.3.4`; `app.js` contiene `sessionIsLocal`, `requireBackendSession` y registra `service-worker-20260702a.js`; `service-worker-20260702a.js` responde con cache `servicios-ecosistemicos-v0.3.4-20260702a`.
+
+## Prompt recibido
+
+```text
+los botonesa on off desparecieron
+```
+
+## Diagnostico
+
+- Los botones `ON/OFF` se renderizaban solo si `currentRole() === 'admin'`.
+- Si el backend devolvia rol degradado por formato de usuario/correo o por una sesion heredada, la UI ocultaba los controles aunque el usuario fuera administrador oficial.
+
+## Correccion aplicada
+
+- Version publica preparada: app `0.3.5`, cache `20260702b`, `service-worker-20260702b.js`.
+- El frontend reconoce administradores oficiales por usuario o correo, incluyendo nombres escritos como email.
+- `currentRole()` conserva `admin` para usuarios oficiales y vuelve a mostrar los controles ON/OFF.
+- Apps Script actualiza `seEffectiveRole_()` para preservar administradores oficiales en sesiones y acciones admin.
+
+## Validaciones y deployment
+
+- `npm run check`: OK.
+- Chequeo sintactico GAS con `node --check`: OK.
+- `git diff --check`: OK, solo avisos CRLF.
+- `npx clasp push -f`: OK.
+- GAS version: `22`.
+- Deployment estable: `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @22`.
+- Healthcheck `/exec`: `appVersion 0.3.5`, `instrumentVersion 2026-03`, `status online`.
+- POST real con JSON: backend proceso la solicitud y devolvio `Usuario no encontrado` para usuario ficticio, sin HTML de Google ni bloqueo de permisos.
+- Pendiente: commit/push y verificacion publica con `?appv=20260702b`.

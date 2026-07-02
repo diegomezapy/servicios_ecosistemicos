@@ -17,7 +17,7 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.4`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.5`.
 
 ## Modulos
 
@@ -103,6 +103,8 @@ La hoja fuente `Encuesta general`, si ya existe en la planilla online, no se eli
 Si Google bloquea temporalmente el Web App y el navegador muestra `Failed to fetch`, la app permite ingresar en modo captura local con cualquier usuario no vacio. Los usuarios de la lista oficial entran como `admin`; los demas como `cargador`. En este modo no se leen datos sensibles del backend y toda ficha queda en `Sincronizacion` como pendiente local hasta que el deployment GAS quede autorizado.
 
 Desde `0.3.4`, una sesion local `LOCAL-` guardada no se reutiliza cuando el backend ya esta configurado: la app pide ingresar nuevamente con usuario y contrasena reales. La administracion ON/OFF de preguntas solo funciona con sesion backend activa porque debe escribir en `INSTRUMENTO.activo`.
+
+Desde `0.3.5`, los administradores oficiales definidos en `SE_ADMIN_USERS` conservan la vista ON/OFF aunque el rol de una sesion o el formato de usuario/correo llegue degradado. El backend vuelve a resolver el rol efectivo antes de permitir acciones administrativas.
 
 ## Seguridad
 

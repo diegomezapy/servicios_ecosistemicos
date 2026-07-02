@@ -1,6 +1,6 @@
 var SE_CONFIG = {
   APP_NAME: 'Servicios Ecosistemicos',
-  APP_VERSION: '0.3.4',
+  APP_VERSION: '0.3.5',
   INSTRUMENT_VERSION: '2026-03',
   SHEET_ID: '1nJjcwAm03VSkK-BDqVHBPyHTfM5vBNbHc7R5jfBp4L4',
   DRIVE_FOLDER_ID: '1faaB3oDY6Q3NTbN-5-0M_hlGOwRWS4Ow',
@@ -34,7 +34,7 @@ var SE_SHEETS = {
 var SE_HEADERS = {
   CONFIG: ['parametro', 'valor', 'descripcion', 'activo'],
   USUARIOS: ['usuario', 'password_hash', 'nombre', 'correo', 'rol', 'activo', 'fecha_creacion', 'ultimo_acceso', 'observacion'],
-  SESIONES: ['token', 'usuario', 'nombre', 'rol', 'fecha_login', 'fecha_expira', 'activo'],
+  SESIONES: ['token', 'usuario', 'nombre', 'correo', 'rol', 'fecha_login', 'fecha_expira', 'activo'],
   CATALOGOS: ['catalogo', 'valor', 'etiqueta', 'orden', 'activo'],
   INSTRUMENTO: ['version', 'seccion', 'campo', 'etiqueta', 'tipo', 'obligatorio', 'catalogo', 'orden', 'activo'],
   REGISTROS: [

@@ -120,7 +120,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702a.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702b.js').catch(function () {});
     }
   }
 
@@ -157,7 +157,7 @@
 
   function startLocalSession(usuario) {
     var normalized = String(usuario || '').trim().toLowerCase();
-    var role = OFFICIAL_ADMINS.indexOf(normalized) !== -1 ? 'admin' : 'cargador';
+    var role = isOfficialAdminUser(normalized) ? 'admin' : 'cargador';
     state.token = 'LOCAL-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
     state.user = {
       usuario: normalized,
@@ -2438,7 +2438,21 @@
   }
 
   function currentRole() {
-    return state.user && state.user.rol || 'viewer';
+    var role = String(state.user && state.user.rol || 'viewer').toLowerCase();
+    if (role === 'admin') return 'admin';
+    if (state.user && (isOfficialAdminUser(state.user.usuario) || isOfficialAdminUser(state.user.correo))) return 'admin';
+    return role;
+  }
+
+  function adminUserKey(value) {
+    var normalized = String(value || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return normalized.split('@')[0];
+  }
+
+  function isOfficialAdminUser(value) {
+    var key = adminUserKey(value);
+    if (!key) return false;
+    return OFFICIAL_ADMINS.map(adminUserKey).indexOf(key) !== -1;
   }
 
   function mergeCatalogs(local, remote) {

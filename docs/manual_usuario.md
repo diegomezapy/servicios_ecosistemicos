@@ -35,6 +35,8 @@ El cambio se guarda en el backend y se refleja al reconstruir el formulario. Si 
 
 Si aparece un mensaje indicando que la activacion requiere backend activo, cierre sesion o recargue la app e ingrese nuevamente con usuario y contrasena. Ese aviso indica que el navegador estaba usando una sesion local de captura, no una sesion real del backend.
 
+Si un administrador oficial ingresa y no ve botones `ON/OFF`, debe recargar la version publica actual. Desde `0.3.5`, la app reconoce tambien el usuario o correo oficial para mantener visible la administracion de preguntas.
+
 ## Trabajo sin conexion
 
 Si no hay conexion, la ficha queda guardada en `Sincronizacion` como pendiente local. No se borra hasta que el backend confirma guardado.

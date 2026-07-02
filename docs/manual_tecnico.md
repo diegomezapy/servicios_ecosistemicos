@@ -92,6 +92,8 @@ Desde `0.3.3`, `INSTRUMENTO.activo` controla que preguntas estan habilitadas. `g
 
 Desde `0.3.4`, las sesiones locales `LOCAL-` no se reanudan si `config.js` tiene un backend `/exec` configurado. Al detectar esa combinacion, el frontend elimina `se_session_v1`, muestra login y pide reingresar para obtener un token backend real antes de permitir `setInstrumentFieldStatus`.
 
+Desde `0.3.5`, `currentRole()` devuelve `admin` tambien cuando el usuario o correo pertenece a `OFFICIAL_ADMINS`. En Apps Script, `seEffectiveRole_()` reconoce administradores oficiales por usuario o correo, acepta nombres tipo email comparando la parte anterior a `@` y evita que sesiones heredadas oculten `setInstrumentFieldStatus` a administradores autorizados.
+
 `seedSeInstrument_()` preserva el valor existente de `activo` si debe resembrar la misma version del instrumento, para no borrar decisiones operativas del administrador.
 
 Las fotos se capturan en el frontend como campo `foto_ficha`, se comprimen antes de enviar y en GAS se guardan como archivo en la carpeta Drive `DRIVE_FOLDER_ID`. El `payload_json` conserva metadatos sin `data_url`; `REGISTROS` agrega `foto_ficha_url` y `foto_ficha_file_id`.

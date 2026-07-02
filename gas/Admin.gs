@@ -6,7 +6,7 @@ function listUsersSe_(payload) {
       usuario: u.usuario,
       nombre: u.nombre,
       correo: u.correo,
-      rol: seEffectiveRole_(u.usuario, u.rol),
+      rol: seEffectiveRole_(u.usuario, u.rol, u.correo),
       activo: u.activo,
       ultimo_acceso: u.ultimo_acceso,
       observacion: u.observacion
@@ -21,7 +21,7 @@ function saveUserSe_(payload) {
   var user = payload.user || {};
   var usuario = seNormalize_(user.usuario);
   if (!usuario) throw new Error('Usuario requerido.');
-  var role = seEffectiveRole_(usuario, user.rol || 'cargador');
+  var role = seEffectiveRole_(usuario, user.rol || 'cargador', user.correo || '');
   var rows = seRows_(SE_SHEETS.USUARIOS);
   var found = null;
   rows.forEach(function(r) { if (seNormalize_(r.usuario) === usuario) found = r; });
