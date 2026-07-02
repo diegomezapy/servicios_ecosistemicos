@@ -1071,3 +1071,42 @@ El usuario indico que no debe cambiarse la credencial del usuario operativo `adm
 - GitHub Pages seguia sirviendo el frontend anterior `0.3.9` al momento de la verificacion, incluso despues del commit vacio `e837587` para forzar rebuild y de empujar `main` a la rama `gh-pages`.
 - Esto no bloquea el acceso con la credencial fija porque el frontend `0.3.9` consume el mismo backend `/exec`, ya actualizado a `0.3.11`.
 - Queda pendiente verificar que Pages sirva `config.js` con `APP_VERSION 0.3.11`, `index.html` con `20260702h` y `service-worker-20260702h.js` cuando GitHub Pages reconstruya.
+
+## 2026-07-02 - Sesion liviana para error recurrente de cuota
+
+### Problema reportado
+
+El usuario volvio a ver en login admin:
+
+`Failed to execute 'setItem' on 'Storage': Setting the value of 'se_session_v1' exceeded the quota.`
+
+### Diagnostico
+
+- La URL publica `https://monitorimpactosocial.github.io/servicios_ecosistemicos/` seguia sirviendo frontend `0.3.9`, `index.html` con cache `20260702f` y `config.js` con `APP_VERSION 0.3.9`.
+- `app.js` publico no contenia `safeSetJson`, `saveSessionFallback` ni el registro de `service-worker-20260702h.js`.
+- `service-worker-20260702h.js` devolvia `404` en GitHub Pages.
+- El backend vigente si estaba correcto: login backend con `admin` devolvio `success:true`, `appVersion 0.3.11`, rol `admin`, `permissions.canManageQuestions:true` y respuesta pequena.
+
+### Cambios realizados
+
+- App/backend `0.3.12`, cache `20260702i`.
+- `saveSession()` ahora usa `sessionPayload()`, `compactUser()` y `compactPermissions()` para guardar solo `token`, usuario basico y `permissions.canManageQuestions`.
+- Se agrego `service-worker-20260702i.js` y se actualizo el registro del service worker.
+- Se actualizaron `index.html`, `config.js`, `gas/Config.gs`, `package.json`, `README.md`, `docs/manual_tecnico.md`, `docs/manual_usuario.md` y la secuencia de prompts.
+
+### Validaciones
+
+- `npm run check`: OK.
+- Chequeo GAS con `node --check` sobre `Config.gs`, `Auth.gs`, `Code.gs` y `Admin.gs`: OK.
+- `git diff --check`: OK, solo avisos CRLF esperados de Windows.
+- Busqueda `rg "123456|MTIzNDU2"`: sin coincidencias en archivos versionados.
+- Prueba Node simulando `QuotaExceededError` en `se_session_v1`: OK; se uso `sessionStorage`, payload minimo, `se_pending_v1` preservado y `se_draft_v1` preservado.
+- `npx clasp push -f`: OK.
+- `npx clasp version "Servicios Ecosistemicos sesion liviana 0.3.12"`: version GAS `31`.
+- `npx clasp deploy -i AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX -V 31`: deployment estable actualizado a `@31`.
+- Healthcheck `/exec`: `success:true`, `appVersion 0.3.12`, `status online`.
+- Login backend con `usuario=admin` y credencial fija: `success:true`, `rol: admin`, `permissions.canManageQuestions:true`; logout OK.
+
+### Pendiente de publicacion
+
+- Publicar `main` y `gh-pages`, y verificar que Pages deje de servir `0.3.9` para entregar `index.html` con `20260702i`, `config.js` con `APP_VERSION 0.3.12` y `service-worker-20260702i.js`.

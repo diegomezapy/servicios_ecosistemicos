@@ -135,7 +135,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702h.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260702i.js').catch(function () {});
     }
   }
 
@@ -340,16 +340,37 @@
 
   function saveSession() {
     if (!state.token || !state.user) return;
-    var payload = {
-      token: state.token,
-      user: state.user,
-      permissions: state.permissions || {}
-    };
+    var payload = sessionPayload();
     if (safeSetJson(STORE.session, payload)) {
       clearSessionFallback();
       return;
     }
     saveSessionFallback(payload);
+  }
+
+  function sessionPayload() {
+    return {
+      token: String(state.token || ''),
+      user: compactUser(state.user),
+      permissions: compactPermissions(state.permissions)
+    };
+  }
+
+  function compactUser(user) {
+    user = user || {};
+    return {
+      usuario: String(user.usuario || ''),
+      nombre: String(user.nombre || user.usuario || ''),
+      correo: String(user.correo || ''),
+      rol: String(user.rol || '')
+    };
+  }
+
+  function compactPermissions(permissions) {
+    permissions = permissions || {};
+    return {
+      canManageQuestions: Boolean(permissions.canManageQuestions)
+    };
   }
 
   function recoverableStoreKeys() {

@@ -47,6 +47,8 @@ Desde `0.3.9`, tambien se puede ingresar con el usuario operativo `admin`, siemp
 
 Desde `0.3.11`, el usuario operativo `admin` mantiene la credencial fija indicada por el responsable del proyecto. Si esa fila fue alterada en `USUARIOS`, el backend la repara al iniciar sesion correctamente.
 
+Desde `0.3.12`, si el navegador vuelve a mostrar el error de cuota al guardar `se_session_v1`, use `Actualizar version` y luego ingrese de nuevo. La app guarda una sesion minima y no borra fichas pendientes ni borradores para resolver ese ingreso.
+
 ## Trabajo sin conexion
 
 Si no hay conexion, la ficha queda guardada en `Sincronizacion` como pendiente local. No se borra hasta que el backend confirma guardado.

@@ -17,7 +17,7 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.11`.
+- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.12`.
 
 ## Modulos
 
@@ -117,6 +117,8 @@ Desde `0.3.9`, el alias operativo `admin` queda en `SE_ADMIN_USERS` y en el seed
 Desde `0.3.10`, si el navegador tiene llena la cuota de `localStorage`, la app limpia automaticamente solo caches reconstruibles (`records`, `referenceRecords`, dashboard, microdatos 2025, estado de preguntas y ultima sync) antes de guardar sesion, borrador o pendientes. No borra `se_pending_v1` ni `se_draft_v1`. Si aun asi no puede persistir la sesion porque los pendientes/borradores ocupan la cuota, usa `sessionStorage` como respaldo temporal para permitir el ingreso admin. Los microdatos 2025 completos ya no se guardan en `localStorage`; se cargan bajo demanda y quedan solo en memoria de la sesion abierta.
 
 Desde `0.3.11`, el usuario operativo `admin` usa un hash fijo acordado por el responsable del proyecto. `loginSe_()` repara automaticamente la fila `USUARIOS.admin` si falta, esta inactiva o tiene otro hash; `seedSeUsers_()` y `saveUserSe_()` no permiten cambiar esa credencial desde setup ni administracion. No se guarda la contrasena en texto plano en el repositorio.
+
+Desde `0.3.12`, el frontend publica cache `20260702i`, guarda una sesion minima (`token`, usuario basico y `permissions.canManageQuestions`) y mantiene el fallback a `sessionStorage` si `localStorage` esta lleno. La correccion apunta a navegadores que seguian cargando el frontend `0.3.9` y mostraban nuevamente el error de cuota al guardar `se_session_v1`.
 
 ## Seguridad
 

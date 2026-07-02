@@ -300,3 +300,36 @@ no debes cambiar la contrasena, debe ser siempre usuario admin y contrasena [RED
 - Login backend con `admin` y credencial indicada: `success:true`, `rol: admin`, `canManageQuestions:true`; logout OK.
 - Commit publicado: `72e5ff58de79eb4b0b29279b598ce22907783250`.
 - Pages seguia sirviendo frontend `0.3.9` tras la espera, el commit vacio `e837587` y el push de `main` a `gh-pages`, pero la funcionalidad de acceso ya depende del backend `0.3.11`.
+
+## 2026-07-02 - Reaparicion error cuota se_session_v1
+
+### Prompt del usuario
+
+```
+de nuevo este error
+
+Servicios Ecosistemicos
+Instrumento digital para repetir el relevamiento comunitario y guardar una nueva version auditable.
+
+Usuario
+admin
+Contrasena
+******
+Ingresar
+Limpiar sesion local
+Actualizar version
+Failed to execute 'setItem' on 'Storage': Setting the value of 'se_session_v1' exceeded the quota.
+```
+
+### Diagnostico
+
+- La URL publica seguia sirviendo `config.js` con `APP_VERSION 0.3.9` y `index.html` con cache `20260702f`.
+- `app.js` publico no contenia `safeSetJson`, `saveSessionFallback` ni el registro de `service-worker-20260702h.js`.
+- El backend `/exec` aceptaba `admin` con la credencial fija, devolvia rol `admin`, `permissions.canManageQuestions:true` y una respuesta pequena.
+
+### Implementacion
+
+- Version preparada `0.3.12`, cache `20260702i`.
+- `saveSession()` guarda un payload minimo de sesion mediante `sessionPayload()`, `compactUser()` y `compactPermissions()`.
+- Se agrego `service-worker-20260702i.js`.
+- Se publicara el mismo contenido en `main` y `gh-pages` para cubrir ambas configuraciones posibles de GitHub Pages.
