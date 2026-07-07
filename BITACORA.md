@@ -1418,3 +1418,108 @@ Aplicar correcciones metodologicas al instrumento para concentrarlo solo en recu
 
 - Configurar `gh auth login` o credencial HTTPS/token para `diegomezapy` en esta maquina antes de nuevos despliegues.
 - Confirmar en GitHub que el repositorio `monitorimpactosocial/servicios_ecosistemicos` existe y que `diegomezapy` tiene permisos de escritura, no solo lectura.
+
+## 2026-07-07 07:22 - Reparacion Git local y push a repositorio diegomezapy
+
+### Proyecto
+
+- Nombre: App web Servicios Ecosistemicos.
+- Cliente o institucion: PARACEL / Monitor Impacto Social.
+- Ruta local: `I:\Mi unidad\MONITOREO_PROGRAMAS_OSVALDO\SERVICIOS_ECOSISTEMICOS\APPWEB`.
+- Repositorio institucional esperado: `https://github.com/monitorimpactosocial/servicios_ecosistemicos`.
+- Repositorio publicado en esta intervencion: `https://github.com/diegomezapy/servicios_ecosistemicos`.
+- URL publica institucional vigente: `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
+- Responsable: Codex / Diego Meza.
+- Version: `0.4.0`, instrumento `2026-04`, cache/assets `20260707a`.
+
+### Objetivo de la intervencion
+
+- Completar el commit y push pendiente de la version focalizada del instrumento.
+
+### Diagnostico inicial
+
+- El commit local `a64a352098d9eb60109e4bde27990e49f6aa47e3` existia, pero la rama `main` estaba rota porque el hash habia quedado en `.git/refs/heads/main.lock`.
+- Archivos `desktop.ini` dentro de `.git/refs` rompian comandos de inspeccion como `git show-ref` y `git reflog`.
+- El remoto institucional configurado devolvia `Repository not found` para `git`, `gh`, conector GitHub y acceso HTTP sin sesion.
+- La cuenta activa de GitHub CLI era `diegomezapy`, con scopes `repo` y `read:org`, pero sin visibilidad efectiva sobre `monitorimpactosocial/servicios_ecosistemicos`.
+
+### Acciones realizadas
+
+- Se reparo la referencia local moviendo `.git/refs/heads/main.lock` a `.git/refs/heads/main`.
+- Se eliminaron solo los `desktop.ini` ubicados dentro de `.git/refs`.
+- Se refresco el indice con `git add -A` para corregir el estado `D`/`??` producido por la referencia rota.
+- Se verifico que `main` quedara un commit por delante de `origin/main` local cacheado.
+- Se ejecuto `npm run check`.
+- Se intento crear el repo bajo `monitorimpactosocial`, pero GitHub devolvio que `diegomezapy` no puede crear repositorios en esa organizacion.
+- Se creo el repo alternativo autorizado `diegomezapy/servicios_ecosistemicos`.
+- Se preservo el remoto institucional como `monitorimpactosocial` y se configuro `origin` hacia `https://github.com/diegomezapy/servicios_ecosistemicos.git`.
+- Se ejecuto `git push -u origin main`.
+- Luego de la correccion del usuario indicando que el repo institucional existe, se reintento `git ls-remote`, `git push monitorimpactosocial main`, `gh repo view` y consulta por conector GitHub; todas devolvieron `Repository not found` / `404` desde las credenciales disponibles.
+
+### Archivos modificados
+
+- `BITACORA.md`.
+
+### Comandos o scripts ejecutados
+
+- `git status --branch --short`.
+- `git log --oneline --decorate --graph -n 12`.
+- `git show --stat --oneline --decorate HEAD`.
+- `git add -A`.
+- `npm run check`.
+- `gh auth status`.
+- `gh repo create monitorimpactosocial/servicios_ecosistemicos --public`.
+- `gh repo create diegomezapy/servicios_ecosistemicos --public`.
+- `git remote rename origin monitorimpactosocial`.
+- `git remote add origin https://github.com/diegomezapy/servicios_ecosistemicos.git`.
+- `git push -u origin main`.
+- `git ls-remote origin refs/heads/main`.
+- `git ls-remote monitorimpactosocial refs/heads/main`.
+- `git push monitorimpactosocial main`.
+- `gh repo view monitorimpactosocial/servicios_ecosistemicos`.
+
+### Resultados verificados
+
+- Rama local reparada: `main`.
+- Commit funcional publicado en GitHub: `a64a352098d9eb60109e4bde27990e49f6aa47e3`.
+- Repo remoto con push exitoso: `https://github.com/diegomezapy/servicios_ecosistemicos`.
+- `git ls-remote origin refs/heads/main` devolvio `a64a352098d9eb60109e4bde27990e49f6aa47e3`.
+- Repositorio institucional informado por el usuario: existe segun referencia operativa del usuario, pero no es accesible desde las credenciales locales actuales.
+- URL publica institucional no fue actualizada en esta intervencion; sigue dependiendo del repo `monitorimpactosocial`.
+
+### Pruebas realizadas
+
+- `npm run check`: OK.
+- Verificacion de hash remoto en `diegomezapy/servicios_ecosistemicos`: OK.
+- Verificacion de acceso a `monitorimpactosocial/servicios_ecosistemicos`: falla con `Repository not found` desde Git, GitHub CLI, conector GitHub y HTTP sin sesion.
+
+### Errores o incidentes
+
+- `gh repo create monitorimpactosocial/servicios_ecosistemicos` fallo porque `diegomezapy` no puede crear repositorios en `monitorimpactosocial`.
+- `git push monitorimpactosocial main` fallo con `Repository not found`.
+- El repo alternativo bajo `diegomezapy` fue creado para completar el push con las credenciales disponibles, segun autorizacion operativa previa de usar `monitorimpacto` o `diegomezapy`.
+
+### Soluciones aplicadas
+
+- Se recupero el commit local pendiente.
+- Se completo el push a un remoto GitHub funcional bajo `diegomezapy`.
+- Se mantuvo registrado el remoto institucional como `monitorimpactosocial` para reintentar cuando se habilite acceso.
+
+### Pendientes
+
+- Dar acceso de escritura efectivo a `diegomezapy` sobre `monitorimpactosocial/servicios_ecosistemicos`, o autenticar esta maquina con una cuenta que ya tenga ese acceso.
+- Repetir `git push monitorimpactosocial main` cuando el acceso este habilitado.
+- Decidir si se mantiene el repo alternativo `diegomezapy/servicios_ecosistemicos`, si se transfiere a la organizacion, o si se elimina luego de publicar en el repo institucional.
+- Verificar GitHub Pages institucional despues del push a `monitorimpactosocial`.
+
+### Riesgos
+
+- La URL publica institucional `https://monitorimpactosocial.github.io/servicios_ecosistemicos/` puede seguir sirviendo la version anterior hasta que el commit llegue al repo institucional o se reconfigure Pages.
+- El repo alternativo en `diegomezapy` no reemplaza automaticamente la publicacion institucional.
+- Si el repo institucional es privado, el acceso debe concederse explicitamente; GitHub devuelve 404 aunque el repo exista para otros usuarios.
+
+### Recomendaciones
+
+- Agregar `diegomezapy` como colaborador con permiso de escritura al repo `monitorimpactosocial/servicios_ecosistemicos`, o autorizar SSO/token si aplica.
+- Cuando el acceso este corregido, ejecutar desde esta carpeta: `git push monitorimpactosocial main`.
+- Luego verificar que GitHub Pages publique `APP_VERSION: 0.4.0` antes de declarar operativa la version institucional.
