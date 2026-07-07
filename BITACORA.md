@@ -1523,3 +1523,79 @@ Aplicar correcciones metodologicas al instrumento para concentrarlo solo en recu
 - Agregar `diegomezapy` como colaborador con permiso de escritura al repo `monitorimpactosocial/servicios_ecosistemicos`, o autorizar SSO/token si aplica.
 - Cuando el acceso este corregido, ejecutar desde esta carpeta: `git push monitorimpactosocial main`.
 - Luego verificar que GitHub Pages publique `APP_VERSION: 0.4.0` antes de declarar operativa la version institucional.
+
+## 2026-07-07 07:50 - Push exitoso a repositorio institucional
+
+### Proyecto
+
+- Nombre: App web Servicios Ecosistemicos.
+- Cliente o institucion: PARACEL / Monitor Impacto Social.
+- Ruta local: `/Users/diegobernardomezabogado/Library/CloudStorage/GoogleDrive-monitorimpactosocial@gmail.com/Mi unidad/MONITOREO_PROGRAMAS_OSVALDO/SERVICIOS_ECOSISTEMICOS/APPWEB`.
+- Repositorio institucional: `https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`.
+- URL publica institucional: `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
+- Responsable: Codex / Diego Meza.
+- Version: `0.4.0`, instrumento `2026-04`, cache/assets `20260707a`.
+
+### Objetivo de la intervencion
+
+- Completar la publicacion Git del commit preparado hacia el repositorio institucional.
+
+### Diagnostico inicial
+
+- `origin` apunta al repositorio alternativo `diegomezapy/servicios_ecosistemicos`.
+- El remoto institucional quedo configurado como `monitorimpactosocial`.
+- La cuenta `diegomezapy` fue confirmada por el usuario como colaboradora y autenticada.
+
+### Acciones realizadas
+
+- Se ejecuto `git push monitorimpactosocial main`.
+- Se verifico el hash remoto de `monitorimpactosocial/main`.
+- Se verifico tambien el hash remoto de `origin/main`.
+- Se limpio una diferencia staged fantasma de `BITACORA.md` sin modificar el contenido del archivo.
+
+### Archivos modificados
+
+- `BITACORA.md`.
+
+### Comandos o scripts ejecutados
+
+- `git push monitorimpactosocial main`.
+- `git ls-remote monitorimpactosocial refs/heads/main`.
+- `git ls-remote origin refs/heads/main`.
+- `git restore --staged BITACORA.md`.
+- `git status --short --branch`.
+
+### Resultados verificados
+
+- Push institucional exitoso: `0d86ed9..fbedf57 main -> main`.
+- `monitorimpactosocial/main` quedo en `fbedf57c91fd9ccde60dcf833d3ff79011d865ed`.
+- `origin/main` tambien apunta a `fbedf57c91fd9ccde60dcf833d3ff79011d865ed`.
+
+### Pruebas realizadas
+
+- Verificacion remota por `git ls-remote`.
+- Verificacion de estado local despues de ordenar el indice.
+
+### Errores o incidentes
+
+- No hubo error en el push institucional despues de la confirmacion/autenticacion de `diegomezapy`.
+
+### Soluciones aplicadas
+
+- El repositorio institucional ya contiene la version focalizada del instrumento.
+
+### Pendientes
+
+- Verificar GitHub Pages cuando termine el flujo de publicacion.
+- Confirmar si se debe mantener o limpiar el repositorio alternativo `diegomezapy/servicios_ecosistemicos`.
+- Continuar con la publicacion GAS solo despues de validacion metodologica del instrumento.
+
+### Riesgos
+
+- GitHub Pages puede tardar unos minutos en servir los nuevos assets.
+- La app publica todavia debe validarse en navegador real y con flujo completo antes de declarar operativa la version de campo.
+
+### Recomendaciones
+
+- Verificar la URL publica institucional y confirmar que sirva `APP_VERSION 0.4.0`.
+- Mantener el remoto `monitorimpactosocial` como referencia institucional para futuros pushes.
