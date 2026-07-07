@@ -1116,3 +1116,305 @@ El usuario volvio a ver en login admin:
 ### Estado Pages
 
 - La API de build quedo reportando `building` al cierre de la verificacion, pero la URL publica ya entrega el contenido nuevo `0.3.12`.
+
+## 2026-07-06 21:32 - Revision de situacion actual y proximos pasos
+
+### Proyecto
+
+- Nombre: Servicios Ecosistemicos PARACEL.
+- Cliente o institucion: PARACEL / Monitoreo de Impacto Social.
+- Ruta local: `/Users/diegobernardomezabogado/Library/CloudStorage/GoogleDrive-monitorimpactosocial@gmail.com/Mi unidad/MONITOREO_PROGRAMAS_OSVALDO/SERVICIOS_ECOSISTEMICOS/APPWEB`.
+- Repositorio configurado: `https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`.
+- URL publica: `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
+- Responsable: Codex / Diego.
+- Version verificada: frontend `0.3.12`, instrumento `2026-03`, cache `20260702i`, GAS deployment estable `@31`.
+
+### Objetivo de la intervencion
+
+Revisar la situacion actual de la app web publicada y dejar proximos pasos operativos, separando frontend publico, backend Apps Script, estado Git, pruebas realizadas, riesgos y pendientes.
+
+### Diagnostico inicial
+
+- La carpeta raiz `MONITOREO_PROGRAMAS_OSVALDO` no es repo Git; la app real vive en `SERVICIOS_ECOSISTEMICOS/APPWEB`.
+- La URL publica responde HTTP 200 y sirve `index.html` con assets `20260702i`.
+- `config.js` publico sirve `APP_VERSION 0.3.12`, `INSTRUMENT_VERSION 2026-03` y apunta al `/exec` correcto `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX`.
+- El backend `/exec` responde JSON `success:true`, `status:online`, `appVersion:0.3.12`, sin HTML de Google Sign-In.
+- Prueba POST con usuario ficticio llega al backend y devuelve JSON controlado `Usuario no encontrado`, lo cual confirma que el endpoint procesa solicitudes y no esta bloqueado por permisos.
+- `npx clasp deployments` informa 3 deployments; el estable configurado en frontend esta en `@31`.
+- `npx clasp versions` lista la version 31 como `Servicios Ecosistemicos sesion liviana 0.3.12`.
+- `npm run check` pasa correctamente.
+- El repo local esta en `main` con referencia local `origin/main` en `0d86ed9`, pero existen cambios locales sin commitear en archivos generados/documentales.
+- `git fetch --all --prune` y `git remote show origin` fallan con `Repository not found`; desde este entorno no queda confirmado acceso Git remoto actual.
+- Las diferencias locales grandes en `instrument-schema.js`, `gas/InstrumentGenerated.gs`, `docs/cobertura_instrumento_excel_2026-06-17.md` y `service-worker-20260617c.js` son equivalentes al ignorar fin de linea (`git diff --ignore-space-at-eol --ignore-cr-at-eol --stat` sin cambios), por lo que parecen normalizacion CRLF/BOM y no cambio funcional.
+
+### Acciones realizadas
+
+- Se consulto la carpeta maestra institucional montada en Drive y el manual maestro aplicable a apps web.
+- Se reviso README, manual tecnico, diccionario de datos, configuracion frontend/backend, bitacora local y deployments GAS.
+- Se verifico la URL publica por HTTP, assets publicados, `config.js`, `app.js` y `service-worker-20260702i.js`.
+- Se verifico backend con GET y POST no sensible usando usuario ficticio.
+- Se ejecuto `npm run check`.
+- Se reviso estado Git local, ramas locales/remotas conocidas y accesibilidad del remoto.
+- Se identifico bitacora central existente en la carpeta maestra y se actualizo junto con esta bitacora local.
+
+### Archivos modificados
+
+- `BITACORA.md`.
+- Copia central: `MANUAL_MAESTRO_FORMATOS_FUNCIONES_APPWEB/BITACORAS_PROYECTOS/BITACORA_SERVICIOS_ECOSISTEMICOS_PARACEL_APPWEB.md`.
+
+### Comandos o scripts ejecutados
+
+- `find`, `rg`, `sed`, `tail`, `date`.
+- `git status --short --branch`.
+- `git log --oneline --decorate -10`.
+- `git diff --stat`.
+- `git diff --ignore-space-at-eol --ignore-cr-at-eol --stat`.
+- `git diff --check`.
+- `git fetch --all --prune`.
+- `git remote show origin`.
+- `curl` sobre GitHub Pages y assets publicos.
+- `node` con `fetch` para GET/POST al Apps Script `/exec`.
+- `npm run check`.
+- `npx clasp deployments`.
+- `npx clasp versions`.
+
+### Resultados verificados
+
+- GitHub Pages: operativo, HTTP 200, version publica `0.3.12`, assets `20260702i`.
+- Service worker publicado: `service-worker-20260702i.js`, cache `servicios-ecosistemicos-v0.3.12-20260702i`.
+- Backend GAS: operativo por GET, `success:true`, `status:online`, `appVersion:0.3.12`.
+- Backend GAS por POST: procesa solicitud y responde JSON controlado con usuario ficticio.
+- Sintaxis JS frontend/service workers/schema: OK con `npm run check`.
+- Deploy GAS estable: `AKfycbyMxWi5WWLo1q6ThSChxidokH2ZZeFirmgZ9YUDBwh7V3UaPFCk7s39JeZXCea5f_SX @31`.
+
+### Pruebas realizadas
+
+- Prueba publica de Pages con cache-busting `?appv=diagnostico-20260706`.
+- Lectura publica de `config.js`, `app.js` y `service-worker-20260702i.js`.
+- Healthcheck directo a `/exec`.
+- POST no sensible a `/exec` con credenciales ficticias para confirmar respuesta JSON y ausencia de bloqueo Google.
+- Validacion sintactica local `npm run check`.
+
+### Errores o incidentes
+
+- El remoto Git configurado devuelve `Repository not found` al intentar `git fetch` o `git remote show origin`.
+- El worktree local contiene cambios sin commitear por fin de linea/CRLF en archivos generados y documentales.
+- `git diff --check` reporta muchos avisos de trailing whitespace derivados de CRLF en esos archivos; no bloquea `npm run check`, pero no conviene commitearlo asi.
+- No se probo login real ni guardado real de ficha en Google Sheets durante esta revision, para no usar credenciales sensibles ni crear datos de prueba no solicitados.
+
+### Soluciones aplicadas
+
+- No se aplicaron cambios funcionales.
+- Se dejo trazabilidad de la revision actual en bitacora local y central.
+
+### Pendientes
+
+- Confirmar acceso Git remoto o corregir credenciales/visibilidad del repositorio antes de cualquier publicacion nueva.
+- Normalizar fin de linea/BOM de los archivos modificados localmente o descartar esos cambios solo si se confirma que son ruido generado por Drive/editor.
+- Probar login real con usuario autorizado, idealmente en una ventana limpia o perfil nuevo.
+- Probar guardado de una ficha minima controlada en `REGISTROS`, verificar fila en `RESPUESTAS_LARGAS`, foto en Drive si aplica, y luego marcar o eliminar registro de prueba segun criterio operativo.
+- Probar flujo offline: guardar ficha sin conexion, confirmar cola local, reconectar y sincronizar.
+- Verificar desde movil real o emulacion Playwright/Chrome que no haya scroll horizontal y que el mapa/GPS funcionen en campo.
+
+### Riesgos
+
+- Riesgo de continuidad: sin acceso Git remoto confirmado, no se puede garantizar despliegue o recuperacion rapida desde este entorno.
+- Riesgo de versionado: cambios CRLF/BOM pueden ensuciar commits y dificultar auditoria si se publican sin normalizar.
+- Riesgo operativo: el sistema esta online, pero todavia no queda validado en esta revision el flujo completo de login real, guardado en Sheets, respuestas largas, evidencias y sincronizacion offline.
+- Riesgo de cache en dispositivos: aunque Pages sirve `0.3.12`, algun equipo puede conservar service worker antiguo; usar `Actualizar version` si aparecen errores viejos de cuota o sesion.
+
+### Recomendaciones
+
+- Tratar el estado actual como `publicado y backend accesible`, no como `validado integralmente en campo`.
+- Siguiente hito recomendado: prueba end-to-end controlada con usuario real y ficha de prueba, documentando ID de registro, filas creadas y limpieza posterior.
+- Antes de editar o desplegar: resolver Git remoto y limpiar cambios de fin de linea para dejar el repositorio auditable.
+- Mantener la rama `gh-pages` como publicacion estatica limpia si GitHub Pages sigue configurado sobre esa rama.
+
+## 2026-07-06 21:58 - Correcciones instrumento recursos ecosistemicos
+
+### Proyecto
+
+- Nombre: Servicios Ecosistemicos PARACEL.
+- Cliente o institucion: PARACEL / Monitoreo de Impacto Social.
+- Ruta local: `/Users/diegobernardomezabogado/Library/CloudStorage/GoogleDrive-monitorimpactosocial@gmail.com/Mi unidad/MONITOREO_PROGRAMAS_OSVALDO/SERVICIOS_ECOSISTEMICOS/APPWEB`.
+- Repositorio: `https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`.
+- URL publica vigente antes de publicar cambios: `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
+- Responsable: Codex / Diego.
+- Version local preparada: app `0.4.0`, instrumento `2026-04`, cache/assets `20260707a`.
+
+### Objetivo de la intervencion
+
+Aplicar correcciones metodologicas al instrumento para concentrarlo solo en recursos ecosistemicos: origen, disponibilidad y uso de alimentos, medicina natural, agua, leña/carbon, materiales naturales y productos del entorno.
+
+### Diagnostico inicial
+
+- La version anterior `2026-03` intentaba cubrir casi todo el Excel y mezclaba datos generales, conectividad, produccion y recursos.
+- El pedido metodologico exige separar datos generales de recursos y evitar preguntas de seguimiento cuando la respuesta no implica uso u obtencion de recursos del entorno.
+- El instrumento ya soportaba ayudas `(i)` y condiciones simples; se necesitaba ampliar reglas para `containsAny` y grupos `any`.
+
+### Acciones realizadas
+
+- Se elimino del instrumento focalizado la seccion de comunicacion/celular y dimensiones asociadas del dashboard.
+- Se agrego filtro de elegibilidad: si la persona no vive en la vivienda desde hace 12 meses o mas, no corresponde continuar la encuesta.
+- Se reorganizo el instrumento en 4 bloques: datos generales/elegibilidad, datos generales del hogar, alimentos-coccion-medicina y recursos del entorno.
+- Se simplificaron opciones de coccion a leña, carbon, gas, electricidad, no cocina y otro.
+- Se elimino `Propiedades Paracel` de opciones de origen; el catalogo queda en terminos neutrales: comunidad, otra comunidad, estancia cercana, monte/bosque/campo natural, arroyo/rio/tajamar/naciente, comercio/mercado y otro.
+- Se agregaron seguimientos condicionados para alimentos del entorno, leña/carbon, medicina natural recolectada, agua natural, materiales naturales de vivienda y productos para trabajar.
+- Se ajusto `Tipo de vivienda` para dejar `3: Departamento` y se agregaron ayudas sobre rancho y materiales.
+- Se simplifico `Tipo de desague sanitario`.
+- Se actualizaron version local, `config.js`, `gas/Config.gs`, `index.html`, `package.json` y nuevo `service-worker-20260707a.js`.
+- Se regeneraron `instrument-schema.js`, `gas/InstrumentGenerated.gs` y `docs/cobertura_instrumento_excel_2026-06-17.md` desde `scripts/generate_instrument_from_excel.py`.
+- Se agrego `docs/correcciones_instrumento_2026-07-07.md` como matriz de decisiones y pendientes.
+- Se retiro el frente de trabajo de encuesta colaboradores al acotarse el alcance solo a recursos ecosistemicos.
+
+### Archivos modificados
+
+- `scripts/generate_instrument_from_excel.py`.
+- `instrument-schema.js`.
+- `gas/InstrumentGenerated.gs`.
+- `app.js`.
+- `config.js`.
+- `gas/Config.gs`.
+- `index.html`.
+- `package.json`.
+- `README.md`.
+- `docs/manual_tecnico.md`.
+- `docs/cobertura_instrumento_excel_2026-06-17.md`.
+- `docs/correcciones_instrumento_2026-07-07.md`.
+- `service-worker-20260707a.js`.
+- `BITACORA.md`.
+
+### Comandos o scripts ejecutados
+
+- `python3 -m py_compile scripts/generate_instrument_from_excel.py`.
+- `python3 scripts/generate_instrument_from_excel.py`.
+- `npm run check`.
+- Validacion Node del esquema `2026-04`, conteo de campos y ausencia de terminos no deseados.
+- `rg` para verificar ausencia de `Propiedades Paracel`, `Dpto. o piso`, conectividad/celular y `ATP-Paracel` en preguntas/opciones.
+
+### Resultados verificados
+
+- Instrumento generado: `2026-04`.
+- Total de campos: `63`.
+- Bloques principales: `4`.
+- Campo de elegibilidad de 12 meses: obligatorio.
+- Seguimiento de leña/carbon: presente y condicionado.
+- Seguimiento de medicina natural recolectada: presente y condicionado.
+- Comunicacion/celular/electrodomesticos: fuera del instrumento y del dashboard.
+- Opciones de origen del recurso: sin mencion a actores externos especificos.
+- `npm run check`: OK.
+
+### Pruebas realizadas
+
+- Validacion sintactica de JS, schema, service workers y generador.
+- Validacion estructural por Node sobre `instrument-schema.js`.
+- Busqueda de terminos no deseados en instrumento, GAS generado, generador, app y matriz de correcciones.
+
+### Errores o incidentes
+
+- No hay Playwright, Chromium ni Chrome CLI disponibles en este entorno; no se pudo hacer prueba visual automatizada.
+- No se publico ni se hizo `clasp push` porque el acceso Git remoto ya venia fallando con `Repository not found` y el cambio requiere revision metodologica previa.
+
+### Soluciones aplicadas
+
+- Se dejo la version local lista para revision tecnica/metodologica.
+- Se documento el cambio como version focalizada, no como cobertura total del Excel.
+
+### Pendientes
+
+- Revision con Latiffi/equipo de campo antes de publicar.
+- Prueba visual local o en navegador real de los escenarios: residencia menor a 12 meses, produccion propia/huerta, leña/carbon, medicina natural, materiales naturales y recursos en estancias.
+- Confirmar si debe ocultarse tambien el branding institucional de la pantalla de login para evitar sesgo.
+- Confirmar si alguna columna excluida del Excel historico debe volver como dato general minimo.
+- Resolver acceso Git remoto antes de publicar.
+- Si se aprueba, ejecutar `clasp push`, crear version GAS, actualizar deployment y ejecutar `setupServiciosEcosistemicos()` para sembrar `INSTRUMENTO` version `2026-04`.
+
+### Riesgos
+
+- Cambio metodologico fuerte: baja de 392/430 campos visibles previos a 63 campos focalizados; requiere aprobacion antes de campo.
+- Dashboard comparativo 2025/2026 puede perder comparabilidad en dimensiones eliminadas; se priorizo coherencia con el nuevo alcance.
+- Si se publica sin setup GAS, la hoja `INSTRUMENTO` podria seguir en version anterior.
+
+### Recomendaciones
+
+- Tratar `0.4.0 / 2026-04` como version de revision/piloto, no como produccion.
+- Probar primero con 2 o 3 fichas controladas y revisar si las condiciones ocultan correctamente lo que no corresponde.
+- Solo publicar despues de validar con usuario real y registrar evidencia en bitacora.
+
+## 2026-07-06 22:04 - Commit local y bloqueo de push GitHub
+
+### Proyecto
+
+- Nombre: App web Servicios Ecosistemicos.
+- Cliente o institucion: PARACEL / Monitor Impacto Social.
+- Ruta local: `/Users/diegobernardomezabogado/Library/CloudStorage/GoogleDrive-monitorimpactosocial@gmail.com/Mi unidad/MONITOREO_PROGRAMAS_OSVALDO/SERVICIOS_ECOSISTEMICOS/APPWEB`.
+- Repositorio: `https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`.
+- URL publica: `https://monitorimpactosocial.github.io/servicios_ecosistemicos/`.
+- Responsable: Codex / Diego Meza.
+- Version: `0.4.0`, instrumento `2026-04`, cache/assets `20260707a`.
+
+### Objetivo de la intervencion
+
+- Dejar commiteadas las correcciones del instrumento de recursos ecosistemicos y avanzar hasta el push solicitado.
+
+### Diagnostico inicial
+
+- El commit local fue creado correctamente sobre `main`.
+- El remoto configurado es `origin https://github.com/monitorimpactosocial/servicios_ecosistemicos.git`.
+- El usuario informo que `diegomezapy` tiene permisos de colaborador, pero esta sesion local no tiene credenciales disponibles para ese usuario.
+
+### Acciones realizadas
+
+- Se intento `git push origin main`.
+- Se intento `git push` usando URL HTTPS con usuario explicito `diegomezapy`.
+- Se consulto el conector GitHub disponible para verificar acceso al repositorio.
+
+### Archivos modificados
+
+- `BITACORA.md`.
+
+### Comandos o scripts ejecutados
+
+- `git push origin main`.
+- `GIT_TERMINAL_PROMPT=0 git push https://diegomezapy@github.com/monitorimpactosocial/servicios_ecosistemicos.git main`.
+- Consulta GitHub API mediante conector para `monitorimpactosocial/servicios_ecosistemicos`.
+
+### Resultados verificados
+
+- Commit local disponible en `main`.
+- Rama local queda adelantada respecto a `origin/main`.
+- El push por `origin` devuelve `Repository not found`.
+- El push con `diegomezapy` no puede leer password/token porque no hay credencial disponible en la sesion.
+- El conector GitHub tambien recibe `404 Not Found` para el repositorio.
+
+### Pruebas realizadas
+
+- Verificacion de estado Git local y ultimo commit.
+- Verificacion de remoto configurado.
+- Intento de publicacion por HTTPS.
+
+### Errores o incidentes
+
+- Bloqueo de publicacion: acceso remoto GitHub no operativo desde este entorno.
+- No se imprimieron ni registraron contrasenas, tokens ni credenciales.
+
+### Soluciones aplicadas
+
+- Se dejo el commit local listo y trazado.
+- Se preservaron fuera del commit los cambios preexistentes/no relacionados en `gas/Utils.gs` y `service-worker-20260617c.js`.
+
+### Pendientes
+
+- Autenticar esta maquina/sesion contra GitHub como `diegomezapy` o configurar un token con permisos sobre `monitorimpactosocial/servicios_ecosistemicos`.
+- Repetir `git push origin main` despues de habilitar credenciales.
+- Verificar GitHub Pages/Actions despues del push.
+
+### Riesgos
+
+- Mientras no se complete el push, la URL publica sigue sirviendo la version anterior.
+- Si el remoto fue renombrado, movido o privado sin permisos para esta credencial, el push seguira devolviendo `Repository not found`.
+
+### Recomendaciones
+
+- Configurar `gh auth login` o credencial HTTPS/token para `diegomezapy` en esta maquina antes de nuevos despliegues.
+- Confirmar en GitHub que el repositorio `monitorimpactosocial/servicios_ecosistemicos` existe y que `diegomezapy` tiene permisos de escritura, no solo lectura.

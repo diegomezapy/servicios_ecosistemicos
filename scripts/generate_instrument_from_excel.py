@@ -15,7 +15,7 @@ OUTPUT_SCHEMA = ROOT / "instrument-schema.js"
 OUTPUT_COVERAGE = ROOT / "docs" / "cobertura_instrumento_excel_2026-06-17.md"
 OUTPUT_GAS_INSTRUMENT = ROOT / "gas" / "InstrumentGenerated.gs"
 
-APP_INSTRUMENT_VERSION = "2026-03"
+APP_INSTRUMENT_VERSION = "2026-04"
 SOURCE_COLUMN_START = 4
 SOURCE_COLUMN_END = 433
 
@@ -151,20 +151,10 @@ def is_long_text(label: str, instruction: str) -> bool:
 
 def section_definitions():
     definitions = OrderedDict([
-        ("identificacion", {"title": "1. Identificación de la ficha", "description": "Datos de comunidad, hogar, entrevistado y ubicación de la ficha.", "icon": "clipboard"}),
-        ("alimentos", {"title": "2. Alimentación, cocción y medicamentos", "description": "Fuentes, lugares, prioridades de alimentos, cocción y acceso a medicamentos.", "icon": "leaf"}),
-        ("conectividad", {"title": "3. Conectividad y bienes del hogar", "description": "Comunicación, señal, compañía telefónica y electrodomésticos.", "icon": "phone"}),
-        ("vivienda", {"title": "4. Vivienda y saneamiento", "description": "Tipo de vivienda, materiales, luz, baño y desagüe sanitario.", "icon": "home"}),
-        ("agua", {"title": "5. Agua del hogar y fuentes naturales", "description": "Agua para el hogar, consumo, acceso a fuentes naturales y cambios percibidos.", "icon": "water"}),
-        ("madera", {"title": "6. Madera de origen natural", "description": "Obtención, uso, frecuencia, disponibilidad y riesgos asociados a la madera.", "icon": "tree"}),
-        ("recursos", {"title": "7. Recursos naturales no maderables", "description": "Frutos, semillas, plantas y otros recursos del entorno natural.", "icon": "sprout"}),
-        ("actividades", {"title": "8. Pesca, caza, artesanía y miel", "description": "Actividades de aprovechamiento, consumo, venta, recorrido y detalle operativo.", "icon": "activity"}),
-        ("genero", {"title": "9. Género, cuidados y visitas", "description": "Participación, roles del hogar, crianza y vínculos con otras comunidades.", "icon": "users"}),
-        ("tierra_ingresos", {"title": "10. Uso de tierra e ingresos", "description": "Superficie por uso productivo y fuentes de ingreso del hogar.", "icon": "chart"}),
-        ("agricultura", {"title": "11. Producción agrícola y asistencia técnica", "description": "Cultivos, producción, destino, comercialización y asistencia técnica.", "icon": "wheat"}),
-        ("ganaderia", {"title": "12. Producción ganadera", "description": "Tipos de ganado, destino, venta, ingresos y gastos por rubro.", "icon": "layers"}),
-        ("credito_implementos", {"title": "13. Crédito e implementos productivos", "description": "Crédito, fuentes, implementos manuales, tracción animal y otros activos.", "icon": "tool"}),
-        ("organizacion", {"title": "14. Organización comunitaria", "description": "Fondos propios, servicios, tipo de organización, participación y antigüedad.", "icon": "network"}),
+        ("identificacion", {"title": "1. Datos generales y elegibilidad", "description": "Datos mínimos, residencia de 12 meses y ubicación de la ficha.", "icon": "clipboard"}),
+        ("generales", {"title": "2. Datos generales del hogar", "description": "Vivienda, materiales, luz, baño y desagüe sanitario, separados del bloque de recursos.", "icon": "home"}),
+        ("alimentacion_medicina", {"title": "3. Alimentos, cocción y medicina", "description": "Origen de alimentos, uso de leña o carbón y medicina natural, con preguntas condicionadas.", "icon": "leaf"}),
+        ("recursos_entorno", {"title": "4. Recursos del entorno", "description": "Agua natural, madera, productos para trabajar y recursos usados en comunidades o estancias.", "icon": "tree"}),
     ])
     for section_id, definition in definitions.items():
         definition["id"] = section_id
@@ -173,19 +163,11 @@ def section_definitions():
 
 RANGE_SECTIONS = [
     (4, 7, "identificacion", "1.1 Datos de ficha"),
-    (8, 35, "alimentos", "2.1 Alimentación y cocción"),
-    (36, 44, "conectividad", "3.1 Comunicación y bienes"),
-    (45, 59, "vivienda", "4.1 Vivienda y saneamiento"),
-    (60, 93, "agua", "5.1 Agua"),
-    (94, 115, "madera", "6.1 Madera"),
-    (116, 133, "recursos", "7.1 Recursos no maderables"),
-    (134, 197, "actividades", "8.1 Actividades de aprovechamiento"),
-    (198, 217, "genero", "9.1 Género y visitas"),
-    (218, 234, "tierra_ingresos", "10.1 Tierra e ingresos"),
-    (235, 290, "agricultura", "11.1 Agricultura y asistencia"),
-    (291, 334, "ganaderia", "12.1 Ganadería"),
-    (335, 417, "credito_implementos", "13.1 Crédito e implementos"),
-    (418, 431, "organizacion", "14.1 Organización"),
+    (8, 35, "alimentacion_medicina", "3.1 Alimentos, cocción y medicina"),
+    (45, 59, "generales", "2.1 Vivienda y saneamiento"),
+    (60, 93, "recursos_entorno", "4.1 Agua natural"),
+    (94, 115, "recursos_entorno", "4.2 Madera y materiales naturales"),
+    (116, 197, "recursos_entorno", "4.3 Otros recursos del entorno"),
     (432, 433, "identificacion", "1.2 Mapa de ubicación de la ficha"),
 ]
 
@@ -297,159 +279,223 @@ def build():
     add_catalog("si_no", ["1: Sí", "2: No"])
     add_catalog("si_no_no_atencion", ["1: Sí", "2: No", "3: No ha prestado atención"])
     add_catalog("realiza_no_realiza", ["1: Realiza", "2: No realiza"])
+    add_catalog("tiempo_residencia_hogar", ["1: 12 meses o más", "2: Menos de 12 meses"])
     add_catalog("comunidad_indigena", ["1: Takuarita", "2: Vy'a Renda", "3: Takuarendyju", "4: Otra comunidad"])
     add_catalog("meses", ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"])
     add_catalog("fuente_alimentos", [
-        "1: Producción propia", "2: Compra", "3: Donación", "4: Trueque",
-        "5: Recolección del entorno", "6: Otro (especificar)",
+        "1: Compra",
+        "2: Donación o intercambio",
+        "3: Recolección, pesca, caza o frutos silvestres",
+        "4: Producción propia del hogar o huerta",
+        "5: Otro origen (especificar)",
     ])
-    add_catalog("lugar_obtencion_alimentos", [
-        "1: Su comunidad", "2: Estancias vecinas", "3: Propiedades Paracel",
-        "4: Mercado o comercio local", "5: Arroyo/río/naciente", "6: Otro (especificar)",
+    add_catalog("lugar_recursos", [
+        "1: Dentro de la comunidad",
+        "2: Otra comunidad",
+        "3: Estancia cercana",
+        "4: Monte, bosque o campo natural",
+        "5: Arroyo, río, tajamar o naciente",
+        "6: Comercio o mercado",
+        "7: Otro lugar (especificar)",
     ])
     add_catalog("metodo_coccion", [
-        "1: Fogón", "2: Leña al ras del suelo", "3: Leña con cocina/trípode",
-        "4: Fogón en alto", "5: Cocina", "6: Carbón", "7: Otro (especificar)",
+        "1: Leña",
+        "2: Carbón",
+        "3: Gas",
+        "4: Electricidad",
+        "5: No cocina habitualmente en la vivienda",
+        "6: Otro método (especificar)",
     ])
-    add_catalog("cambio_agua", ["Mayor disponibilidad", "Menor disponibilidad", "No detectado"])
+    add_catalog("medicina_medicamentos", [
+        "1: Puesto de salud, farmacia o servicio médico",
+        "2: Compra por cuenta propia",
+        "3: Donación o intercambio",
+        "4: Medicina natural recolectada del entorno",
+        "5: Medicina natural cultivada o producida en la casa",
+        "6: Otro medio (especificar)",
+    ])
+    add_catalog("frecuencia_simple", [
+        "1: Todos o casi todos los días",
+        "2: Varias veces por semana",
+        "3: Una vez por semana",
+        "4: Algunas veces al mes",
+        "5: Solo en temporada o cuando falta",
+        "6: Otro ritmo (especificar)",
+    ])
+    add_catalog("cambio_disponibilidad", [
+        "1: Hay más disponibilidad",
+        "2: Hay menos disponibilidad",
+        "3: Se mantiene igual",
+        "4: No sabe o no responde",
+    ])
+    add_catalog("tipo_vivienda", [
+        "1: Casa",
+        "2: Rancho",
+        "3: Departamento",
+        "4: Pieza de inquilinato",
+        "5: Vivienda improvisada",
+        "6: Otro tipo (especificar)",
+    ])
+    add_catalog("material_pared", [
+        "1: Estaqueo",
+        "2: Adobe",
+        "3: Madera",
+        "4: Ladrillo",
+        "5: Bloque de cemento",
+        "6: Tronco de palma",
+        "7: Cartón, hule o madera de embalaje",
+        "8: No tiene pared",
+        "9: Otro material (especificar)",
+    ])
+    add_catalog("material_techo", [
+        "1: Teja",
+        "2: Paja",
+        "3: Fibrocemento",
+        "4: Chapa de zinc",
+        "5: Tablilla de madera",
+        "6: Hormigón armado, losa o bovedilla",
+        "7: Tronco de palma",
+        "8: Cartón, hule o madera de embalaje",
+        "9: Otro material (especificar)",
+    ])
+    add_catalog("disponibilidad_luz_electrica", [
+        "1: Red eléctrica",
+        "2: Batería",
+        "3: Panel solar",
+        "4: Generador comunitario o propio",
+        "5: No dispone",
+        "6: Otro sistema (especificar)",
+    ])
+    add_catalog("tipo_desague", [
+        "1: Red de alcantarillado",
+        "2: Cámara séptica o pozo ciego",
+        "3: Letrina",
+        "4: Superficie, zanja, arroyo o río",
+        "5: No tiene baño o desagüe",
+        "6: Otro sistema (especificar)",
+    ])
+    add_catalog("productos_trabajo", [
+        "1: Madera",
+        "2: Fibras, hojas o semillas",
+        "3: Barro, arcilla, piedra o ripio",
+        "4: Plantas, frutos o productos naturales",
+        "5: Otro producto o material (especificar)",
+    ])
+    add_catalog("material_piso", parse_options(meta[51]["instruction"]))
     add_catalog("fuente_agua_natural", [
-        "1: Pozo común", "2: Pozo en el terreno propio", "3: Arroyo", "4: Río",
-        "5: Manantial / naciente", "6: Captación de lluvia", "7: Tajamar",
-        "8: Compra", "9: Otro (especificar)",
+        "1: Pozo común",
+        "2: Pozo en el terreno propio",
+        "3: Arroyo",
+        "4: Río",
+        "5: Manantial o naciente",
+        "6: Captación de lluvia",
+        "7: Tajamar",
+        "8: Compra",
+        "9: Otro tipo (especificar)",
     ])
     add_catalog("uso_agua_natural", [
-        "1: Consumo", "2: Cocción", "3: Riego", "4: Animales",
-        "5: Higiene personal", "6: Lavado de ropa", "7: Otro (especificar)",
+        "1: Consumo",
+        "2: Cocción",
+        "3: Riego",
+        "4: Animales",
+        "5: Higiene personal",
+        "6: Lavado de ropa",
+        "7: Otro uso (especificar)",
     ])
 
-    cat_from_cols("medicina_medicamentos", [32, 33, 34], ["Otros"])
-    cat_from_cols("electrodomesticos", [39, 40, 41, 42, 43], ["Otros"])
-    cat_from_cols("metodo_obtencion_madera", [101, 102, 103], ["Otros"])
-    cat_from_cols("cultivos_agricolas", [236, 237, 238, 239, 240, 241, 242])
-    cat_from_cols("asistencia_tecnica_entidades", [270, 271, 272, 273, 274, 275], ["Otros"])
-    cat_from_cols("tipos_ganado", [292, 293, 294, 295, 296, 297])
-    cat_from_cols("implementos_manual", [345, 346, 347, 348, 349, 350, 351])
-    cat_from_cols("implementos_traccion_animal", [367, 368, 369, 370, 371, 372, 373, 374, 375])
+    eligible_show = {"field": "reside_desde", "contains": "1: 12 meses o más"}
+    food_followup_show = {"field": "fuente_alimentos", "containsAny": [
+        "1: Compra",
+        "2: Donación o intercambio",
+        "3: Recolección, pesca, caza o frutos silvestres",
+        "5: Otro origen (especificar)",
+    ]}
+    food_natural_show = {"field": "fuente_alimentos", "contains": "3: Recolección, pesca, caza o frutos silvestres"}
+    medicine_natural_show = {"field": "medio_obtencion_medicina", "contains": "4: Medicina natural recolectada del entorno"}
+    cooking_wood_show = {"field": "metodo_coccion", "containsAny": ["1: Leña", "2: Carbón"]}
+    natural_material_show = {"any": [
+        {"field": "material_pared", "containsAny": ["3: Madera", "6: Tronco de palma", "7: Cartón, hule o madera de embalaje", "9: Otro material (especificar)"]},
+        {"field": "material_techo", "containsAny": ["2: Paja", "5: Tablilla de madera", "7: Tronco de palma", "8: Cartón, hule o madera de embalaje", "9: Otro material (especificar)"]},
+    ]}
 
-    field("identificacion", "1.1 Datos de ficha", "fecha_relevamiento", "Fecha del relevamiento", "date", required=True, help_text="Registrar la fecha efectiva de la entrevista.")
-    field("identificacion", "1.1 Datos de ficha", "encuestador", "Persona encuestadora", "text", required=True, help_text="Nombre de quien levanta la información.")
-    field("identificacion", "1.1 Datos de ficha", "comunidad_indigena", "Comunidad indígena", "radio", "comunidad_indigena", [4], True, "Usar botones; si no aparece, marcar Otra comunidad y especificar.")
+    def show_after_eligibility(*rules):
+        return {"showWhenAll": [eligible_show] + list(rules)}
+
+    field("identificacion", "1.1 Datos mínimos", "fecha_relevamiento", "Fecha del relevamiento", "date", required=True, help_text="Registrar la fecha efectiva de la entrevista.")
+    field("identificacion", "1.1 Datos mínimos", "encuestador", "Persona encuestadora", "text", required=True, help_text="Nombre de quien levanta la información.")
+    field("identificacion", "1.1 Datos mínimos", "comunidad_indigena", "Comunidad indígena", "radio", "comunidad_indigena", [4], True, "Usar botones; si no aparece, marcar Otra comunidad y especificar.")
     field("identificacion", "1.1 Datos de ficha", "comunidad_indigena_otro", "Otra comunidad indígena (especificar)", "text", cols=[], showWhen={"field": "comunidad_indigena", "contains": "4: Otra comunidad"})
-    field("identificacion", "1.1 Datos de ficha", "nombre_representante", "Nombre del representante de la familia", "text", cols=[5], required=True)
-    field("identificacion", "1.1 Datos de ficha", "reside_desde", "Reside en el asentamiento de la comunidad desde", "text", cols=[6])
-    field("identificacion", "1.1 Datos de ficha", "comunidades_frecuenta", "Otra comunidad que frecuenta", "multiselect", "comunidad_indigena", [7], False, "Marcar todas las comunidades que frecuenta.")
-    field("identificacion", "1.1 Datos de ficha", "comunidades_frecuenta_otro", "Otra comunidad que frecuenta (especificar)", "text", cols=[], showWhen={"field": "comunidades_frecuenta", "contains": "4: Otra comunidad"})
-    field("identificacion", "1.2 Mapa de ubicación de la ficha", "latitud", "Latitud de la ficha", "number", cols=[433], step="any", help_text="Se puede cargar por GPS o moviendo el PIN en el mapa.")
-    field("identificacion", "1.2 Mapa de ubicación de la ficha", "longitud", "Longitud de la ficha", "number", cols=[432], step="any", help_text="Se puede cargar por GPS o moviendo el PIN en el mapa.")
-    field("identificacion", "1.2 Mapa de ubicación de la ficha", "foto_ficha", "Foto de la FINCA", "photo", help_text="Adjuntar una foto cuando corresponda a la evidencia de campo.")
+    field("identificacion", "1.1 Datos mínimos", "nombre_representante", "Nombre de la persona que responde", "text", cols=[5], required=True)
+    field("identificacion", "1.1 Datos mínimos", "reside_desde", "¿La persona que responde vive en esta vivienda desde hace 12 meses o más?", "radio", "tiempo_residencia_hogar", [6], True, "Si responde menos de 12 meses, no corresponde continuar la encuesta porque no puede comparar disponibilidad de recursos del último año.")
+    field("identificacion", "1.2 Mapa de ubicación de la ficha", "latitud", "Latitud de la ficha", "number", cols=[433], step="any", help_text="Se puede cargar por GPS o moviendo el PIN en el mapa.", **show_after_eligibility())
+    field("identificacion", "1.2 Mapa de ubicación de la ficha", "longitud", "Longitud de la ficha", "number", cols=[432], step="any", help_text="Se puede cargar por GPS o moviendo el PIN en el mapa.", **show_after_eligibility())
+    field("identificacion", "1.2 Mapa de ubicación de la ficha", "foto_ficha", "Foto de la finca o vivienda", "photo", help_text="Adjuntar una foto solo si corresponde como evidencia de campo.", **show_after_eligibility())
 
-    field("alimentos", "2.1 Fuentes y prioridad de alimentos", "fuente_alimentos", "Fuentes de alimentos en orden de importancia", "ranked_multiselect", "fuente_alimentos", [8, 9, 10, 11, 16, 17, 18, 19], True, "Marcar primero la fuente más importante; cada marca recibe número de prioridad.")
-    field("alimentos", "2.1 Fuentes y prioridad de alimentos", "fuente_alimentos_otro", "Otro - fuente de alimento", "text", cols=[12], showWhen={"field": "fuente_alimentos", "contains": "6: Otro (especificar)"})
-    field("alimentos", "2.2 Lugar y prioridad de obtención de alimentos", "lugar_obtencion_alimentos", "Lugar de obtención de alimentos en orden de importancia", "ranked_multiselect", "lugar_obtencion_alimentos", [13, 14], False, "Marcar primero el lugar más importante; el número indica prioridad.")
-    field("alimentos", "2.2 Lugar y prioridad de obtención de alimentos", "lugar_obtencion_alimentos_otro", "Otro - lugar de obtención de alimentos", "text", cols=[15], showWhen={"field": "lugar_obtencion_alimentos", "contains": "6: Otro (especificar)"})
-    field("alimentos", "2.3 Método y prioridad de cocción", "metodo_coccion", "Métodos de cocción de alimentos en orden de uso", "ranked_multiselect", "metodo_coccion", [20, 21, 22, 23, 24, 26, 27, 28, 29, 30], False, "Incluye Carbón y registra prioridad por orden de marcación.")
-    field("alimentos", "2.3 Método y prioridad de cocción", "metodo_coccion_otro", "Otro - método de cocción de alimentos", "text", cols=[25, 31], showWhen={"field": "metodo_coccion", "contains": "7: Otro (especificar)"})
-    field("alimentos", "2.4 Medicamentos y medicina", "medio_obtencion_medicina", "Medios de obtención de medicamentos o medicina", "multiselect", "medicina_medicamentos", [32, 33, 34], False, "Marcar todos los medios usados.")
-    field("alimentos", "2.4 Medicamentos y medicina", "medio_obtencion_medicina_otro", "Otros - medio de obtención de medicamentos o medicina", "text", cols=[35])
+    field("generales", "2.1 Vivienda y servicios básicos", "tipo_vivienda", "Tipo de vivienda", "radio", "tipo_vivienda", [45], False, "Casa: vivienda independiente. Rancho: vivienda rural sencilla con materiales tradicionales. Departamento: unidad dentro de una construcción compartida. Vivienda improvisada: construcción precaria o temporal.", **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "tipo_vivienda_otro", "Otro tipo de vivienda (especificar)", "text", cols=[46], **show_after_eligibility({"field": "tipo_vivienda", "contains": "6: Otro tipo (especificar)"}))
+    field("generales", "2.1 Vivienda y servicios básicos", "cantidad_piezas_hogar", "Cantidad de piezas de uso exclusivo del hogar", "number", cols=[47], **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "cantidad_dormitorios", "Cantidad de piezas usadas como dormitorio", "number", cols=[48], **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "material_pared", "Material principal de las paredes", "radio", "material_pared", [49], False, "Estaqueo: estructura de varas o estacas con barro u otro relleno. Adobe: bloque de barro secado al sol. Tronco de palma: madera de palma usada como pared. Madera de embalaje: tablas reutilizadas.", **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "material_pared_otro", "Otro material principal de paredes (especificar)", "text", cols=[50], **show_after_eligibility({"field": "material_pared", "contains": "9: Otro material (especificar)"}))
+    field("generales", "2.1 Vivienda y servicios básicos", "material_piso", "Material principal del piso", "radio", "material_piso", [51], False, meta[51]["instruction"], **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "material_piso_otro", "Otro material principal del piso (especificar)", "text", cols=[52], **show_after_eligibility({"field": "material_piso", "contains": "9: Otro (especificar)"}))
+    field("generales", "2.1 Vivienda y servicios básicos", "material_techo", "Material principal del techo", "radio", "material_techo", [53], False, "Paja, tablilla de madera, tronco de palma o madera de embalaje se consideran materiales naturales o reutilizados y requieren preguntar de dónde se obtuvieron.", **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "material_techo_otro", "Otro material principal del techo (especificar)", "text", cols=[54], **show_after_eligibility({"field": "material_techo", "contains": "9: Otro material (especificar)"}))
+    field("generales", "2.1 Vivienda y servicios básicos", "disponibilidad_luz_electrica", "Disponibilidad de luz eléctrica", "radio", "disponibilidad_luz_electrica", [55], False, "Dato general del hogar; no forma parte del bloque de recursos del entorno.", **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "disponibilidad_luz_electrica_otro", "Otro sistema de luz eléctrica (especificar)", "text", cols=[56], **show_after_eligibility({"field": "disponibilidad_luz_electrica", "contains": "6: Otro sistema (especificar)"}))
+    field("generales", "2.1 Vivienda y servicios básicos", "cuenta_bano", "Cuenta con baño", "radio", "si_no", [57], False, "", **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "tipo_desague", "Tipo de desagüe sanitario", "radio", "tipo_desague", [58], False, "Opciones simplificadas para facilitar la respuesta en campo.", **show_after_eligibility())
+    field("generales", "2.1 Vivienda y servicios básicos", "tipo_desague_otro", "Otro tipo de desagüe sanitario (especificar)", "text", cols=[59], **show_after_eligibility({"field": "tipo_desague", "contains": "6: Otro sistema (especificar)"}))
 
-    field("conectividad", "3.1 Comunicación", "miembro_hogar_celular", "Miembro del hogar con celular", "radio", "si_no", [36])
-    field("conectividad", "3.1 Comunicación", "buena_senal", "Buena señal", "radio", "si_no", [37])
-    add_catalog("compania_telefonica", parse_options(meta[38]["instruction"]))
-    field("conectividad", "3.1 Comunicación", "compania_telefonica", "Compañía telefónica", "radio", "compania_telefonica", [38])
-    field("conectividad", "3.2 Bienes del hogar", "electrodomesticos_hogar", "Electrodomésticos con los que cuenta el hogar", "multiselect", "electrodomesticos", [39, 40, 41, 42, 43])
-    field("conectividad", "3.2 Bienes del hogar", "electrodomesticos_otro", "Otros - electrodomésticos", "text", cols=[44])
+    field("alimentacion_medicina", "3.1 Alimentos diarios", "fuente_alimentos", "¿De qué forma consigue sus alimentos diarios?", "ranked_multiselect", "fuente_alimentos", [8, 9, 10, 11, 16, 17, 18, 19], True, "Marcar en orden de importancia. Si solo es producción propia del hogar o huerta, no se abren preguntas de origen externo.", **show_after_eligibility())
+    field("alimentacion_medicina", "3.1 Alimentos diarios", "fuente_alimentos_otro", "Otro origen de alimentos (especificar)", "text", cols=[12], **show_after_eligibility({"field": "fuente_alimentos", "contains": "5: Otro origen (especificar)"}))
+    field("alimentacion_medicina", "3.1 Alimentos diarios", "lugar_obtencion_alimentos", "¿Dónde consigue los alimentos que no produce en su hogar?", "ranked_multiselect", "lugar_recursos", [13, 14], False, "Responder solo cuando compra, recibe, intercambia, recolecta, pesca o caza. No preguntar por huerta o producción propia del hogar.", **show_after_eligibility(food_followup_show))
+    field("alimentacion_medicina", "3.1 Alimentos diarios", "lugar_obtencion_alimentos_otro", "Otro lugar de obtención de alimentos (especificar)", "text", cols=[15], **show_after_eligibility({"field": "lugar_obtencion_alimentos", "contains": "7: Otro lugar (especificar)"}))
+    field("alimentacion_medicina", "3.1 Alimentos diarios", "alimentos_entorno_detalle", "¿Qué alimentos obtiene del entorno?", "textarea", cols=[], help_text="Ejemplos: pescado, carne de caza, frutos, miel, plantas, semillas u otros alimentos silvestres.", **show_after_eligibility(food_natural_show))
+    field("alimentacion_medicina", "3.1 Alimentos diarios", "frecuencia_alimentos_entorno", "¿Cada cuánto obtiene esos alimentos del entorno?", "radio", "frecuencia_simple", cols=[], **show_after_eligibility(food_natural_show))
+    field("alimentacion_medicina", "3.1 Alimentos diarios", "cambio_alimentos_entorno", "En el último año, ¿cambió la disponibilidad de esos alimentos?", "radio", "cambio_disponibilidad", cols=[], **show_after_eligibility(food_natural_show))
 
-    for col, name, label, req in [
-        (45, "tipo_vivienda", "Tipo de vivienda", False),
-        (49, "material_pared", "Material principal de las paredes", False),
-        (51, "material_piso", "Material principal del piso", False),
-        (53, "material_techo", "Material principal del techo", False),
-        (55, "disponibilidad_luz_electrica", "Disponibilidad de luz eléctrica", False),
-        (58, "tipo_desague", "Tipo de desagüe sanitario", False),
-    ]:
-        cat = name
-        add_catalog(cat, parse_options(meta[col]["instruction"]))
-        ftype = "multiselect" if name == "material_pared" else "radio"
-        field("vivienda", "4.1 Características de la vivienda", name, label, ftype, cat, [col], req)
-    field("vivienda", "4.1 Características de la vivienda", "tipo_vivienda_otro", "Otro - tipo de vivienda", "text", cols=[46])
-    field("vivienda", "4.1 Características de la vivienda", "cantidad_piezas_hogar", "Cantidad de piezas de uso exclusivo del hogar", "number", cols=[47])
-    field("vivienda", "4.1 Características de la vivienda", "cantidad_dormitorios", "Cantidad de piezas usadas como dormitorio", "number", cols=[48])
-    field("vivienda", "4.1 Características de la vivienda", "material_pared_otro", "Otro - material principal de las paredes", "text", cols=[50])
-    field("vivienda", "4.1 Características de la vivienda", "material_piso_otro", "Otro - material principal del piso", "text", cols=[52])
-    field("vivienda", "4.1 Características de la vivienda", "material_techo_otro", "Otro - material principal del techo", "text", cols=[54])
-    field("vivienda", "4.1 Características de la vivienda", "disponibilidad_luz_electrica_otro", "Otro - disponibilidad de luz eléctrica", "text", cols=[56])
-    field("vivienda", "4.2 Saneamiento", "cuenta_bano", "Cuenta con baño", "radio", "si_no", [57])
-    field("vivienda", "4.2 Saneamiento", "tipo_desague_otro", "Otro - tipo de desagüe sanitario", "text", cols=[59])
+    field("alimentacion_medicina", "3.2 Cocción de alimentos", "metodo_coccion", "Métodos de cocción de alimentos en orden de uso", "ranked_multiselect", "metodo_coccion", [20, 21, 22, 23, 24, 26, 27, 28, 29, 30], False, "Opciones simples. Si marca leña o carbón, se pregunta de dónde obtiene la madera o carbón.", **show_after_eligibility())
+    field("alimentacion_medicina", "3.2 Cocción de alimentos", "metodo_coccion_otro", "Otro método de cocción (especificar)", "text", cols=[25, 31], **show_after_eligibility({"field": "metodo_coccion", "contains": "6: Otro método (especificar)"}))
+    field("alimentacion_medicina", "3.2 Cocción de alimentos", "lugar_obtencion_madera_coccion", "¿Dónde consigue la leña o el carbón para cocinar?", "ranked_multiselect", "lugar_recursos", cols=[], help_text="No mencionar propietarios ni empresas durante la pregunta; registrar el lugar declarado por la persona.", **show_after_eligibility(cooking_wood_show))
+    field("alimentacion_medicina", "3.2 Cocción de alimentos", "frecuencia_madera_coccion", "¿Cada cuánto consigue leña o carbón?", "radio", "frecuencia_simple", cols=[], **show_after_eligibility(cooking_wood_show))
+    field("alimentacion_medicina", "3.2 Cocción de alimentos", "cambio_madera_coccion", "En el último año, ¿cambió la disponibilidad de leña o carbón?", "radio", "cambio_disponibilidad", cols=[], **show_after_eligibility(cooking_wood_show))
 
-    for col, name, label in [
-        (60, "fuente_agua_hogar", "Fuente principal de agua del hogar"),
-        (63, "sistema_abastecimiento_agua_hogar", "Sistema de abastecimiento de agua del hogar"),
-        (65, "fuente_agua_beber", "Fuente principal de agua para beber"),
-        (67, "tipo_acceso_agua", "El agua que beben llega a través de"),
-        (69, "agua_obtenida_de", "Agua obtenida de"),
-    ]:
-        add_catalog(name, parse_options(meta[col]["instruction"]))
-        field("agua", "5.1 Agua del hogar y para beber", name, label, "radio", name, [col])
-    field("agua", "5.1 Agua del hogar y para beber", "fuente_agua_hogar_otro", "Otro - fuente principal de agua del hogar", "text", cols=[61])
-    field("agua", "5.1 Agua del hogar y para beber", "agua_24_horas", "Disponibilidad de agua las 24 horas", "radio", "si_no", [62])
-    field("agua", "5.1 Agua del hogar y para beber", "sistema_abastecimiento_agua_hogar_otro", "Otro - sistema de abastecimiento de agua del hogar", "text", cols=[64])
-    field("agua", "5.1 Agua del hogar y para beber", "fuente_agua_beber_otro", "Otro - fuente principal de agua para beber", "text", cols=[66])
-    field("agua", "5.1 Agua del hogar y para beber", "tipo_acceso_agua_otro", "Otro - el agua que beben llega a través de", "text", cols=[68])
-    field("agua", "5.1 Agua del hogar y para beber", "agua_obtenida_de_otro", "Otros - agua obtenida de", "text", cols=[70])
-    add_catalog("transporte_almacenamiento_agua", [
-        "1: Extracción de agua de tajamar/naciente/arroyo con transporte en bidones",
-        "2: Agua de lluvia en aljibes o estructuras edificadas para su almacenamiento",
-        "3: Otro (especificar)",
-    ])
-    field("agua", "5.2 Transporte y almacenamiento", "transporte_almacenamiento_agua", "Métodos de transporte y almacenamiento de agua", "multiselect", "transporte_almacenamiento_agua", [71, 72])
-    field("agua", "5.2 Transporte y almacenamiento", "transporte_almacenamiento_agua_otro", "Otro - transporte y almacenamiento de agua", "text", cols=[73])
-    add_catalog("medio_transporte_agua", parse_options(meta[74]["instruction"]))
-    field("agua", "5.2 Transporte y almacenamiento", "medio_transporte_agua", "Medio de transporte del agua", "radio", "medio_transporte_agua", [74])
-    field("agua", "5.3 Fuentes naturales de agua", "usa_agua_natural", "Uso de agua de fuentes naturales", "radio", "si_no", [75])
+    field("alimentacion_medicina", "3.3 Medicamentos y medicina natural", "medio_obtencion_medicina", "Medios de obtención de medicamentos o medicina", "multiselect", "medicina_medicamentos", [32, 33, 34], False, "Si marca medicina natural recolectada, se abren preguntas de lugar, frecuencia y qué se recolecta.", **show_after_eligibility())
+    field("alimentacion_medicina", "3.3 Medicamentos y medicina natural", "medio_obtencion_medicina_otro", "Otro medio de obtención de medicamentos o medicina (especificar)", "text", cols=[35], **show_after_eligibility({"field": "medio_obtencion_medicina", "contains": "6: Otro medio (especificar)"}))
+    field("alimentacion_medicina", "3.3 Medicamentos y medicina natural", "medicina_natural_detalle", "¿Qué medicina natural recolecta?", "textarea", cols=[], help_text="Registrar plantas, partes usadas o nombre local cuando la persona lo conozca.", **show_after_eligibility(medicine_natural_show))
+    field("alimentacion_medicina", "3.3 Medicamentos y medicina natural", "lugar_medicina_natural", "¿Dónde recolecta la medicina natural?", "ranked_multiselect", "lugar_recursos", cols=[], **show_after_eligibility(medicine_natural_show))
+    field("alimentacion_medicina", "3.3 Medicamentos y medicina natural", "frecuencia_medicina_natural", "¿Cada cuánto recolecta medicina natural?", "radio", "frecuencia_simple", cols=[], **show_after_eligibility(medicine_natural_show))
+    field("alimentacion_medicina", "3.3 Medicamentos y medicina natural", "cambio_medicina_natural", "En el último año, ¿cambió la disponibilidad de medicina natural?", "radio", "cambio_disponibilidad", cols=[], **show_after_eligibility(medicine_natural_show))
+
+    field("recursos_entorno", "4.1 Agua natural", "usa_agua_natural", "¿Usa agua de fuentes naturales?", "radio", "si_no", [75], False, "Fuente natural: arroyo, río, naciente, tajamar, pozo común, lluvia u otra fuente no provista por red domiciliaria.", **show_after_eligibility())
     natural_water_show = {"field": "usa_agua_natural", "contains": "1: Sí"}
-    field("agua", "5.3 Fuentes naturales de agua", "fuente_agua_natural", "Tipo de fuente natural de agua utilizada", "multiselect", "fuente_agua_natural", [76], help_text="Incluye Pozo en el terreno propio y permite Otro.", showWhen=natural_water_show)
-    field("agua", "5.3 Fuentes naturales de agua", "fuente_agua_natural_otro", "Otro - fuente natural de agua", "text", cols=[77], showWhen=natural_water_show)
-    field("agua", "5.3 Fuentes naturales de agua", "uso_agua_natural", "Para qué utiliza el agua de la fuente natural", "multiselect", "uso_agua_natural", [78], showWhen=natural_water_show)
-    add_catalog("frecuencia_agua_natural", parse_options(meta[79]["instruction"]))
-    add_catalog("tiempo_agua_natural", parse_options(meta[80]["instruction"]))
-    field("agua", "5.3 Fuentes naturales de agua", "frecuencia_agua", "Frecuencia de acceso al agua natural", "radio", "frecuencia_agua_natural", [79], showWhen=natural_water_show)
-    field("agua", "5.3 Fuentes naturales de agua", "tiempo_agua_natural", "Tiempo diario dedicado a obtener agua natural", "radio", "tiempo_agua_natural", [80], showWhen=natural_water_show)
-    field("agua", "5.3 Fuentes naturales de agua", "cantidad_agua_natural_litros", "Cantidad diaria de agua natural utilizada (litros)", "number", cols=[81], showWhen=natural_water_show)
-    field("agua", "5.3 Fuentes naturales de agua", "meses_acceso_agua_natural", "Meses de acceso a la fuente de agua natural", "multiselect", "meses", [82], showWhen=natural_water_show)
-    field("agua", "5.3 Fuentes naturales de agua", "frecuencia_semanal_agua_natural", "Frecuencia semanal de acceso al recurso agua", "number", cols=[83], showWhen=natural_water_show)
-    field("agua", "5.3 Fuentes naturales de agua", "agua_natural_suficiente", "La cantidad disponible es suficiente", "radio", "si_no", [84], showWhen=natural_water_show)
-    field("agua", "5.4 Cambios, riesgos y acceso externo", "cambios_agua", "Cambios percibidos en acceso/disponibilidad de agua", "radio", "cambio_agua", [85])
-    add_catalog("atribucion_cambio_agua", parse_options(meta[86]["instruction"]))
-    field("agua", "5.4 Cambios, riesgos y acceso externo", "atribucion_cambio_agua", "A qué atribuye el cambio en la disponibilidad de agua", "radio", "atribucion_cambio_agua", [86])
-    field("agua", "5.4 Cambios, riesgos y acceso externo", "atribucion_cambio_agua_otro", "Otro - atribución del cambio en la disponibilidad de agua", "text", cols=[87])
+    field("recursos_entorno", "4.1 Agua natural", "fuente_agua_natural", "Tipo de fuente natural de agua utilizada", "multiselect", "fuente_agua_natural", [76], help_text="Marcar todas las fuentes usadas.", **show_after_eligibility(natural_water_show))
+    field("recursos_entorno", "4.1 Agua natural", "fuente_agua_natural_otro", "Otro tipo de fuente natural de agua (especificar)", "text", cols=[77], **show_after_eligibility({"field": "fuente_agua_natural", "contains": "9: Otro tipo (especificar)"}))
+    field("recursos_entorno", "4.1 Agua natural", "uso_agua_natural", "¿Para qué utiliza el agua de la fuente natural?", "multiselect", "uso_agua_natural", [78], **show_after_eligibility(natural_water_show))
+    field("recursos_entorno", "4.1 Agua natural", "frecuencia_agua", "Frecuencia de acceso al agua natural", "radio", "frecuencia_simple", [79], **show_after_eligibility(natural_water_show))
+    field("recursos_entorno", "4.1 Agua natural", "tiempo_agua_natural", "Tiempo diario dedicado a obtener agua natural", "text", cols=[80], help_text="Registrar tiempo aproximado declarado por la persona.", **show_after_eligibility(natural_water_show))
+    field("recursos_entorno", "4.1 Agua natural", "cantidad_agua_natural_litros", "Cantidad diaria de agua natural utilizada (litros)", "number", cols=[81], **show_after_eligibility(natural_water_show))
+    field("recursos_entorno", "4.1 Agua natural", "meses_acceso_agua_natural", "Meses de acceso a la fuente de agua natural", "multiselect", "meses", [82], **show_after_eligibility(natural_water_show))
+    field("recursos_entorno", "4.1 Agua natural", "agua_natural_suficiente", "La cantidad disponible es suficiente", "radio", "si_no", [84], **show_after_eligibility(natural_water_show))
+    field("recursos_entorno", "4.1 Agua natural", "cambios_agua", "En el último año, ¿cambió la disponibilidad de agua natural?", "radio", "cambio_disponibilidad", [85], **show_after_eligibility(natural_water_show))
 
-    # Add a few high-value manual fields before falling back to exact Excel-column fields.
-    field("madera", "6.1 Uso y obtención", "usa_madera", "Uso de madera de origen natural", "radio", "si_no", [94])
-    field("madera", "6.1 Uso y obtención", "metodo_madera", "Métodos que utiliza para obtener madera", "multiselect", "metodo_obtencion_madera", [101, 102, 103])
-    field("madera", "6.1 Uso y obtención", "metodo_madera_otro", "Otro - métodos que utiliza para obtener la madera", "text", cols=[104])
-    field("recursos", "7.1 Recolección del entorno", "recolecta_recursos_entorno", "Recolecta frutos, semillas o plantas del entorno natural", "radio", "si_no", [116])
-    field("agricultura", "11.1 Cultivos agrícolas", "tiene_cultivos_agricolas", "Tiene cultivos agrícolas temporales, permanentes y/o forestales", "radio", "si_no", [235])
-    field("agricultura", "11.1 Cultivos agrícolas", "cultivos_agricolas", "Cultivos agrícolas", "multiselect", "cultivos_agricolas", [236, 237, 238, 239, 240, 241, 242])
-    field("agricultura", "11.2 Asistencia técnica", "recibio_asistencia_tecnica", "Recibió asistencia técnica", "radio", "si_no", [269])
-    field("agricultura", "11.2 Asistencia técnica", "entidades_asistencia_tecnica", "Entidades de las que recibió asistencia técnica", "multiselect", "asistencia_tecnica_entidades", [270, 271, 272, 273, 274, 275])
-    field("agricultura", "11.2 Asistencia técnica", "entidades_asistencia_tecnica_otro", "Otros - entidades de las que recibió asistencia técnica", "text", cols=[276])
-    field("ganaderia", "12.1 Producción ganadera", "produccion_ganadera", "Producción ganadera", "radio", "si_no", [291])
-    field("ganaderia", "12.1 Producción ganadera", "tipos_ganado", "Tipos de ganado con los que cuenta", "multiselect", "tipos_ganado", [292, 293, 294, 295, 296, 297])
-    field("credito_implementos", "13.1 Crédito agropecuario", "accedio_credito_agropecuario", "Accedió a un crédito con fines agropecuarios", "radio", "si_no", [335])
-    field("credito_implementos", "13.2 Implementos manuales", "implementos_manual_seleccion", "Implementos e infraestructura manual con los que cuenta", "multiselect", "implementos_manual", [352])
-    field("credito_implementos", "13.3 Implementos de tracción animal", "implementos_traccion_animal_seleccion", "Implementos e infraestructura de tracción animal con los que cuenta", "multiselect", "implementos_traccion_animal", [376])
+    field("recursos_entorno", "4.2 Materiales naturales de vivienda", "origen_material_vivienda", "¿Dónde consiguió los materiales naturales o reutilizados de pared o techo?", "ranked_multiselect", "lugar_recursos", cols=[], help_text="Preguntar solo si la vivienda usa paja, madera, tronco de palma, cartón, hule, madera de embalaje u otro material natural/reutilizado.", **show_after_eligibility(natural_material_show))
+    field("recursos_entorno", "4.2 Materiales naturales de vivienda", "detalle_material_vivienda", "¿Qué material natural o reutilizado consiguió?", "textarea", cols=[], help_text="Registrar madera, paja, tronco, ripio, barro, piedra, cartón, hule u otro material mencionado.", **show_after_eligibility(natural_material_show))
+    field("recursos_entorno", "4.2 Materiales naturales de vivienda", "cambio_material_vivienda", "En el último año, ¿cambió la disponibilidad de esos materiales?", "radio", "cambio_disponibilidad", cols=[], **show_after_eligibility(natural_material_show))
 
-    activity_starts = {
-        134: ("realiza_pesca", "Pesca", "actividades", "8.1 Pesca"),
-        147: ("realiza_caza", "Caza", "actividades", "8.2 Caza"),
-        160: ("realiza_recoleccion_alimentos", "Recolección de alimentos", "actividades", "8.3 Recolección de alimentos"),
-        173: ("realiza_artesania", "Artesanía", "actividades", "8.4 Artesanía"),
-        185: ("recolecta_miel", "Recolección de miel", "actividades", "8.5 Recolección de miel"),
-    }
-    for col, (name, label, sec, subsec) in activity_starts.items():
-        field(sec, subsec, name, label, "radio", "realiza_no_realiza", [col])
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "usa_recursos_fuera_comunidad", "¿Obtiene recursos naturales en otra comunidad o en estancias cercanas?", "radio", "si_no", cols=[7], help_text="Incluye alimentos, madera, agua, plantas medicinales, fibras, barro, piedra u otros recursos usados fuera del predio o comunidad principal.", **show_after_eligibility())
+    outside_resources_show = {"field": "usa_recursos_fuera_comunidad", "contains": "1: Sí"}
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "lugares_recursos_fuera_comunidad", "¿En qué lugares obtiene esos recursos?", "ranked_multiselect", "lugar_recursos", cols=[], **show_after_eligibility(outside_resources_show))
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "detalle_recursos_fuera_comunidad", "¿Qué recursos obtiene fuera de su comunidad o en estancias?", "textarea", cols=[], **show_after_eligibility(outside_resources_show))
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "productos_para_trabajar", "¿Obtiene del entorno algún material o producto para trabajar o producir?", "multiselect", "productos_trabajo", cols=[], help_text="No incluir cultivos propios de huerta o chacra; registrar solo productos o materiales que obtiene del entorno.", **show_after_eligibility())
+    product_work_show = {"field": "productos_para_trabajar", "containsAny": ["1: Madera", "2: Fibras, hojas o semillas", "3: Barro, arcilla, piedra o ripio", "4: Plantas, frutos o productos naturales", "5: Otro producto o material (especificar)"]}
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "productos_para_trabajar_otro", "Otro producto o material para trabajar (especificar)", "text", cols=[], **show_after_eligibility({"field": "productos_para_trabajar", "contains": "5: Otro producto o material (especificar)"}))
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "lugar_productos_para_trabajar", "¿Dónde obtiene esos productos o materiales?", "ranked_multiselect", "lugar_recursos", cols=[], **show_after_eligibility(product_work_show))
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "frecuencia_productos_para_trabajar", "¿Cada cuánto obtiene esos productos o materiales?", "radio", "frecuencia_simple", cols=[], **show_after_eligibility(product_work_show))
+    field("recursos_entorno", "4.3 Otros recursos y productos para trabajar", "cambio_productos_para_trabajar", "En el último año, ¿cambió la disponibilidad de esos productos o materiales?", "radio", "cambio_disponibilidad", cols=[], **show_after_eligibility(product_work_show))
 
-    def fallback_field(col: int):
+    def fallback_field(col: int, visibility: dict | None = None):
         if col in used_cols or col in {1, 2, 3}:
             return
         raw_label = compact(meta[col]["label"])
@@ -475,11 +521,32 @@ def build():
         elif is_long_text(label, raw_instruction):
             field_type = "textarea"
         name = f"excel_{col}_{slug(label)}"
-        extra = {"showWhen": natural_water_show} if 88 <= col <= 93 else {}
+        extra = visibility or {}
         field(section_id, subsection, name, label, field_type, catalog, [col], help_text=raw_instruction, **extra)
 
-    for col in range(SOURCE_COLUMN_START, SOURCE_COLUMN_END + 1):
-        fallback_field(col)
+    def detail_visibility_for_col(col: int) -> dict | None:
+        if 88 <= col <= 93:
+            return show_after_eligibility(natural_water_show)
+        if 95 <= col <= 115:
+            return show_after_eligibility(cooking_wood_show)
+        if 117 <= col <= 133:
+            return show_after_eligibility(product_work_show)
+        if 135 <= col <= 146:
+            return show_after_eligibility(food_natural_show)
+        if 148 <= col <= 159:
+            return show_after_eligibility(outside_resources_show)
+        if 161 <= col <= 172:
+            return show_after_eligibility(food_natural_show)
+        if 174 <= col <= 184:
+            return show_after_eligibility(product_work_show)
+        if 186 <= col <= 197:
+            return show_after_eligibility(product_work_show)
+        return None
+
+    # Version 2026-04: no se agrega fallback masivo de columnas Excel.
+    # La revision metodologica pidio concentrar el instrumento en origen,
+    # disponibilidad y uso de recursos, separando datos generales y evitando
+    # preguntas productivas/generales que no aportan a ese objetivo.
 
     # Number fields within numbered sections/subsections.
     for section_index, section in enumerate(sections.values(), start=1):
@@ -497,12 +564,16 @@ def build():
     instrument = {
         "version": APP_INSTRUMENT_VERSION,
         "source": f"{workbook.name} / hoja Encuesta general / columnas {SOURCE_COLUMN_START}-{SOURCE_COLUMN_END}",
-        "updatedAt": "2026-06-17",
+        "updatedAt": "2026-07-07",
         "notes": [
-            "Instrumento generado desde el Excel operativo completo.",
+            "Instrumento focalizado desde el Excel operativo completo.",
+            "Versión concentrada en disponibilidad, origen y uso de alimentos, medicina natural, agua, madera y productos del entorno.",
+            "Los datos generales quedan separados del bloque de recursos del entorno.",
+            "Si la persona no vive en la vivienda desde hace 12 meses o más, no corresponde continuar la encuesta.",
             "Todas las opciones se presentan como botones; no se usan listas desplegables.",
             "Las preguntas de prioridad usan el orden de marcación para guardar 1°, 2°, 3°...",
-            "Campos solicitados para eliminar no se incluyen como preguntas visibles.",
+            "Las preguntas de seguimiento se muestran solo cuando la respuesta anterior lo justifica.",
+            "No se menciona a actores externos específicos dentro de las preguntas u opciones del instrumento.",
         ],
         "catalogs": catalogs,
         "sections": list(sections.values()),
@@ -549,13 +620,13 @@ def build():
         f"- Fuente: `{workbook.name}`",
         "- Hoja: `Encuesta general`",
         f"- Columnas operativas revisadas: `{SOURCE_COLUMN_START}-{SOURCE_COLUMN_END}`",
-        f"- Columnas cubiertas por el formulario: `{len(covered)}`",
-        f"- Columnas sin pregunta visible: `{len(missing)}`",
+        f"- Columnas incluidas por el formulario focalizado: `{len(covered)}`",
+        f"- Columnas no incluidas por decisión metodológica o por quedar fuera del alcance focalizado: `{len(missing)}`",
         "- Columnas técnicas excluidas del relevamiento: `2 ObjectID`, `3 CreationDate`.",
         "- Las coordenadas `x` e `y` del Excel se registran como `longitud` y `latitud`, editables con el PIN del mapa.",
         "- No se usan listas desplegables: las categorías se muestran como botones radio, opción múltiple o prioridad por orden de marcación.",
         "",
-        "## Columnas sin cobertura",
+        "## Columnas no incluidas en la versión focalizada",
         "",
     ]
     if missing:

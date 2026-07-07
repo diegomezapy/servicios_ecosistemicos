@@ -17,7 +17,7 @@ La app esta basada en:
 - Backend: Google Apps Script standalone en `gas/`.
 - Base operativa: Google Sheets.
 - Modo campo: PWA, service worker y cola offline en `localStorage`.
-- Instrumento: `instrument-schema.js`, version `2026-03`, generado desde el Excel completo. App version actual: `0.3.12`.
+- Instrumento: `instrument-schema.js`, version `2026-04`, focalizado desde el Excel completo. App version local actual: `0.4.0`.
 
 ## Modulos
 
@@ -46,7 +46,16 @@ El dashboard normaliza codigos 2025 desde `ENCUESTA_GENERAL_2025_RAW` para compa
 
 Desde `0.3.1`, el visor de `Registros` permite cargar los microdatos 2025 completos bajo sesion: muestra columnas clave y abre el detalle de todas las respuestas no vacias por ficha, sin publicar la base como asset estatico en GitHub Pages.
 
-## Instrumento 2026-03
+## Instrumento 2026-04 focalizado
+
+- Objetivo: concentrar la encuesta en origen, disponibilidad y uso de alimentos, medicina natural, agua, madera y productos del entorno.
+- Estructura: bloque inicial de elegibilidad y datos generales, bloque separado de datos generales del hogar, y bloques condicionados para recursos del entorno.
+- Criterio de elegibilidad: si la persona que responde no vive en la vivienda desde hace 12 meses o mas, no corresponde continuar la encuesta.
+- Condicionamiento: las preguntas de seguimiento se muestran solo si la respuesta anterior lo justifica, por ejemplo leña/carbon, medicina natural recolectada, alimentos del entorno, materiales naturales de vivienda o recursos en otra comunidad/estancia.
+- Se elimina del instrumento focalizado la seccion de comunicacion/celular y las preguntas productivas generales que no aportan al objetivo de disponibilidad de recursos.
+- Las opciones visibles no mencionan actores externos especificos para no sesgar la respuesta.
+
+## Instrumento 2026-03 anterior
 
 - Fuente directa: `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`.
 - Cobertura auditada: 430 columnas operativas cubiertas, 392 campos visibles o agrupados, 14 secciones numeradas y 0 columnas operativas sin cobertura. Ver `docs/cobertura_instrumento_excel_2026-06-17.md`.

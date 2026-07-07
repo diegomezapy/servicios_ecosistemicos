@@ -82,7 +82,9 @@ Get-ChildItem $tmp -Filter *.js | ForEach-Object { node --check $_.FullName }
 
 `RESPUESTAS_LARGAS` guarda una fila por respuesta no vacia para analisis, filtros o dashboards posteriores.
 
-Desde la version `0.3.0` / instrumento `2026-03`, el formulario se genera desde el Excel completo `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, hoja `Encuesta general`. La cobertura auditada es de 430 columnas operativas (`4-433`), 392 campos visibles o agrupados y 0 columnas operativas sin cobertura.
+Desde la version local `0.4.0` / instrumento `2026-04`, el formulario se regenera desde el Excel completo `Base de datos - Actualizacion de servicios ecosistemicos_ATP_PARACEL (1).xlsx`, pero queda focalizado por decision metodologica. La version `2026-04` separa datos generales y bloque de recursos, elimina comunicacion/celular y preguntas productivas generales, exige residencia de 12 meses o mas para continuar, y condiciona los seguimientos de alimentos, medicina natural, leña/carbon, agua natural, materiales naturales y recursos en otras comunidades o estancias.
+
+La cobertura de `docs/cobertura_instrumento_excel_2026-06-17.md` ahora debe leerse como trazabilidad de columnas incluidas y columnas excluidas por alcance, no como meta de cubrir todo el Excel.
 
 El formulario visible no pide distrito, lider/lideresa, consentimiento, precision GPS manual ni referencia textual de ubicacion. Esos encabezados pueden permanecer en `REGISTROS` por compatibilidad historica, pero no son obligatorios.
 

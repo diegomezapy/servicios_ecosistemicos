@@ -1,404 +1,426 @@
 # Cobertura del instrumento desde Excel
 
-- Fuente: `Base de datos - Actualización de servicios ecosistemicos_ATP_PARACEL (1).xlsx`
+- Fuente: `Base de datos - Actualización de servicios ecosistemicos_ATP_PARACEL (1).xlsx`
 - Hoja: `Encuesta general`
 - Columnas operativas revisadas: `4-433`
-- Columnas cubiertas por el formulario: `430`
-- Columnas sin pregunta visible: `0`
+- Columnas incluidas por el formulario focalizado: `59`
+- Columnas no incluidas por decisión metodológica o por quedar fuera del alcance focalizado: `371`
 - Columnas técnicas excluidas del relevamiento: `2 ObjectID`, `3 CreationDate`.
 - Las coordenadas `x` e `y` del Excel se registran como `longitud` y `latitud`, editables con el PIN del mapa.
 - No se usan listas desplegables: las categorías se muestran como botones radio, opción múltiple o prioridad por orden de marcación.
 
-## Columnas sin cobertura
+## Columnas no incluidas en la versión focalizada
 
-- Ninguna columna operativa quedó sin cobertura.
+- Columna 36: Miembro del hogar con celular
+- Columna 37: Buena señal
+- Columna 38: Compañía telefónica
+- Columna 39: Radio
+- Columna 40: Television
+- Columna 41: Celular
+- Columna 42: Heladera
+- Columna 43: Lavarropas
+- Columna 44: Otros - Electrodomésticos
+- Columna 60: Fuente principal de agua del hogar
+- Columna 61: Otro - Fuente principal de agua del hogar
+- Columna 62: Disponibilidad de agua las 24 horas
+- Columna 63: Sistema de abastecimiento de agua del hogar
+- Columna 64: Otro - Sistema de abastecimiento de agua del hogar
+- Columna 65: Fuente principal de agua para beber
+- Columna 66: Otro - Fuente principal de agua para beber
+- Columna 67: Tipo de acceso al agua para beber
+- Columna 68: Otro - Tipo de acceso al agua para beber
+- Columna 69: Agua obtenida de
+- Columna 70: Otros - Agua obtenida de
+- Columna 71: Extracción de agua de tajamar/naciente/arroyo con transporte en bidones
+- Columna 72: Agua de lluvia en aljibes o estructuras edificadas para su almacenamiento
+- Columna 73: Otro - Transporte y almacenamiento de agua
+- Columna 74: Medio de transporte del agua
+- Columna 83: Frecuencia semanal de acceso al recurso
+- Columna 86: Factores que influyen en el acceso al recurso
+- Columna 87: Otro - Factores que influyen en el acceso al recurso
+- Columna 88: Acciones en caso de necesidad de agua
+- Columna 89: Riesgos identificados durante el acceso al agua
+- Columna 90: Descripción de riesgos (sí respondió "Sí")
+- Columna 91: Fuente principal del recurso utilizado
+- Columna 92: Propiedades vecinas (especificar):
+- Columna 93: Motivo del acceso a lugares fuera de su comunidad
+- Columna 94: Uso de madera de origen natural
+- Columna 95: Lugar de obtención de la madera de origen natural
+- Columna 96: Otro - Lugar de obtención de la madera de origen natural
+- Columna 97: Uso que le da a la madera de origen natural
+- Columna 98: Otro - Uso que le da a la madera de origen natural
+- Columna 99: Frecuencia con la que recolecta o compra madera
+- Columna 100: Tiempo que dedica a la recolección o compra de madera
+- Columna 101: Hacha
+- Columna 102: Motosierra
+- Columna 103: Machete
+- Columna 104: Otro - Métodos que utiliza para obtener la madera
+- Columna 105: Cantidad de madera que utiliza
+- Columna 106: Meses del año en que accede a esta fuente
+- Columna 107: Días a la semana que accede al recurso
+- Columna 108: Considera suficiente la cantidad disponible del recurso
+- Columna 109: Cambios percibidos en el acceso o disponibilidad del recurso
+- Columna 110: Alternativas disponibles sí necesita más del recurso
+- Columna 111: Riesgos percibidos durante el acceso a la madera
+- Columna 112: Riesgos identificados en el acceso a la madera (sí respondió 'Sí')
+- Columna 113: Origen principal del recurso que utiliza
+- Columna 114: Propiedades vecinas (especificar):
+- Columna 115: Motivo por el que accede a lugares fuera de su comunidad
+- Columna 116: Recolecta frutos, semillas o plantas del entorno natural
+- Columna 117: Recursos que recolecta sí respondió 'Sí'
+- Columna 118: Lugar de obtención de los recursos recolectados
+- Columna 119: Otro - Lugar de obtención de los recursos recolectados
+- Columna 120: Frecuencia con la que recolecta recursos del entorno natural
+- Columna 121: Uso principal de los recursos recolectados
+- Columna 122: Otro - Uso principal de los recursos recolectados
+- Columna 123: Cantidad de recursos del entorno natural que utiliza
+- Columna 124: Meses del año en que accede a esta fuente de recursos naturales
+- Columna 125: Días a la semana que accede al recurso
+- Columna 126: Considera suficiente la cantidad disponible del recurso recolectado
+- Columna 127: Cambios percibidos en disponibilidad o acceso a los recursos recolectados
+- Columna 128: Qué hace en caso de menor disponibilidad del recurso recolectado
+- Columna 129: Riesgos percibidos durante la recolección del recurso
+- Columna 130: Riesgos percibidos en la recolección (sí respondió 'Sí')
+- Columna 131: Origen principal del recurso que utiliza
+- Columna 132: Propiedades vecinas (especificar):
+- Columna 133: Motivo por el que accede a lugares fuera de su comunidad para recolectar recursos
+- Columna 134: Pesca
+- Columna 135: Consume pesca
+- Columna 136: Cantidad de pesca (kg/l)
+- Columna 137: Cambios percibidos en disponibilidad o acceso a pesca
+- Columna 138: Vende pesca
+- Columna 139: Frecuencia de pesca
+- Columna 140: Distancia a la redonda de pesca
+- Columna 141: Tiempo dedicado a pesca
+- Columna 142: Lugar de recorrido de pesca
+- Columna 143: Nombre de la estancia - pesca
+- Columna 144: Zona de actividad - pesca
+- Columna 145: Cantidad de días que le lleva realizar la actividad de pesca
+- Columna 146: Observaciones de pesca
+- Columna 147: Caza
+- Columna 148: Consume caza
+- Columna 149: Cantidad de caza (kg/l)
+- Columna 150: Cambios percibidos en disponibilidad o acceso a caza
+- Columna 151: Vende caza
+- Columna 152: Distancia a la redonda de caza
+- Columna 153: Frecuencia de caza
+- Columna 154: Tiempo dedicado a caza
+- Columna 155: Lugar de recorrido de caza
+- Columna 156: Nombre de la estancia - caza
+- Columna 157: Zona de actividad - caza
+- Columna 158: Cantidad de días que le lleva realizar la actividad de Caza
+- Columna 159: Observaciones de Caza
+- Columna 160: Recolección de alimentos
+- Columna 161: Consume recolección de alimentos
+- Columna 162: Cantidad de recolección de alimentos (kg/l)
+- Columna 163: Cambios percibidos en disponibilidad o acceso a alimentos
+- Columna 164: Vende recolección de alimentos
+- Columna 165: Frecuencia de recolección de alimentos
+- Columna 166: Distancia a la redonda de recolección de alimentos
+- Columna 167: Tiempo dedicado a Recolección de alimentos
+- Columna 168: Lugar de recorrido de recolección de alimentos
+- Columna 169: Nombre de la estancia - recolección de alimentos
+- Columna 170: Zona de actividad - recolección de alimentos
+- Columna 171: Cantidad de días que le lleva realizar la actividad de Recolección de alimentos
+- Columna 172: Observaciones de Recolección de alimentos
+- Columna 173: Artesanía
+- Columna 174: Consume artesanía
+- Columna 175: Cantidad de artesanía (kg/l)
+- Columna 176: Vende artesanía
+- Columna 177: Frecuencia de artesanía
+- Columna 178: Distancia a la redonda de artesanía
+- Columna 179: Tiempo dedicado a artesanía
+- Columna 180: Lugar de recorrido de artesanía
+- Columna 181: Nombre de la estancia - artesanía
+- Columna 182: Zona de actividad - artesanía
+- Columna 183: Cantidad de días que le lleva realizar la actividad de Artesanía
+- Columna 184: Observaciones de Artesanía
+- Columna 185: Recolección de miel
+- Columna 186: Consume recolección de miel
+- Columna 187: Cantidad de recolección de miel (kg/l)
+- Columna 188: Cambios percibidos en disponibilidad o acceso a miel
+- Columna 189: Vende recolección de miel
+- Columna 190: Frecuencia de recolección de miel
+- Columna 191: Distancia a la redonda de recolección de miel
+- Columna 192: Tiempo dedicado a recolección de miel
+- Columna 193: Lugar de recorrido de recolección de miel
+- Columna 194: Nombre de la estancia - recolección de miel
+- Columna 195: Zona de actividad - recolección de miel
+- Columna 196: ¿Cuántos Días le lleva realizar esa actividad? "Recolección de miel"
+- Columna 197: Observaciones de Recolección de miel
+- Columna 198: Ha recibido alguna vez entrenamiento básico u orientación de género
+- Columna 199: Participan las mujeres en el Aty Guasu
+- Columna 200: Castigan a los niños y niñas
+- Columna 201: Forma en que castigan a niños y niñas (especificar por género)
+- Columna 202: Participación de las mujeres en la toma de decisiones dentro del hogar
+- Columna 203: Persona responsable de lavar la ropa en el hogar
+- Columna 204: Persona responsable de cocinar en el hogar
+- Columna 205: Persona responsable de limpiar la casa
+- Columna 206: Recibe visitas de personas de otras comunidades
+- Columna 207: Comunidad de origen del visitante
+- Columna 208: Frecuencia de visita
+- Columna 209: Parentesco
+- Columna 210: 8. Si respondió "Sí"¿Qué especies recolecta?
+- Columna 211: caza_especies
+- Columna 212: Guavira_uso
+- Columna 213: recoleccion_especies
+- Columna 214: Otro - recoleccion_especies
+- Columna 215: alimentos_especies_obs
+- Columna 216: Artesanía - especies
+- Columna 217: miel_especies
+- Columna 218: Cultivos agrícolas
+- Columna 219: Pasturas naturales y artificiales
+- Columna 220: Montes naturales
+- Columna 221: Barbecho y descanso
+- Columna 222: Horticultura
+- Columna 223: Otros usos
+- Columna 224: No conoce o no realiza uso
+- Columna 225: Superficie total
+- Columna 226: Fuente de ingreso: Forestal
+- Columna 227: Fuente de ingreso: Producción ganadera
+- Columna 228: Fuente de ingreso: Productos elaborados
+- Columna 229: Fuente de ingreso: Extra predial
+- Columna 230: Fuente de ingreso: Artesanías
+- Columna 231: Fuente de ingreso: Remesas
+- Columna 232: Fuente de ingreso: Alquiler
+- Columna 233: Otros (especificar)
+- Columna 234: No conoce o No posee ingresos
+- Columna 235: Tiene cultivos agrícolas temporales, permanentes y/o forestales
+- Columna 236: Mandioca
+- Columna 237: Batata
+- Columna 238: Poroto
+- Columna 239: Maiz
+- Columna 240: Sandia
+- Columna 241: Mamon
+- Columna 242: Banana
+- Columna 243: Involucrados en las labores de cultivo
+- Columna 244: Tipo de siembra
+- Columna 245: Superficie sembrada
+- Columna 246: Producción obtenida
+- Columna 247: Destino de la producción
+- Columna 248: Gastos de producción (Gs.)
+- Columna 249: Lugar de venta:
+- Columna 250: Otro - Lugar de venta:
+- Columna 251: Volumen de venta en Feria Local
+- Columna 252: Precio de venta (Gs.) Feria Local
+- Columna 253: Ingreso obtenido (Gs.) Feria Local
+- Columna 254: Volumen de venta en Acopiador
+- Columna 255: Precio de venta (Gs.) Acopiador
+- Columna 256: Ingreso obtenido (Gs.) Acopiador
+- Columna 257: Volumen de venta en Abasto
+- Columna 258: Precio de venta (Gs.) Abasto
+- Columna 259: Ingreso obtenido (Gs.) Abasto
+- Columna 260: Volumen de venta en Almacen
+- Columna 261: Precio de venta (Gs.) Almacén
+- Columna 262: Ingreso obtenido (Gs.) Almacén
+- Columna 263: Volumen de Venta en Feria artesanal
+- Columna 264: Precio de venta (Gs.) Feria artesanal
+- Columna 265: Ingreso obtenido (Gs.) Feria artesanal
+- Columna 266: Volumen de venta en Mercosur
+- Columna 267: Precio de venta (Gs.) Mercosur
+- Columna 268: Ingreso obtenido (Gs.) Mercosur
+- Columna 269: ¿Recibió asistencia técnica?
+- Columna 270: Deag
+- Columna 271: INDERT
+- Columna 272: Gobernación
+- Columna 273: Municipalidad
+- Columna 274: Cooperativa
+- Columna 275: MDS- Tekopora
+- Columna 276: Otros - Entidades de las que recibió asistencia técnica
+- Columna 277: Miembros que reciben asistencia de: 1. Deag
+- Columna 278: ¿Cuántos años?
+- Columna 279: Miembros que reciben asistencia de: 2. INDERT
+- Columna 280: ¿Cuántos años?
+- Columna 281: Miembros que reciben asistencia de: 3. Gobernación
+- Columna 282: ¿Cuántos años?
+- Columna 283: Miembros que reciben asistencia de: 4. Municipalidad
+- Columna 284: ¿Cuántos años?
+- Columna 285: Miembros que reciben asistencia de: 5. Cooperativa
+- Columna 286: ¿Cuántos años?
+- Columna 287: Miembros que reciben asistencia de: 6. MDS- Tekopora
+- Columna 288: ¿Cuántos años?
+- Columna 289: Miembros que reciben asistencia de: Otro
+- Columna 290: ¿Cuántos años?
+- Columna 291: Producción ganadera
+- Columna 292: Bovinos
+- Columna 293: Porcinos
+- Columna 294: Aves
+- Columna 295: Ovinos
+- Columna 296: Caprinos
+- Columna 297: Equinos
+- Columna 298: Animal de mayor prioridad en la producción
+- Columna 299: Bovinos - Miembros que participan en la producción
+- Columna 300: Bovinos - Destino de producción
+- Columna 301: Bovinos- Cuánto vendió
+- Columna 302: Bovinos - Precio de cada uno (Gs.)
+- Columna 303: Bovinos - Ingreso total (Gs.)
+- Columna 304: Bovinos - Gastos de producción (Gs.)
+- Columna 305: Porcinos - Miembros que participan en la producción
+- Columna 306: Porcinos - Destino de producción
+- Columna 307: Porcinos - Cuánto vendió
+- Columna 308: Porcinos - Precio de cada uno (Gs.)
+- Columna 309: Porcinos - Ingreso total (Gs.)
+- Columna 310: Porcinos - Gastos de producción (Gs.)
+- Columna 311: Aves - Miembros que participan en la producción
+- Columna 312: Aves - Destino de producción
+- Columna 313: Aves - Cuánto vendió
+- Columna 314: Aves - Precio de cada uno (Gs.)
+- Columna 315: Aves - Ingreso total (Gs.)
+- Columna 316: Aves - Gastos de producción (Gs.)
+- Columna 317: Ovinos - Miembros que participan en la producción
+- Columna 318: Ovinos - Destino de producción
+- Columna 319: Ovinos - Cuánto vendió
+- Columna 320: Ovinos - Precio de cada uno (Gs.)
+- Columna 321: Ovinos - Ingreso total (Gs.)
+- Columna 322: Ovinos - Gastos de producción (Gs.)
+- Columna 323: Caprinos - Miembros que participan en la producción
+- Columna 324: Caprinos - Destino de producción
+- Columna 325: Caprinos - Cuánto vendió
+- Columna 326: Caprinos - Precio de cada uno (Gs.)
+- Columna 327: Caprinos - Ingreso total (Gs.) 5
+- Columna 328: Caprinos - Gastos de producción (Gs.)
+- Columna 329: Equinos - Miembros que participan en la producción
+- Columna 330: Equinos - Destino de producción
+- Columna 331: Equinos - Cuánto vendió
+- Columna 332: Equinos - Precio de cada uno (Gs.)
+- Columna 333: Equinos - Ingreso total (Gs.)
+- Columna 334: Equinos - Gastos de producción (Gs.)
+- Columna 335: Accedió a un crédito con fines agropecuarios
+- Columna 336: Fuentes de crédito
+- Columna 337: Otros - Fuentes de crédito
+- Columna 338: Crédito agrícola
+- Columna 339: BNF
+- Columna 340: Fondo Ganadero
+- Columna 341: Cooperativa
+- Columna 342: Financiera
+- Columna 343: Acopiador
+- Columna 344: Otros - Fuente de Crédito
+- Columna 345: Sembradora
+- Columna 346: Sembradora para siembra directa
+- Columna 347: Pulverizador a mochila
+- Columna 348: Desgranadora
+- Columna 349: Pala
+- Columna 350: Azada
+- Columna 351: Machete
+- Columna 352: Seleccione los Implementos e Infraestructura con los que cuenta
+- Columna 353: Valor de compra - Sembradora
+- Columna 354: Años de uso - Sembradora
+- Columna 355: Valor de compra - Sembradora para siembra directa
+- Columna 356: Años de uso 2. Sembradora para siembra directa
+- Columna 357: Valor de compra 3. Pulverizador a mochila
+- Columna 358: Años de uso 3. Pulverizador a mochila
+- Columna 359: Valor de compra 4. Desgranadora
+- Columna 360: Años de uso 4. Desgranadora
+- Columna 361: Valor de compra 5. Pala
+- Columna 362: Años de uso 5. Pala
+- Columna 363: Valor de compra 6. Azada - Copiar
+- Columna 364: Años de uso - Azada
+- Columna 365: Valor de compra 7. Machete
+- Columna 366: Años de uso 7. Machete
+- Columna 367: Arado
+- Columna 368: Rastra
+- Columna 369: Carpidora
+- Columna 370: Sembradora convencional
+- Columna 371: Sembradora para siembra directa
+- Columna 372: Carreta
+- Columna 373: Carro
+- Columna 374: Rolo cuchillo
+- Columna 375: Pulverizadora
+- Columna 376: Seleccione los Implementos e Infraestructura con los que cuenta
+- Columna 377: Valor de compra - Arado
+- Columna 378: Años de uso - Arado
+- Columna 379: Valor de compra - Rastra
+- Columna 380: Años de uso - Rastra
+- Columna 381: Valor de compra - Carpidora
+- Columna 382: Años de uso - Carpidora
+- Columna 383: Valor de compra - Sembradora convencional
+- Columna 384: Años de uso - Sembradora convencional
+- Columna 385: Valor de compra - Sembradora para siembra directa
+- Columna 386: Años de uso - Sembradora para siembra directa
+- Columna 387: Valor de compra - Carreta
+- Columna 388: Años de uso - Carreta
+- Columna 389: Valor de compra - Carro
+- Columna 390: Años de uso - Carro
+- Columna 391: Valor de compra - Rolo cuchillo
+- Columna 392: Años de uso - Rolo cuchillo
+- Columna 393: Valor de compra - Pulverizadora
+- Columna 394: Años de uso - Pulverizadora
+- Columna 395: Otros implementos
+- Columna 396: Otros implementos con los que cuenta
+- Columna 397: Cantidad - Motobomba
+- Columna 398: Valor de compra - Motobomba
+- Columna 399: Años de uso - Motobomba
+- Columna 400: Cantidad - Tractor
+- Columna 401: Valor de compra - Tractor
+- Columna 402: Años de uso - Tractor
+- Columna 403: Cantidad - Sistema de riego
+- Columna 404: Valor de compra - Sistema de riego
+- Columna 405: Años de uso - Sistema de riego
+- Columna 406: Cantidad - Silos
+- Columna 407: Valor de compra - Silos
+- Columna 408: Años de uso - Silos
+- Columna 409: Cantidad - Galpones
+- Columna 410: Valor de compra - Galpones
+- Columna 411: Años de uso - Galpones
+- Columna 412: Cantidad - Vehículo de transporte
+- Columna 413: Valor de compra - Vehículo de transporte
+- Columna 414: Años de uso - Vehículo de transporte
+- Columna 415: Cantidad - Fosa
+- Columna 416: Valor de compra - Fosa
+- Columna 417: Años de uso - Fosa
+- Columna 418: Fondos propios
+- Columna 419: Servicios que brinda a los socios
+- Columna 420: Otros - Servicios que brinda a los socios
+- Columna 421: Tipo de organización
+- Columna 422: Miembros que participan en Comité
+- Columna 423: Antigüedad
+- Columna 424: Miembros que participan en Asociación
+- Columna 425: Antigüedad
+- Columna 426: Miembros que participan en Cooperativa
+- Columna 427: Antigüedad
+- Columna 428: Miembros que participan Comisión vecinal
+- Columna 429: Antigüedad
+- Columna 430: Miembros que participan en Otros
+- Columna 431: Antigüedad
 
 ## Mapeo de campos
 
-- `comunidad_indigena` | 1. Identificación de la ficha | 1.1 Datos de ficha | columnas Excel: 4 | Comunidad indígena
-- `nombre_representante` | 1. Identificación de la ficha | 1.1 Datos de ficha | columnas Excel: 5 | Nombre del representante de la familia
-- `reside_desde` | 1. Identificación de la ficha | 1.1 Datos de ficha | columnas Excel: 6 | Reside en el asentamiento de la comunidad desde
-- `comunidades_frecuenta` | 1. Identificación de la ficha | 1.1 Datos de ficha | columnas Excel: 7 | Otra comunidad que frecuenta
-- `latitud` | 1. Identificación de la ficha | 1.2 Mapa de ubicación de la ficha | columnas Excel: 433 | Latitud de la ficha
-- `longitud` | 1. Identificación de la ficha | 1.2 Mapa de ubicación de la ficha | columnas Excel: 432 | Longitud de la ficha
-- `fuente_alimentos` | 2. Alimentación, cocción y medicamentos | 2.1 Fuentes y prioridad de alimentos | columnas Excel: 8, 9, 10, 11, 16, 17, 18, 19 | Fuentes de alimentos en orden de importancia
-- `fuente_alimentos_otro` | 2. Alimentación, cocción y medicamentos | 2.1 Fuentes y prioridad de alimentos | columnas Excel: 12 | Otro - fuente de alimento
-- `lugar_obtencion_alimentos` | 2. Alimentación, cocción y medicamentos | 2.2 Lugar y prioridad de obtención de alimentos | columnas Excel: 13, 14 | Lugar de obtención de alimentos en orden de importancia
-- `lugar_obtencion_alimentos_otro` | 2. Alimentación, cocción y medicamentos | 2.2 Lugar y prioridad de obtención de alimentos | columnas Excel: 15 | Otro - lugar de obtención de alimentos
-- `metodo_coccion` | 2. Alimentación, cocción y medicamentos | 2.3 Método y prioridad de cocción | columnas Excel: 20, 21, 22, 23, 24, 26, 27, 28, 29, 30 | Métodos de cocción de alimentos en orden de uso
-- `metodo_coccion_otro` | 2. Alimentación, cocción y medicamentos | 2.3 Método y prioridad de cocción | columnas Excel: 25, 31 | Otro - método de cocción de alimentos
-- `medio_obtencion_medicina` | 2. Alimentación, cocción y medicamentos | 2.4 Medicamentos y medicina | columnas Excel: 32, 33, 34 | Medios de obtención de medicamentos o medicina
-- `medio_obtencion_medicina_otro` | 2. Alimentación, cocción y medicamentos | 2.4 Medicamentos y medicina | columnas Excel: 35 | Otros - medio de obtención de medicamentos o medicina
-- `miembro_hogar_celular` | 3. Conectividad y bienes del hogar | 3.1 Comunicación | columnas Excel: 36 | Miembro del hogar con celular
-- `buena_senal` | 3. Conectividad y bienes del hogar | 3.1 Comunicación | columnas Excel: 37 | Buena señal
-- `compania_telefonica` | 3. Conectividad y bienes del hogar | 3.1 Comunicación | columnas Excel: 38 | Compañía telefónica
-- `electrodomesticos_hogar` | 3. Conectividad y bienes del hogar | 3.2 Bienes del hogar | columnas Excel: 39, 40, 41, 42, 43 | Electrodomésticos con los que cuenta el hogar
-- `electrodomesticos_otro` | 3. Conectividad y bienes del hogar | 3.2 Bienes del hogar | columnas Excel: 44 | Otros - electrodomésticos
-- `tipo_vivienda` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 45 | Tipo de vivienda
-- `material_pared` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 49 | Material principal de las paredes
-- `material_piso` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 51 | Material principal del piso
-- `material_techo` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 53 | Material principal del techo
-- `disponibilidad_luz_electrica` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 55 | Disponibilidad de luz eléctrica
-- `tipo_desague` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 58 | Tipo de desagüe sanitario
-- `tipo_vivienda_otro` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 46 | Otro - tipo de vivienda
-- `cantidad_piezas_hogar` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 47 | Cantidad de piezas de uso exclusivo del hogar
-- `cantidad_dormitorios` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 48 | Cantidad de piezas usadas como dormitorio
-- `material_pared_otro` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 50 | Otro - material principal de las paredes
-- `material_piso_otro` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 52 | Otro - material principal del piso
-- `material_techo_otro` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 54 | Otro - material principal del techo
-- `disponibilidad_luz_electrica_otro` | 4. Vivienda y saneamiento | 4.1 Características de la vivienda | columnas Excel: 56 | Otro - disponibilidad de luz eléctrica
-- `cuenta_bano` | 4. Vivienda y saneamiento | 4.2 Saneamiento | columnas Excel: 57 | Cuenta con baño
-- `tipo_desague_otro` | 4. Vivienda y saneamiento | 4.2 Saneamiento | columnas Excel: 59 | Otro - tipo de desagüe sanitario
-- `fuente_agua_hogar` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 60 | Fuente principal de agua del hogar
-- `sistema_abastecimiento_agua_hogar` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 63 | Sistema de abastecimiento de agua del hogar
-- `fuente_agua_beber` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 65 | Fuente principal de agua para beber
-- `tipo_acceso_agua` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 67 | El agua que beben llega a través de
-- `agua_obtenida_de` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 69 | Agua obtenida de
-- `fuente_agua_hogar_otro` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 61 | Otro - fuente principal de agua del hogar
-- `agua_24_horas` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 62 | Disponibilidad de agua las 24 horas
-- `sistema_abastecimiento_agua_hogar_otro` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 64 | Otro - sistema de abastecimiento de agua del hogar
-- `fuente_agua_beber_otro` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 66 | Otro - fuente principal de agua para beber
-- `tipo_acceso_agua_otro` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 68 | Otro - el agua que beben llega a través de
-- `agua_obtenida_de_otro` | 5. Agua del hogar y fuentes naturales | 5.1 Agua del hogar y para beber | columnas Excel: 70 | Otros - agua obtenida de
-- `transporte_almacenamiento_agua` | 5. Agua del hogar y fuentes naturales | 5.2 Transporte y almacenamiento | columnas Excel: 71, 72 | Métodos de transporte y almacenamiento de agua
-- `transporte_almacenamiento_agua_otro` | 5. Agua del hogar y fuentes naturales | 5.2 Transporte y almacenamiento | columnas Excel: 73 | Otro - transporte y almacenamiento de agua
-- `medio_transporte_agua` | 5. Agua del hogar y fuentes naturales | 5.2 Transporte y almacenamiento | columnas Excel: 74 | Medio de transporte del agua
-- `usa_agua_natural` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 75 | Uso de agua de fuentes naturales
-- `fuente_agua_natural` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 76 | Tipo de fuente natural de agua utilizada
-- `fuente_agua_natural_otro` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 77 | Otro - fuente natural de agua
-- `uso_agua_natural` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 78 | Para qué utiliza el agua de la fuente natural
-- `frecuencia_agua` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 79 | Frecuencia de acceso al agua natural
-- `tiempo_agua_natural` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 80 | Tiempo diario dedicado a obtener agua natural
-- `cantidad_agua_natural_litros` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 81 | Cantidad diaria de agua natural utilizada (litros)
-- `meses_acceso_agua_natural` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 82 | Meses de acceso a la fuente de agua natural
-- `frecuencia_semanal_agua_natural` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 83 | Frecuencia semanal de acceso al recurso agua
-- `agua_natural_suficiente` | 5. Agua del hogar y fuentes naturales | 5.3 Fuentes naturales de agua | columnas Excel: 84 | La cantidad disponible es suficiente
-- `cambios_agua` | 5. Agua del hogar y fuentes naturales | 5.4 Cambios, riesgos y acceso externo | columnas Excel: 85 | Cambios percibidos en acceso/disponibilidad de agua
-- `atribucion_cambio_agua` | 5. Agua del hogar y fuentes naturales | 5.4 Cambios, riesgos y acceso externo | columnas Excel: 86 | A qué atribuye el cambio en la disponibilidad de agua
-- `atribucion_cambio_agua_otro` | 5. Agua del hogar y fuentes naturales | 5.4 Cambios, riesgos y acceso externo | columnas Excel: 87 | Otro - atribución del cambio en la disponibilidad de agua
-- `usa_madera` | 6. Madera de origen natural | 6.1 Uso y obtención | columnas Excel: 94 | Uso de madera de origen natural
-- `metodo_madera` | 6. Madera de origen natural | 6.1 Uso y obtención | columnas Excel: 101, 102, 103 | Métodos que utiliza para obtener madera
-- `metodo_madera_otro` | 6. Madera de origen natural | 6.1 Uso y obtención | columnas Excel: 104 | Otro - métodos que utiliza para obtener la madera
-- `recolecta_recursos_entorno` | 7. Recursos naturales no maderables | 7.1 Recolección del entorno | columnas Excel: 116 | Recolecta frutos, semillas o plantas del entorno natural
-- `tiene_cultivos_agricolas` | 11. Producción agrícola y asistencia técnica | 11.1 Cultivos agrícolas | columnas Excel: 235 | Tiene cultivos agrícolas temporales, permanentes y/o forestales
-- `cultivos_agricolas` | 11. Producción agrícola y asistencia técnica | 11.1 Cultivos agrícolas | columnas Excel: 236, 237, 238, 239, 240, 241, 242 | Cultivos agrícolas
-- `recibio_asistencia_tecnica` | 11. Producción agrícola y asistencia técnica | 11.2 Asistencia técnica | columnas Excel: 269 | Recibió asistencia técnica
-- `entidades_asistencia_tecnica` | 11. Producción agrícola y asistencia técnica | 11.2 Asistencia técnica | columnas Excel: 270, 271, 272, 273, 274, 275 | Entidades de las que recibió asistencia técnica
-- `entidades_asistencia_tecnica_otro` | 11. Producción agrícola y asistencia técnica | 11.2 Asistencia técnica | columnas Excel: 276 | Otros - entidades de las que recibió asistencia técnica
-- `produccion_ganadera` | 12. Producción ganadera | 12.1 Producción ganadera | columnas Excel: 291 | Producción ganadera
-- `tipos_ganado` | 12. Producción ganadera | 12.1 Producción ganadera | columnas Excel: 292, 293, 294, 295, 296, 297 | Tipos de ganado con los que cuenta
-- `accedio_credito_agropecuario` | 13. Crédito e implementos productivos | 13.1 Crédito agropecuario | columnas Excel: 335 | Accedió a un crédito con fines agropecuarios
-- `implementos_manual_seleccion` | 13. Crédito e implementos productivos | 13.2 Implementos manuales | columnas Excel: 352 | Implementos e infraestructura manual con los que cuenta
-- `implementos_traccion_animal_seleccion` | 13. Crédito e implementos productivos | 13.3 Implementos de tracción animal | columnas Excel: 376 | Implementos e infraestructura de tracción animal con los que cuenta
-- `realiza_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Pesca | columnas Excel: 134 | Pesca
-- `realiza_caza` | 8. Pesca, caza, artesanía y miel | 8.2 Caza | columnas Excel: 147 | Caza
-- `realiza_recoleccion_alimentos` | 8. Pesca, caza, artesanía y miel | 8.3 Recolección de alimentos | columnas Excel: 160 | Recolección de alimentos
-- `realiza_artesania` | 8. Pesca, caza, artesanía y miel | 8.4 Artesanía | columnas Excel: 173 | Artesanía
-- `recolecta_miel` | 8. Pesca, caza, artesanía y miel | 8.5 Recolección de miel | columnas Excel: 185 | Recolección de miel
-- `excel_88_acciones_en_caso_de_necesidad_de_agua` | 5. Agua del hogar y fuentes naturales | 5.1 Agua | columnas Excel: 88 | Acciones en caso de necesidad de agua
-- `excel_89_riesgos_identificados_durante_el_acceso_al_ag` | 5. Agua del hogar y fuentes naturales | 5.1 Agua | columnas Excel: 89 | Riesgos identificados durante el acceso al agua
-- `excel_90_descripcion_de_riesgos_si_respondio_si` | 5. Agua del hogar y fuentes naturales | 5.1 Agua | columnas Excel: 90 | Descripción de riesgos (sí respondió "Sí")
-- `excel_91_fuente_principal_del_recurso_utilizado` | 5. Agua del hogar y fuentes naturales | 5.1 Agua | columnas Excel: 91 | Fuente principal del recurso utilizado
-- `excel_92_propiedades_vecinas_especificar` | 5. Agua del hogar y fuentes naturales | 5.1 Agua | columnas Excel: 92 | Propiedades vecinas (especificar):
-- `excel_93_motivo_del_acceso_a_lugares_fuera_de_su_comun` | 5. Agua del hogar y fuentes naturales | 5.1 Agua | columnas Excel: 93 | Motivo del acceso a lugares fuera de su comunidad
-- `excel_95_lugar_de_obtencion_de_la_madera_de_origen_nat` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 95 | Lugar de obtención de la madera de origen natural
-- `excel_96_otro_lugar_de_obtencion_de_la_madera_de_orige` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 96 | Otro - Lugar de obtención de la madera de origen natural
-- `excel_97_uso_que_le_da_a_la_madera_de_origen_natural` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 97 | Uso que le da a la madera de origen natural
-- `excel_98_otro_uso_que_le_da_a_la_madera_de_origen_natu` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 98 | Otro - Uso que le da a la madera de origen natural
-- `excel_99_frecuencia_con_la_que_recolecta_o_compra_made` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 99 | Frecuencia con la que recolecta o compra madera
-- `excel_100_tiempo_que_dedica_a_la_recoleccion_o_compra_` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 100 | Tiempo que dedica a la recolección o compra de madera
-- `excel_105_cantidad_de_madera_que_utiliza` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 105 | Cantidad de madera que utiliza
-- `excel_106_meses_del_ano_en_que_accede_a_esta_fuente` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 106 | Meses del año en que accede a esta fuente
-- `excel_107_dias_a_la_semana_que_accede_al_recurso` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 107 | Días a la semana que accede al recurso
-- `excel_108_considera_suficiente_la_cantidad_disponible_` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 108 | Considera suficiente la cantidad disponible del recurso
-- `excel_109_cambios_percibidos_en_el_acceso_o_disponibil` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 109 | Cambios percibidos en el acceso o disponibilidad del recurso
-- `excel_110_alternativas_disponibles_si_necesita_mas_del` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 110 | Alternativas disponibles sí necesita más del recurso
-- `excel_111_riesgos_percibidos_durante_el_acceso_a_la_ma` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 111 | Riesgos percibidos durante el acceso a la madera
-- `excel_112_riesgos_identificados_en_el_acceso_a_la_made` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 112 | Riesgos identificados en el acceso a la madera (sí respondió 'Sí')
-- `excel_113_origen_principal_del_recurso_que_utiliza` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 113 | Origen principal del recurso que utiliza
-- `excel_114_propiedades_vecinas_especificar` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 114 | Propiedades vecinas (especificar):
-- `excel_115_motivo_por_el_que_accede_a_lugares_fuera_de_` | 6. Madera de origen natural | 6.1 Madera | columnas Excel: 115 | Motivo por el que accede a lugares fuera de su comunidad
-- `excel_117_recursos_que_recolecta_si_respondio_si` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 117 | Recursos que recolecta sí respondió 'Sí'
-- `excel_118_lugar_de_obtencion_de_los_recursos_recolecta` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 118 | Lugar de obtención de los recursos recolectados
-- `excel_119_otro_lugar_de_obtencion_de_los_recursos_reco` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 119 | Otro - Lugar de obtención de los recursos recolectados
-- `excel_120_frecuencia_con_la_que_recolecta_recursos_del` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 120 | Frecuencia con la que recolecta recursos del entorno natural
-- `excel_121_uso_principal_de_los_recursos_recolectados` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 121 | Uso principal de los recursos recolectados
-- `excel_122_otro_uso_principal_de_los_recursos_recolecta` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 122 | Otro - Uso principal de los recursos recolectados
-- `excel_123_cantidad_de_recursos_del_entorno_natural_que` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 123 | Cantidad de recursos del entorno natural que utiliza
-- `excel_124_meses_del_ano_en_que_accede_a_esta_fuente_de` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 124 | Meses del año en que accede a esta fuente de recursos naturales
-- `excel_125_dias_a_la_semana_que_accede_al_recurso` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 125 | Días a la semana que accede al recurso
-- `excel_126_considera_suficiente_la_cantidad_disponible_` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 126 | Considera suficiente la cantidad disponible del recurso recolectado
-- `excel_127_cambios_percibidos_en_disponibilidad_o_acces` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 127 | Cambios percibidos en disponibilidad o acceso a los recursos recolectados
-- `excel_128_que_hace_en_caso_de_menor_disponibilidad_del` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 128 | Qué hace en caso de menor disponibilidad del recurso recolectado
-- `excel_129_riesgos_percibidos_durante_la_recoleccion_de` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 129 | Riesgos percibidos durante la recolección del recurso
-- `excel_130_riesgos_percibidos_en_la_recoleccion_si_resp` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 130 | Riesgos percibidos en la recolección (sí respondió 'Sí')
-- `excel_131_origen_principal_del_recurso_que_utiliza` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 131 | Origen principal del recurso que utiliza
-- `excel_132_propiedades_vecinas_especificar` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 132 | Propiedades vecinas (especificar):
-- `excel_133_motivo_por_el_que_accede_a_lugares_fuera_de_` | 7. Recursos naturales no maderables | 7.1 Recursos no maderables | columnas Excel: 133 | Motivo por el que accede a lugares fuera de su comunidad para recolectar recursos
-- `excel_135_consume_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 135 | Consume pesca
-- `excel_136_cantidad_de_pesca_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 136 | Cantidad de pesca (kg/l)
-- `excel_137_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 137 | Cambios percibidos en disponibilidad o acceso a pesca
-- `excel_138_vende_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 138 | Vende pesca
-- `excel_139_frecuencia_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 139 | Frecuencia de pesca
-- `excel_140_distancia_a_la_redonda_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 140 | Distancia a la redonda de pesca
-- `excel_141_tiempo_dedicado_a_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 141 | Tiempo dedicado a pesca
-- `excel_142_lugar_de_recorrido_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 142 | Lugar de recorrido de pesca
-- `excel_143_nombre_de_la_estancia_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 143 | Nombre de la estancia - pesca
-- `excel_144_zona_de_actividad_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 144 | Zona de actividad - pesca
-- `excel_145_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 145 | Cantidad de días que le lleva realizar la actividad de pesca
-- `excel_146_observaciones_de_pesca` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 146 | Observaciones de pesca
-- `excel_148_consume_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 148 | Consume caza
-- `excel_149_cantidad_de_caza_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 149 | Cantidad de caza (kg/l)
-- `excel_150_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 150 | Cambios percibidos en disponibilidad o acceso a caza
-- `excel_151_vende_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 151 | Vende caza
-- `excel_152_distancia_a_la_redonda_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 152 | Distancia a la redonda de caza
-- `excel_153_frecuencia_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 153 | Frecuencia de caza
-- `excel_154_tiempo_dedicado_a_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 154 | Tiempo dedicado a caza
-- `excel_155_lugar_de_recorrido_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 155 | Lugar de recorrido de caza
-- `excel_156_nombre_de_la_estancia_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 156 | Nombre de la estancia - caza
-- `excel_157_zona_de_actividad_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 157 | Zona de actividad - caza
-- `excel_158_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 158 | Cantidad de días que le lleva realizar la actividad de Caza
-- `excel_159_observaciones_de_caza` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 159 | Observaciones de Caza
-- `excel_161_consume_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 161 | Consume recolección de alimentos
-- `excel_162_cantidad_de_recoleccion_de_alimentos_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 162 | Cantidad de recolección de alimentos (kg/l)
-- `excel_163_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 163 | Cambios percibidos en disponibilidad o acceso a alimentos
-- `excel_164_vende_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 164 | Vende recolección de alimentos
-- `excel_165_frecuencia_de_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 165 | Frecuencia de recolección de alimentos
-- `excel_166_distancia_a_la_redonda_de_recoleccion_de_ali` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 166 | Distancia a la redonda de recolección de alimentos
-- `excel_167_tiempo_dedicado_a_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 167 | Tiempo dedicado a Recolección de alimentos
-- `excel_168_lugar_de_recorrido_de_recoleccion_de_aliment` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 168 | Lugar de recorrido de recolección de alimentos
-- `excel_169_nombre_de_la_estancia_recoleccion_de_aliment` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 169 | Nombre de la estancia - recolección de alimentos
-- `excel_170_zona_de_actividad_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 170 | Zona de actividad - recolección de alimentos
-- `excel_171_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 171 | Cantidad de días que le lleva realizar la actividad de Recolección de alimentos
-- `excel_172_observaciones_de_recoleccion_de_alimentos` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 172 | Observaciones de Recolección de alimentos
-- `excel_174_consume_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 174 | Consume artesanía
-- `excel_175_cantidad_de_artesania_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 175 | Cantidad de artesanía (kg/l)
-- `excel_176_vende_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 176 | Vende artesanía
-- `excel_177_frecuencia_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 177 | Frecuencia de artesanía
-- `excel_178_distancia_a_la_redonda_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 178 | Distancia a la redonda de artesanía
-- `excel_179_tiempo_dedicado_a_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 179 | Tiempo dedicado a artesanía
-- `excel_180_lugar_de_recorrido_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 180 | Lugar de recorrido de artesanía
-- `excel_181_nombre_de_la_estancia_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 181 | Nombre de la estancia - artesanía
-- `excel_182_zona_de_actividad_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 182 | Zona de actividad - artesanía
-- `excel_183_cantidad_de_dias_que_le_lleva_realizar_la_ac` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 183 | Cantidad de días que le lleva realizar la actividad de Artesanía
-- `excel_184_observaciones_de_artesania` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 184 | Observaciones de Artesanía
-- `excel_186_consume_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 186 | Consume recolección de miel
-- `excel_187_cantidad_de_recoleccion_de_miel_kg_l` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 187 | Cantidad de recolección de miel (kg/l)
-- `excel_188_cambios_percibidos_en_disponibilidad_o_acces` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 188 | Cambios percibidos en disponibilidad o acceso a miel
-- `excel_189_vende_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 189 | Vende recolección de miel
-- `excel_190_frecuencia_de_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 190 | Frecuencia de recolección de miel
-- `excel_191_distancia_a_la_redonda_de_recoleccion_de_mie` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 191 | Distancia a la redonda de recolección de miel
-- `excel_192_tiempo_dedicado_a_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 192 | Tiempo dedicado a recolección de miel
-- `excel_193_lugar_de_recorrido_de_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 193 | Lugar de recorrido de recolección de miel
-- `excel_194_nombre_de_la_estancia_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 194 | Nombre de la estancia - recolección de miel
-- `excel_195_zona_de_actividad_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 195 | Zona de actividad - recolección de miel
-- `excel_196_cuantos_dias_le_lleva_realizar_esa_actividad` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 196 | ¿Cuántos Días le lleva realizar esa actividad? "Recolección de miel"
-- `excel_197_observaciones_de_recoleccion_de_miel` | 8. Pesca, caza, artesanía y miel | 8.1 Actividades de aprovechamiento | columnas Excel: 197 | Observaciones de Recolección de miel
-- `excel_198_ha_recibido_alguna_vez_entrenamiento_basico_` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 198 | Ha recibido alguna vez entrenamiento básico u orientación de género
-- `excel_199_participan_las_mujeres_en_el_aty_guasu` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 199 | Participan las mujeres en el Aty Guasu
-- `excel_200_castigan_a_los_ninos_y_ninas` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 200 | Castigan a los niños y niñas
-- `excel_201_forma_en_que_castigan_a_ninos_y_ninas_especi` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 201 | Forma en que castigan a niños y niñas (especificar por género)
-- `excel_202_participacion_de_las_mujeres_en_la_toma_de_d` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 202 | Participación de las mujeres en la toma de decisiones dentro del hogar
-- `excel_203_persona_responsable_de_lavar_la_ropa_en_el_h` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 203 | Persona responsable de lavar la ropa en el hogar
-- `excel_204_persona_responsable_de_cocinar_en_el_hogar` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 204 | Persona responsable de cocinar en el hogar
-- `excel_205_persona_responsable_de_limpiar_la_casa` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 205 | Persona responsable de limpiar la casa
-- `excel_206_recibe_visitas_de_personas_de_otras_comunida` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 206 | Recibe visitas de personas de otras comunidades
-- `excel_207_comunidad_de_origen_del_visitante` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 207 | Comunidad de origen del visitante
-- `excel_208_frecuencia_de_visita` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 208 | Frecuencia de visita
-- `excel_209_parentesco` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 209 | Parentesco
-- `excel_210_8_si_respondio_si_que_especies_recolecta` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 210 | 8. Si respondió "Sí"¿Qué especies recolecta?
-- `excel_211_caza_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 211 | caza_especies
-- `excel_212_guavira_uso` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 212 | Guavira_uso
-- `excel_213_recoleccion_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 213 | recoleccion_especies
-- `excel_214_otro_recoleccion_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 214 | Otro - recoleccion_especies
-- `excel_215_alimentos_especies_obs` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 215 | alimentos_especies_obs
-- `excel_216_artesania_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 216 | Artesanía - especies
-- `excel_217_miel_especies` | 9. Género, cuidados y visitas | 9.1 Género y visitas | columnas Excel: 217 | miel_especies
-- `excel_218_cultivos_agricolas` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 218 | Cultivos agrícolas
-- `excel_219_pasturas_naturales_y_artificiales` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 219 | Pasturas naturales y artificiales
-- `excel_220_montes_naturales` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 220 | Montes naturales
-- `excel_221_barbecho_y_descanso` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 221 | Barbecho y descanso
-- `excel_222_horticultura` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 222 | Horticultura
-- `excel_223_otros_usos` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 223 | Otros usos
-- `excel_224_no_conoce_o_no_realiza_uso` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 224 | No conoce o no realiza uso
-- `excel_225_superficie_total` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 225 | Superficie total
-- `excel_226_fuente_de_ingreso_forestal` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 226 | Fuente de ingreso: Forestal
-- `excel_227_fuente_de_ingreso_produccion_ganadera` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 227 | Fuente de ingreso: Producción ganadera
-- `excel_228_fuente_de_ingreso_productos_elaborados` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 228 | Fuente de ingreso: Productos elaborados
-- `excel_229_fuente_de_ingreso_extra_predial` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 229 | Fuente de ingreso: Extra predial
-- `excel_230_fuente_de_ingreso_artesanias` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 230 | Fuente de ingreso: Artesanías
-- `excel_231_fuente_de_ingreso_remesas` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 231 | Fuente de ingreso: Remesas
-- `excel_232_fuente_de_ingreso_alquiler` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 232 | Fuente de ingreso: Alquiler
-- `excel_233_otros_especificar` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 233 | Otros (especificar)
-- `excel_234_no_conoce_o_no_posee_ingresos` | 10. Uso de tierra e ingresos | 10.1 Tierra e ingresos | columnas Excel: 234 | No conoce o No posee ingresos
-- `excel_243_involucrados_en_las_labores_de_cultivo` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 243 | Involucrados en las labores de cultivo
-- `excel_244_tipo_de_siembra` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 244 | Tipo de siembra
-- `excel_245_superficie_sembrada` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 245 | Superficie sembrada
-- `excel_246_produccion_obtenida` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 246 | Producción obtenida
-- `excel_247_destino_de_la_produccion` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 247 | Destino de la producción
-- `excel_248_gastos_de_produccion_gs` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 248 | Gastos de producción (Gs.)
-- `excel_249_lugar_de_venta` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 249 | Lugar de venta:
-- `excel_250_otro_lugar_de_venta` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 250 | Otro - Lugar de venta:
-- `excel_251_volumen_de_venta_en_feria_local` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 251 | Volumen de venta en Feria Local
-- `excel_252_precio_de_venta_gs_feria_local` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 252 | Precio de venta (Gs.) Feria Local
-- `excel_253_ingreso_obtenido_gs_feria_local` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 253 | Ingreso obtenido (Gs.) Feria Local
-- `excel_254_volumen_de_venta_en_acopiador` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 254 | Volumen de venta en Acopiador
-- `excel_255_precio_de_venta_gs_acopiador` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 255 | Precio de venta (Gs.) Acopiador
-- `excel_256_ingreso_obtenido_gs_acopiador` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 256 | Ingreso obtenido (Gs.) Acopiador
-- `excel_257_volumen_de_venta_en_abasto` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 257 | Volumen de venta en Abasto
-- `excel_258_precio_de_venta_gs_abasto` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 258 | Precio de venta (Gs.) Abasto
-- `excel_259_ingreso_obtenido_gs_abasto` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 259 | Ingreso obtenido (Gs.) Abasto
-- `excel_260_volumen_de_venta_en_almacen` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 260 | Volumen de venta en Almacen
-- `excel_261_precio_de_venta_gs_almacen` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 261 | Precio de venta (Gs.) Almacén
-- `excel_262_ingreso_obtenido_gs_almacen` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 262 | Ingreso obtenido (Gs.) Almacén
-- `excel_263_volumen_de_venta_en_feria_artesanal` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 263 | Volumen de Venta en Feria artesanal
-- `excel_264_precio_de_venta_gs_feria_artesanal` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 264 | Precio de venta (Gs.) Feria artesanal
-- `excel_265_ingreso_obtenido_gs_feria_artesanal` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 265 | Ingreso obtenido (Gs.) Feria artesanal
-- `excel_266_volumen_de_venta_en_mercosur` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 266 | Volumen de venta en Mercosur
-- `excel_267_precio_de_venta_gs_mercosur` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 267 | Precio de venta (Gs.) Mercosur
-- `excel_268_ingreso_obtenido_gs_mercosur` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 268 | Ingreso obtenido (Gs.) Mercosur
-- `excel_277_miembros_que_reciben_asistencia_de_1_deag` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 277 | Miembros que reciben asistencia de: 1. Deag
-- `excel_278_cuantos_anos` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 278 | ¿Cuántos años?
-- `excel_279_miembros_que_reciben_asistencia_de_2_indert` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 279 | Miembros que reciben asistencia de: 2. INDERT
-- `excel_280_cuantos_anos` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 280 | ¿Cuántos años?
-- `excel_281_miembros_que_reciben_asistencia_de_3_goberna` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 281 | Miembros que reciben asistencia de: 3. Gobernación
-- `excel_282_cuantos_anos` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 282 | ¿Cuántos años?
-- `excel_283_miembros_que_reciben_asistencia_de_4_municip` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 283 | Miembros que reciben asistencia de: 4. Municipalidad
-- `excel_284_cuantos_anos` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 284 | ¿Cuántos años?
-- `excel_285_miembros_que_reciben_asistencia_de_5_coopera` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 285 | Miembros que reciben asistencia de: 5. Cooperativa
-- `excel_286_cuantos_anos` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 286 | ¿Cuántos años?
-- `excel_287_miembros_que_reciben_asistencia_de_6_mds_tek` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 287 | Miembros que reciben asistencia de: 6. MDS- Tekopora
-- `excel_288_cuantos_anos` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 288 | ¿Cuántos años?
-- `excel_289_miembros_que_reciben_asistencia_de_otro` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 289 | Miembros que reciben asistencia de: Otro
-- `excel_290_cuantos_anos` | 11. Producción agrícola y asistencia técnica | 11.1 Agricultura y asistencia | columnas Excel: 290 | ¿Cuántos años?
-- `excel_298_animal_de_mayor_prioridad_en_la_produccion` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 298 | Animal de mayor prioridad en la producción
-- `excel_299_bovinos_miembros_que_participan_en_la_produc` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 299 | Bovinos - Miembros que participan en la producción
-- `excel_300_bovinos_destino_de_produccion` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 300 | Bovinos - Destino de producción
-- `excel_301_bovinos_cuanto_vendio` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 301 | Bovinos- Cuánto vendió
-- `excel_302_bovinos_precio_de_cada_uno_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 302 | Bovinos - Precio de cada uno (Gs.)
-- `excel_303_bovinos_ingreso_total_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 303 | Bovinos - Ingreso total (Gs.)
-- `excel_304_bovinos_gastos_de_produccion_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 304 | Bovinos - Gastos de producción (Gs.)
-- `excel_305_porcinos_miembros_que_participan_en_la_produ` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 305 | Porcinos - Miembros que participan en la producción
-- `excel_306_porcinos_destino_de_produccion` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 306 | Porcinos - Destino de producción
-- `excel_307_porcinos_cuanto_vendio` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 307 | Porcinos - Cuánto vendió
-- `excel_308_porcinos_precio_de_cada_uno_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 308 | Porcinos - Precio de cada uno (Gs.)
-- `excel_309_porcinos_ingreso_total_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 309 | Porcinos - Ingreso total (Gs.)
-- `excel_310_porcinos_gastos_de_produccion_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 310 | Porcinos - Gastos de producción (Gs.)
-- `excel_311_aves_miembros_que_participan_en_la_produccio` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 311 | Aves - Miembros que participan en la producción
-- `excel_312_aves_destino_de_produccion` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 312 | Aves - Destino de producción
-- `excel_313_aves_cuanto_vendio` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 313 | Aves - Cuánto vendió
-- `excel_314_aves_precio_de_cada_uno_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 314 | Aves - Precio de cada uno (Gs.)
-- `excel_315_aves_ingreso_total_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 315 | Aves - Ingreso total (Gs.)
-- `excel_316_aves_gastos_de_produccion_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 316 | Aves - Gastos de producción (Gs.)
-- `excel_317_ovinos_miembros_que_participan_en_la_producc` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 317 | Ovinos - Miembros que participan en la producción
-- `excel_318_ovinos_destino_de_produccion` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 318 | Ovinos - Destino de producción
-- `excel_319_ovinos_cuanto_vendio` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 319 | Ovinos - Cuánto vendió
-- `excel_320_ovinos_precio_de_cada_uno_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 320 | Ovinos - Precio de cada uno (Gs.)
-- `excel_321_ovinos_ingreso_total_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 321 | Ovinos - Ingreso total (Gs.)
-- `excel_322_ovinos_gastos_de_produccion_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 322 | Ovinos - Gastos de producción (Gs.)
-- `excel_323_caprinos_miembros_que_participan_en_la_produ` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 323 | Caprinos - Miembros que participan en la producción
-- `excel_324_caprinos_destino_de_produccion` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 324 | Caprinos - Destino de producción
-- `excel_325_caprinos_cuanto_vendio` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 325 | Caprinos - Cuánto vendió
-- `excel_326_caprinos_precio_de_cada_uno_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 326 | Caprinos - Precio de cada uno (Gs.)
-- `excel_327_caprinos_ingreso_total_gs_5` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 327 | Caprinos - Ingreso total (Gs.) 5
-- `excel_328_caprinos_gastos_de_produccion_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 328 | Caprinos - Gastos de producción (Gs.)
-- `excel_329_equinos_miembros_que_participan_en_la_produc` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 329 | Equinos - Miembros que participan en la producción
-- `excel_330_equinos_destino_de_produccion` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 330 | Equinos - Destino de producción
-- `excel_331_equinos_cuanto_vendio` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 331 | Equinos - Cuánto vendió
-- `excel_332_equinos_precio_de_cada_uno_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 332 | Equinos - Precio de cada uno (Gs.)
-- `excel_333_equinos_ingreso_total_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 333 | Equinos - Ingreso total (Gs.)
-- `excel_334_equinos_gastos_de_produccion_gs` | 12. Producción ganadera | 12.1 Ganadería | columnas Excel: 334 | Equinos - Gastos de producción (Gs.)
-- `excel_336_fuentes_de_credito` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 336 | Fuentes de crédito
-- `excel_337_otros_fuentes_de_credito` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 337 | Otros - Fuentes de crédito
-- `excel_338_credito_agricola` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 338 | Crédito agrícola
-- `excel_339_bnf` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 339 | BNF
-- `excel_340_fondo_ganadero` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 340 | Fondo Ganadero
-- `excel_341_cooperativa` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 341 | Cooperativa
-- `excel_342_financiera` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 342 | Financiera
-- `excel_343_acopiador` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 343 | Acopiador
-- `excel_344_otros_fuente_de_credito` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 344 | Otros - Fuente de Crédito
-- `excel_345_sembradora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 345 | Sembradora
-- `excel_346_sembradora_para_siembra_directa` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 346 | Sembradora para siembra directa
-- `excel_347_pulverizador_a_mochila` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 347 | Pulverizador a mochila
-- `excel_348_desgranadora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 348 | Desgranadora
-- `excel_349_pala` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 349 | Pala
-- `excel_350_azada` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 350 | Azada
-- `excel_351_machete` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 351 | Machete
-- `excel_353_valor_de_compra_sembradora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 353 | Valor de compra - Sembradora
-- `excel_354_anos_de_uso_sembradora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 354 | Años de uso - Sembradora
-- `excel_355_valor_de_compra_sembradora_para_siembra_dire` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 355 | Valor de compra - Sembradora para siembra directa
-- `excel_356_anos_de_uso_2_sembradora_para_siembra_direct` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 356 | Años de uso 2. Sembradora para siembra directa
-- `excel_357_valor_de_compra_3_pulverizador_a_mochila` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 357 | Valor de compra 3. Pulverizador a mochila
-- `excel_358_anos_de_uso_3_pulverizador_a_mochila` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 358 | Años de uso 3. Pulverizador a mochila
-- `excel_359_valor_de_compra_4_desgranadora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 359 | Valor de compra 4. Desgranadora
-- `excel_360_anos_de_uso_4_desgranadora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 360 | Años de uso 4. Desgranadora
-- `excel_361_valor_de_compra_5_pala` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 361 | Valor de compra 5. Pala
-- `excel_362_anos_de_uso_5_pala` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 362 | Años de uso 5. Pala
-- `excel_363_valor_de_compra_6_azada_copiar` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 363 | Valor de compra 6. Azada - Copiar
-- `excel_364_anos_de_uso_azada` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 364 | Años de uso - Azada
-- `excel_365_valor_de_compra_7_machete` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 365 | Valor de compra 7. Machete
-- `excel_366_anos_de_uso_7_machete` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 366 | Años de uso 7. Machete
-- `excel_367_arado` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 367 | Arado
-- `excel_368_rastra` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 368 | Rastra
-- `excel_369_carpidora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 369 | Carpidora
-- `excel_370_sembradora_convencional` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 370 | Sembradora convencional
-- `excel_371_sembradora_para_siembra_directa` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 371 | Sembradora para siembra directa
-- `excel_372_carreta` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 372 | Carreta
-- `excel_373_carro` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 373 | Carro
-- `excel_374_rolo_cuchillo` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 374 | Rolo cuchillo
-- `excel_375_pulverizadora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 375 | Pulverizadora
-- `excel_377_valor_de_compra_arado` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 377 | Valor de compra - Arado
-- `excel_378_anos_de_uso_arado` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 378 | Años de uso - Arado
-- `excel_379_valor_de_compra_rastra` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 379 | Valor de compra - Rastra
-- `excel_380_anos_de_uso_rastra` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 380 | Años de uso - Rastra
-- `excel_381_valor_de_compra_carpidora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 381 | Valor de compra - Carpidora
-- `excel_382_anos_de_uso_carpidora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 382 | Años de uso - Carpidora
-- `excel_383_valor_de_compra_sembradora_convencional` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 383 | Valor de compra - Sembradora convencional
-- `excel_384_anos_de_uso_sembradora_convencional` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 384 | Años de uso - Sembradora convencional
-- `excel_385_valor_de_compra_sembradora_para_siembra_dire` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 385 | Valor de compra - Sembradora para siembra directa
-- `excel_386_anos_de_uso_sembradora_para_siembra_directa` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 386 | Años de uso - Sembradora para siembra directa
-- `excel_387_valor_de_compra_carreta` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 387 | Valor de compra - Carreta
-- `excel_388_anos_de_uso_carreta` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 388 | Años de uso - Carreta
-- `excel_389_valor_de_compra_carro` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 389 | Valor de compra - Carro
-- `excel_390_anos_de_uso_carro` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 390 | Años de uso - Carro
-- `excel_391_valor_de_compra_rolo_cuchillo` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 391 | Valor de compra - Rolo cuchillo
-- `excel_392_anos_de_uso_rolo_cuchillo` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 392 | Años de uso - Rolo cuchillo
-- `excel_393_valor_de_compra_pulverizadora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 393 | Valor de compra - Pulverizadora
-- `excel_394_anos_de_uso_pulverizadora` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 394 | Años de uso - Pulverizadora
-- `excel_395_otros_implementos` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 395 | Otros implementos
-- `excel_396_otros_implementos_con_los_que_cuenta` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 396 | Otros implementos con los que cuenta
-- `excel_397_cantidad_motobomba` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 397 | Cantidad - Motobomba
-- `excel_398_valor_de_compra_motobomba` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 398 | Valor de compra - Motobomba
-- `excel_399_anos_de_uso_motobomba` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 399 | Años de uso - Motobomba
-- `excel_400_cantidad_tractor` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 400 | Cantidad - Tractor
-- `excel_401_valor_de_compra_tractor` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 401 | Valor de compra - Tractor
-- `excel_402_anos_de_uso_tractor` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 402 | Años de uso - Tractor
-- `excel_403_cantidad_sistema_de_riego` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 403 | Cantidad - Sistema de riego
-- `excel_404_valor_de_compra_sistema_de_riego` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 404 | Valor de compra - Sistema de riego
-- `excel_405_anos_de_uso_sistema_de_riego` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 405 | Años de uso - Sistema de riego
-- `excel_406_cantidad_silos` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 406 | Cantidad - Silos
-- `excel_407_valor_de_compra_silos` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 407 | Valor de compra - Silos
-- `excel_408_anos_de_uso_silos` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 408 | Años de uso - Silos
-- `excel_409_cantidad_galpones` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 409 | Cantidad - Galpones
-- `excel_410_valor_de_compra_galpones` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 410 | Valor de compra - Galpones
-- `excel_411_anos_de_uso_galpones` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 411 | Años de uso - Galpones
-- `excel_412_cantidad_vehiculo_de_transporte` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 412 | Cantidad - Vehículo de transporte
-- `excel_413_valor_de_compra_vehiculo_de_transporte` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 413 | Valor de compra - Vehículo de transporte
-- `excel_414_anos_de_uso_vehiculo_de_transporte` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 414 | Años de uso - Vehículo de transporte
-- `excel_415_cantidad_fosa` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 415 | Cantidad - Fosa
-- `excel_416_valor_de_compra_fosa` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 416 | Valor de compra - Fosa
-- `excel_417_anos_de_uso_fosa` | 13. Crédito e implementos productivos | 13.1 Crédito e implementos | columnas Excel: 417 | Años de uso - Fosa
-- `excel_418_fondos_propios` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 418 | Fondos propios
-- `excel_419_servicios_que_brinda_a_los_socios` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 419 | Servicios que brinda a los socios
-- `excel_420_otros_servicios_que_brinda_a_los_socios` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 420 | Otros - Servicios que brinda a los socios
-- `excel_421_tipo_de_organizacion` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 421 | Tipo de organización
-- `excel_422_miembros_que_participan_en_comite` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 422 | Miembros que participan en Comité
-- `excel_423_antiguedad` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 423 | Antigüedad
-- `excel_424_miembros_que_participan_en_asociacion` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 424 | Miembros que participan en Asociación
-- `excel_425_antiguedad` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 425 | Antigüedad
-- `excel_426_miembros_que_participan_en_cooperativa` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 426 | Miembros que participan en Cooperativa
-- `excel_427_antiguedad` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 427 | Antigüedad
-- `excel_428_miembros_que_participan_comision_vecinal` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 428 | Miembros que participan Comisión vecinal
-- `excel_429_antiguedad` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 429 | Antigüedad
-- `excel_430_miembros_que_participan_en_otros` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 430 | Miembros que participan en Otros
-- `excel_431_antiguedad` | 14. Organización comunitaria | 14.1 Organización | columnas Excel: 431 | Antigüedad
+- `comunidad_indigena` | 1. Datos generales y elegibilidad | 1.1 Datos mínimos | columnas Excel: 4 | Comunidad indígena
+- `nombre_representante` | 1. Datos generales y elegibilidad | 1.1 Datos mínimos | columnas Excel: 5 | Nombre de la persona que responde
+- `reside_desde` | 1. Datos generales y elegibilidad | 1.1 Datos mínimos | columnas Excel: 6 | ¿La persona que responde vive en esta vivienda desde hace 12 meses o más?
+- `latitud` | 1. Datos generales y elegibilidad | 1.2 Mapa de ubicación de la ficha | columnas Excel: 433 | Latitud de la ficha
+- `longitud` | 1. Datos generales y elegibilidad | 1.2 Mapa de ubicación de la ficha | columnas Excel: 432 | Longitud de la ficha
+- `tipo_vivienda` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 45 | Tipo de vivienda
+- `tipo_vivienda_otro` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 46 | Otro tipo de vivienda (especificar)
+- `cantidad_piezas_hogar` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 47 | Cantidad de piezas de uso exclusivo del hogar
+- `cantidad_dormitorios` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 48 | Cantidad de piezas usadas como dormitorio
+- `material_pared` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 49 | Material principal de las paredes
+- `material_pared_otro` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 50 | Otro material principal de paredes (especificar)
+- `material_piso` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 51 | Material principal del piso
+- `material_piso_otro` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 52 | Otro material principal del piso (especificar)
+- `material_techo` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 53 | Material principal del techo
+- `material_techo_otro` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 54 | Otro material principal del techo (especificar)
+- `disponibilidad_luz_electrica` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 55 | Disponibilidad de luz eléctrica
+- `disponibilidad_luz_electrica_otro` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 56 | Otro sistema de luz eléctrica (especificar)
+- `cuenta_bano` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 57 | Cuenta con baño
+- `tipo_desague` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 58 | Tipo de desagüe sanitario
+- `tipo_desague_otro` | 2. Datos generales del hogar | 2.1 Vivienda y servicios básicos | columnas Excel: 59 | Otro tipo de desagüe sanitario (especificar)
+- `fuente_alimentos` | 3. Alimentos, cocción y medicina | 3.1 Alimentos diarios | columnas Excel: 8, 9, 10, 11, 16, 17, 18, 19 | ¿De qué forma consigue sus alimentos diarios?
+- `fuente_alimentos_otro` | 3. Alimentos, cocción y medicina | 3.1 Alimentos diarios | columnas Excel: 12 | Otro origen de alimentos (especificar)
+- `lugar_obtencion_alimentos` | 3. Alimentos, cocción y medicina | 3.1 Alimentos diarios | columnas Excel: 13, 14 | ¿Dónde consigue los alimentos que no produce en su hogar?
+- `lugar_obtencion_alimentos_otro` | 3. Alimentos, cocción y medicina | 3.1 Alimentos diarios | columnas Excel: 15 | Otro lugar de obtención de alimentos (especificar)
+- `metodo_coccion` | 3. Alimentos, cocción y medicina | 3.2 Cocción de alimentos | columnas Excel: 20, 21, 22, 23, 24, 26, 27, 28, 29, 30 | Métodos de cocción de alimentos en orden de uso
+- `metodo_coccion_otro` | 3. Alimentos, cocción y medicina | 3.2 Cocción de alimentos | columnas Excel: 25, 31 | Otro método de cocción (especificar)
+- `medio_obtencion_medicina` | 3. Alimentos, cocción y medicina | 3.3 Medicamentos y medicina natural | columnas Excel: 32, 33, 34 | Medios de obtención de medicamentos o medicina
+- `medio_obtencion_medicina_otro` | 3. Alimentos, cocción y medicina | 3.3 Medicamentos y medicina natural | columnas Excel: 35 | Otro medio de obtención de medicamentos o medicina (especificar)
+- `usa_agua_natural` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 75 | ¿Usa agua de fuentes naturales?
+- `fuente_agua_natural` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 76 | Tipo de fuente natural de agua utilizada
+- `fuente_agua_natural_otro` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 77 | Otro tipo de fuente natural de agua (especificar)
+- `uso_agua_natural` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 78 | ¿Para qué utiliza el agua de la fuente natural?
+- `frecuencia_agua` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 79 | Frecuencia de acceso al agua natural
+- `tiempo_agua_natural` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 80 | Tiempo diario dedicado a obtener agua natural
+- `cantidad_agua_natural_litros` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 81 | Cantidad diaria de agua natural utilizada (litros)
+- `meses_acceso_agua_natural` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 82 | Meses de acceso a la fuente de agua natural
+- `agua_natural_suficiente` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 84 | La cantidad disponible es suficiente
+- `cambios_agua` | 4. Recursos del entorno | 4.1 Agua natural | columnas Excel: 85 | En el último año, ¿cambió la disponibilidad de agua natural?
+- `usa_recursos_fuera_comunidad` | 4. Recursos del entorno | 4.3 Otros recursos y productos para trabajar | columnas Excel: 7 | ¿Obtiene recursos naturales en otra comunidad o en estancias cercanas?

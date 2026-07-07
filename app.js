@@ -135,7 +135,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker-20260702i.js').catch(function () {});
+      navigator.serviceWorker.register('service-worker-20260707a.js').catch(function () {});
     }
   }
 
@@ -566,7 +566,7 @@
     el.innerHTML =
       '<div class="home-hero">' +
         '<div class="hero-copy"><p class="eyebrow">Resumen territorial</p><h2>' + esc(CFG.APP_NAME || 'Servicios Ecosistemicos') + '</h2>' +
-        '<p>Relevamiento comunitario repetible basado en el instrumento ATP-Paracel 2025, preparado para campo, offline y trazabilidad.</p>' +
+        '<p>Relevamiento comunitario repetible, preparado para campo, offline y trazabilidad.</p>' +
         '<div class="hero-badges"><span>Campo offline</span><span>Google Sheets</span><span>Version auditable</span></div></div>' +
         '<div class="hero-visual" aria-hidden="true">' + ecoFigure() + '</div>' +
       '</div>' +
@@ -1140,9 +1140,16 @@
   }
 
   function conditionMatches(rule) {
+    if (Array.isArray(rule.any)) return rule.any.some(conditionMatches);
+    if (Array.isArray(rule.all)) return rule.all.every(conditionMatches);
     var source = fieldByName(rule.field);
     var value = source ? getFieldValue(source) : '';
+    if (Array.isArray(rule.containsAny)) {
+      if (Array.isArray(value)) return rule.containsAny.some(function (item) { return value.indexOf(item) !== -1; });
+      return rule.containsAny.indexOf(value) !== -1;
+    }
     if (Array.isArray(value)) return value.indexOf(rule.contains) !== -1;
+    if (rule.notContains !== undefined) return value !== rule.notContains;
     return value === rule.contains;
   }
 
@@ -1685,7 +1692,7 @@
         nombre_representante: (props.registros || 0) + ' fichas historicas',
         reside_desde: '',
         comunidades_frecuenta: '',
-        usuario_carga: 'ATP-Paracel',
+        usuario_carga: 'Referencia 2025',
         estado: 'BASE_2025',
         sync_status: 'BASE_2025',
         instrument_version: '2025-base'
@@ -2158,7 +2165,7 @@
       '<div class="card"><h3>Flujo recomendado</h3>' +
       '<ol><li>Iniciar sesion antes de salir a campo.</li><li>Completar la ficha por secciones.</li><li>Tomar GPS si el dispositivo lo permite.</li><li>Guardar. Si no hay conexion, queda pendiente local.</li><li>Al recuperar internet, abrir Sincronizacion y usar Enviar pendientes.</li></ol>' +
       '<p>Los campos obligatorios llevan directo al primer dato faltante y lo resaltan.</p></div>' +
-      '<div class="card"><h3>Instrumento</h3><p>La version activa es <strong>' + esc(CFG.INSTRUMENT_VERSION || INSTRUMENT.version) + '</strong>. El instrumento se derivo del informe ATP-Paracel 2025 y de la base Excel del relevamiento.</p></div>';
+      '<div class="card"><h3>Instrumento</h3><p>La version activa es <strong>' + esc(CFG.INSTRUMENT_VERSION || INSTRUMENT.version) + '</strong>. El instrumento se focaliza en origen, disponibilidad y uso de recursos del entorno.</p></div>';
   }
 
   function actionButton(label, target, klass) {
@@ -2304,48 +2311,30 @@
 
   function dimensionSpecs() {
     return [
-      { id: 'fuente_alimentos', section: 'Alimentos', title: 'Fuentes de alimentos', kind: 'distribution', field: 'fuente_alimentos', note: 'Selección múltiple; una ficha puede contar en más de una fuente.' },
-      { id: 'recoleccion_alimentos', section: 'Alimentos', title: 'Recolección de alimentos', kind: 'boolean', positiveLabel: 'SI', custom: 'recoleccion_alimentos' },
-      { id: 'metodo_coccion', section: 'Alimentos', title: 'Métodos de cocción', kind: 'distribution', field: 'metodo_coccion' },
-      { id: 'medio_obtencion_medicina', section: 'Alimentos', title: 'Obtención de medicamentos o medicina', kind: 'distribution', field: 'medio_obtencion_medicina' },
-      { id: 'miembro_hogar_celular', section: 'Conectividad', title: 'Hogar con celular', kind: 'boolean', field: 'miembro_hogar_celular', positiveLabel: 'SI' },
-      { id: 'buena_senal', section: 'Conectividad', title: 'Buena señal telefónica', kind: 'boolean', field: 'buena_senal', positiveLabel: 'SI' },
-      { id: 'compania_telefonica', section: 'Conectividad', title: 'Compañía telefónica', kind: 'distribution', field: 'compania_telefonica' },
-      { id: 'electrodomesticos_hogar', section: 'Conectividad', title: 'Electrodomésticos del hogar', kind: 'distribution', field: 'electrodomesticos_hogar', note: 'Selección múltiple.' },
-      { id: 'tipo_vivienda', section: 'Vivienda', title: 'Tipo de vivienda declarado', kind: 'distribution', field: 'tipo_vivienda', codeField: 'tipo_vivienda_codigo', codeMap: codeMaps().tipoVivienda2025, note: 'El catálogo 2025 conserva categorías originales del Excel.' },
-      { id: 'material_pared', section: 'Vivienda', title: 'Material principal de paredes', kind: 'distribution', field: 'material_pared' },
-      { id: 'material_piso', section: 'Vivienda', title: 'Material principal del piso', kind: 'distribution', field: 'material_piso' },
-      { id: 'material_techo', section: 'Vivienda', title: 'Material principal del techo', kind: 'distribution', field: 'material_techo' },
-      { id: 'cuenta_bano', section: 'Vivienda', title: 'Cuenta con baño', kind: 'boolean', field: 'cuenta_bano', positiveLabel: 'SI' },
-      { id: 'tipo_desague', section: 'Vivienda', title: 'Tipo de desagüe sanitario', kind: 'distribution', field: 'tipo_desague' },
-      { id: 'fuente_agua_hogar', section: 'Agua', title: 'Fuente principal de agua del hogar', kind: 'distribution', field: 'fuente_agua_hogar', codeField: 'fuente_agua_hogar_codigo', codeMap: codeMaps().fuenteAguaHogar },
-      { id: 'fuente_agua_beber', section: 'Agua', title: 'Fuente principal de agua para beber', kind: 'distribution', field: 'fuente_agua_beber' },
-      { id: 'tipo_acceso_agua', section: 'Agua', title: 'Cómo llega el agua para beber', kind: 'distribution', field: 'tipo_acceso_agua' },
-      { id: 'agua_24_horas', section: 'Agua', title: 'Agua disponible 24 horas', kind: 'boolean', field: 'agua_24_horas', codeField: 'agua_24_horas_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'usa_agua_natural', section: 'Agua', title: 'Uso de fuentes naturales de agua', kind: 'boolean', custom: 'usa_agua_natural', positiveLabel: 'SI' },
-      { id: 'fuente_agua_natural', section: 'Agua', title: 'Tipo de fuente natural de agua', kind: 'distribution', field: 'fuente_agua_natural' },
-      { id: 'uso_agua_natural', section: 'Agua', title: 'Uso del agua natural', kind: 'distribution', field: 'uso_agua_natural' },
-      { id: 'cambios_agua', section: 'Agua', title: 'Cambios percibidos en disponibilidad de agua', kind: 'distribution', field: 'cambios_agua' },
-      { id: 'usa_madera', section: 'Madera', title: 'Uso de madera de origen natural', kind: 'boolean', field: 'usa_madera', codeField: 'uso_madera_natural_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'lugar_madera', section: 'Madera', title: 'Lugar de obtención de madera', kind: 'distribution', field: 'lugar_madera' },
-      { id: 'uso_madera', section: 'Madera', title: 'Uso de madera', kind: 'distribution', field: 'uso_madera' },
-      { id: 'metodo_madera', section: 'Madera', title: 'Métodos para obtener madera', kind: 'distribution', field: 'metodo_madera' },
-      { id: 'recolecta_recursos_entorno', section: 'Recursos', title: 'Recolecta frutos, semillas o plantas', kind: 'boolean', field: 'recolecta_recursos_entorno', positiveLabel: 'SI' },
-      { id: 'realiza_pesca', section: 'Pesca y caza', title: 'Realiza pesca', kind: 'boolean', field: 'realiza_pesca', codeField: 'pesca_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'consume_pesca', section: 'Pesca y caza', title: 'Consume pesca', kind: 'boolean', field: 'consume_pesca', positiveLabel: 'SI' },
-      { id: 'vende_pesca', section: 'Pesca y caza', title: 'Vende pesca', kind: 'boolean', field: 'vende_pesca', positiveLabel: 'SI' },
-      { id: 'realiza_caza', section: 'Pesca y caza', title: 'Realiza caza', kind: 'boolean', field: 'realiza_caza', codeField: 'caza_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'consume_caza', section: 'Pesca y caza', title: 'Consume caza', kind: 'boolean', field: 'consume_caza', positiveLabel: 'SI' },
-      { id: 'vende_caza', section: 'Pesca y caza', title: 'Vende caza', kind: 'boolean', field: 'vende_caza', positiveLabel: 'SI' },
-      { id: 'recolecta_miel', section: 'Miel y artesanía', title: 'Recolecta miel', kind: 'boolean', field: 'recolecta_miel', codeField: 'recoleccion_miel_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'vende_miel', section: 'Miel y artesanía', title: 'Vende miel', kind: 'boolean', field: 'vende_miel', positiveLabel: 'SI' },
-      { id: 'realiza_artesania', section: 'Miel y artesanía', title: 'Realiza artesanía', kind: 'boolean', field: 'realiza_artesania', codeField: 'artesania_codigo', codeMap: codeMaps().siNo, positiveLabel: 'SI' },
-      { id: 'vende_artesania', section: 'Miel y artesanía', title: 'Vende artesanía', kind: 'boolean', field: 'vende_artesania', positiveLabel: 'SI' },
-      { id: 'mujeres_aty_guasu', section: 'Género', title: 'Participan mujeres en Aty Guasu', kind: 'boolean', field: 'mujeres_aty_guasu', positiveLabel: 'SI' },
-      { id: 'mujeres_decisiones_hogar', section: 'Género', title: 'Mujeres participan en decisiones del hogar', kind: 'boolean', field: 'mujeres_decisiones_hogar', positiveLabel: 'SI' },
-      { id: 'tiene_cultivos_agricolas', section: 'Producción', title: 'Tiene cultivos agrícolas', kind: 'boolean', field: 'tiene_cultivos_agricolas', positiveLabel: 'SI' },
-      { id: 'produccion_ganadera', section: 'Producción', title: 'Producción ganadera', kind: 'boolean', field: 'produccion_ganadera', positiveLabel: 'SI' },
-      { id: 'accedio_credito_agropecuario', section: 'Crédito', title: 'Accedió a crédito agropecuario', kind: 'boolean', field: 'accedio_credito_agropecuario', positiveLabel: 'SI' }
+      { id: 'fuente_alimentos', section: 'Alimentos', title: 'Forma de obtener alimentos diarios', kind: 'distribution', field: 'fuente_alimentos', note: 'Selección múltiple ordenada; una ficha puede contar en más de una fuente.' },
+      { id: 'lugar_obtencion_alimentos', section: 'Alimentos', title: 'Lugar de obtención de alimentos externos', kind: 'distribution', field: 'lugar_obtencion_alimentos' },
+      { id: 'cambio_alimentos_entorno', section: 'Alimentos', title: 'Cambio en disponibilidad de alimentos del entorno', kind: 'distribution', field: 'cambio_alimentos_entorno' },
+      { id: 'metodo_coccion', section: 'Cocción', title: 'Métodos de cocción', kind: 'distribution', field: 'metodo_coccion' },
+      { id: 'lugar_obtencion_madera_coccion', section: 'Cocción', title: 'Lugar de obtención de leña o carbón', kind: 'distribution', field: 'lugar_obtencion_madera_coccion' },
+      { id: 'cambio_madera_coccion', section: 'Cocción', title: 'Cambio en disponibilidad de leña o carbón', kind: 'distribution', field: 'cambio_madera_coccion' },
+      { id: 'medio_obtencion_medicina', section: 'Medicina', title: 'Obtención de medicamentos o medicina', kind: 'distribution', field: 'medio_obtencion_medicina' },
+      { id: 'lugar_medicina_natural', section: 'Medicina', title: 'Lugar de recolección de medicina natural', kind: 'distribution', field: 'lugar_medicina_natural' },
+      { id: 'cambio_medicina_natural', section: 'Medicina', title: 'Cambio en disponibilidad de medicina natural', kind: 'distribution', field: 'cambio_medicina_natural' },
+      { id: 'tipo_vivienda', section: 'Datos generales', title: 'Tipo de vivienda declarado', kind: 'distribution', field: 'tipo_vivienda', codeField: 'tipo_vivienda_codigo', codeMap: codeMaps().tipoVivienda2025 },
+      { id: 'material_pared', section: 'Datos generales', title: 'Material principal de paredes', kind: 'distribution', field: 'material_pared' },
+      { id: 'material_techo', section: 'Datos generales', title: 'Material principal del techo', kind: 'distribution', field: 'material_techo' },
+      { id: 'tipo_desague', section: 'Datos generales', title: 'Tipo de desagüe sanitario', kind: 'distribution', field: 'tipo_desague' },
+      { id: 'usa_agua_natural', section: 'Agua natural', title: 'Uso de fuentes naturales de agua', kind: 'boolean', custom: 'usa_agua_natural', positiveLabel: 'SI' },
+      { id: 'fuente_agua_natural', section: 'Agua natural', title: 'Tipo de fuente natural de agua', kind: 'distribution', field: 'fuente_agua_natural' },
+      { id: 'uso_agua_natural', section: 'Agua natural', title: 'Uso del agua natural', kind: 'distribution', field: 'uso_agua_natural' },
+      { id: 'cambios_agua', section: 'Agua natural', title: 'Cambio en disponibilidad de agua natural', kind: 'distribution', field: 'cambios_agua' },
+      { id: 'origen_material_vivienda', section: 'Materiales', title: 'Origen de materiales naturales de vivienda', kind: 'distribution', field: 'origen_material_vivienda' },
+      { id: 'cambio_material_vivienda', section: 'Materiales', title: 'Cambio en disponibilidad de materiales naturales', kind: 'distribution', field: 'cambio_material_vivienda' },
+      { id: 'usa_recursos_fuera_comunidad', section: 'Recursos del entorno', title: 'Obtiene recursos en otra comunidad o estancia', kind: 'boolean', field: 'usa_recursos_fuera_comunidad', positiveLabel: 'SI' },
+      { id: 'lugares_recursos_fuera_comunidad', section: 'Recursos del entorno', title: 'Lugares de obtención fuera de la comunidad', kind: 'distribution', field: 'lugares_recursos_fuera_comunidad' },
+      { id: 'productos_para_trabajar', section: 'Recursos del entorno', title: 'Productos o materiales para trabajar', kind: 'distribution', field: 'productos_para_trabajar' },
+      { id: 'lugar_productos_para_trabajar', section: 'Recursos del entorno', title: 'Lugar de obtención de productos para trabajar', kind: 'distribution', field: 'lugar_productos_para_trabajar' },
+      { id: 'cambio_productos_para_trabajar', section: 'Recursos del entorno', title: 'Cambio en disponibilidad de productos para trabajar', kind: 'distribution', field: 'cambio_productos_para_trabajar' }
     ];
   }
 
